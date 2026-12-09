@@ -1,8 +1,69 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#193831"><title>舆时 · 中国历史地图集</title><meta name="description" content="在地图上探索从远古到东晋的中国历史疆域与地名。"><link rel="icon" type="image/svg+xml" href="seal.svg"><link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="finish.css"></head>
-<body>
-<header class="header"><div class="brand"><img src="seal.svg" width="37" height="37" alt=""><strong>舆时</strong><span>中国历史地图集</span></div><nav aria-label="主导航"><button class="nav-active" id="atlasNav">地图漫游</button><button id="placesNav">地名索引</button><button id="sourcesNav">资料来源</button></nav><button class="search-launch" id="searchBtn"><i data-icon="search"></i><span>搜索古今地名</span><kbd>/</kbd></button></header>
-<main class="workspace"><aside id="details" aria-label="当前时代"><div class="side-scroll"><div class="chapter"><span class="chapter-line"></span>时代详览</div><h1 id="frameTitle">战国</h1><div class="era-dates" id="eraDates"></div><button class="mobile-summary" id="mobileInfo" aria-expanded="false">时代详情 <i data-icon="down"></i></button><div class="info-body"><hr><p id="description"></p><figure class="artifact" id="artifact" hidden><div class="artifact-image"><img id="artifactImg" alt=""></div><figcaption><span id="artifactName"></span><button id="artifactInfo" aria-label="查看藏品信息"><i data-icon="info"></i></button></figcaption></figure><section class="event-section"><h2><i data-icon="chronicle"></i> 时代纪事</h2><ol id="events"></ol></section><button class="source-link" id="sourceSide"><i data-icon="book"></i> 查看本图依据</button></div></div></aside>
-<section class="map-wrap" id="mapWrap" aria-label="交互历史地图"><div id="map"></div><div class="map-vignette"></div><div id="labels"></div><div class="map-toolbar"><button class="layers-button" id="layersBtn" aria-expanded="false"><i data-icon="layers"></i>图层</button><div class="layer-panel pop" id="layersPanel" hidden><strong>地图图层</strong><div id="switches"></div></div></div><div class="north" aria-label="地图正北朝上"><span>北</span><svg viewBox="0 0 50 66" aria-hidden="true"><path d="M25 3 34 42 25 36 16 42Z" fill="#334936"/><path d="M25 3v33l9 6Z" fill="#a6a18a"/><path d="m25 61-6-24 6 4 6-4Z" fill="none" stroke="#777a66"/><path d="M6 32h7m24 0h7" stroke="#888b74"/></svg></div><div class="map-tools"><button id="zoomIn" title="放大" aria-label="放大"><i data-icon="plus"></i></button><button id="zoomOut" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button><button id="homeMap" title="复位视野" aria-label="复位视野"><i data-icon="focus"></i></button></div><div class="map-bottom"><div id="legend" class="legend"></div><button id="mapCredit" class="credit" title="地图资料来源">制图依据</button></div><article id="placePopup" class="place-popup pop" hidden></article></section></main>
-<footer class="timeline"><div class="timeline-head"><h2><i data-icon="timeline"></i>历史时间轴</h2><div class="time-tools"><button id="dateBtn" title="输入年份"></button><button class="step" id="prev" title="上一个断面" aria-label="上一个断面"><i data-icon="prev"></i></button><button class="play" id="play" title="播放时间轴" aria-label="播放时间轴"><i data-icon="play"></i></button><button class="step" id="next" title="下一个断面" aria-label="下一个断面"><i data-icon="next"></i></button></div></div><div class="rail-scroll" id="railScroll"><div class="rail" id="rail"><div class="rail-line"></div><div id="eraMarks"></div><div id="datePin"></div><input id="yearRange" aria-label="切换历史断面" type="range" min="0" value="0" step="1"><div id="eraButtons"></div></div></div></footer>
-<dialog id="dialog"><div class="dialog-head"><div><p id="modalOverline"></p><h2 id="modalTitle"></h2></div><button id="closeDialog" class="icon-btn" aria-label="关闭"><i data-icon="close"></i></button></div><div id="modalContent"></div></dialog><script src="vendor/maplibre-gl.js"></script><script src="atlas-data.js"></script><script src="unification.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081217"><title>舆时 · 中国历史地球仪</title>
+<meta name="description" content="在可旋转的地球上查看从远古至东晋的中国历史疆域和地名，沿河流和山脉探索地形。">
+<link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
+<link rel="stylesheet" href="./globe/interface.css">
+<link rel="preload" href="./assets/geo/globe/earth.webp" as="image" type="image/webp">
+<script defer src="./atlas-data.js"></script>
+<script defer src="./globe/history.js"></script>
+<script defer src="./assets/geo/globe/hydro.js"></script>
+<script defer src="./assets/geo/globe/tex-elevation.js"></script>
+<script defer src="./globe/globe.js"></script>
+<script defer src="./globe/interface.js"></script>
+</head><body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10.2v.5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 18 18 5M6 5h12v12"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-region" viewBox="0 0 24 24"><path d="m3.5 7.2 6-3.1 5.2 3.1 5.8-2v12.4l-6 2.3-5.1-3.2-5.9 2.4zM9.5 4v12.5m5.3-9.3v12.7"/></symbol>
+<symbol id="i-place" viewBox="0 0 24 24"><path d="M18.5 10c0 5.3-6.5 11-6.5 11S5.5 15.3 5.5 10a6.5 6.5 0 1 1 13 0z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-river" viewBox="0 0 24 24"><path d="M5 3c5 1 1 5 5.5 6s8 2 4 5.5-1.5 5.2 3.5 6.5M13 3c-1 3 1.4 5.4 4 7"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 19 7.5-12L14 13l2.5-4L22 19zM6.8 11.4l2.6 1.3 2-1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</defs></svg>
+<header class="mast">
+  <div class="identity"><svg class="logo" aria-hidden="true"><use href="#i-orbit"/></svg><strong>舆时</strong><span class="mast-desc">中国历史地球仪</span></div>
+  <nav aria-label="地图工具"><button id="searchOpen" aria-label="查找地名"><svg><use href="#i-search"/></svg><span>查找地名</span></button><button id="aboutOpen" aria-label="制图说明"><svg><use href="#i-info"/></svg><span>制图说明</span></button></nav>
+</header>
+<main>
+<aside class="rail" aria-label="时间与图层">
+  <section class="time">
+    <div class="eyebrow"><span class="mark"></span><span id="eraName">三国</span></div>
+    <button id="timeOpen" title="选择年代" aria-label="选择年代"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span><svg><use href="#i-down"/></svg></button>
+    <p id="timeNote" hidden></p>
+    <div class="timeNav"><button id="previous" aria-label="上一历史图幅"><svg><use href="#i-prev"/></svg></button><button id="indexOpen">选择年代</button><button id="next" aria-label="下一历史图幅"><svg><use href="#i-next"/></svg></button></div>
+  </section>
+  <div id="railSettings"><section id="settings">
+    <h2>球面图层</h2><div class="layers" id="layers"></div>
+    <h2 class="terrainHeading">地势</h2>
+    <div class="color-key" aria-label="低地到高地的地势色带"></div><div class="key-labels"><span>低地</span><span>高地</span></div>
+    <p class="water-note">点选地表可查高程。河道与地貌采用现代地理资料。</p>
+  </section></div>
+  <button class="mobileSettings" id="mobileSettings" aria-label="地球图层"><svg><use href="#i-sliders"/></svg>图层</button>
+</aside>
+<div class="space" id="space">
+  <canvas id="earth" tabindex="0" role="application" aria-label="可旋转的历史地球。方向键旋转，加减号缩放，Home 返回全景。"></canvas><canvas id="overlay" aria-hidden="true"></canvas>
+  <div id="loadState" role="status"><span id="loadMessage">正在载入地形…</span><button id="retryLoad" hidden>重新载入</button></div>
+  <article id="hit" hidden><button id="hitClose" aria-label="关闭详情"><svg><use href="#i-close"/></svg></button><small id="hitType"></small><strong id="hitName"></strong><span id="hitSecondary"></span><span id="heightReadout" hidden></span></article>
+</div>
+<div class="sceneFooter">
+  <div class="views" aria-label="地图视角"><button data-view="world" aria-pressed="true"><svg><use href="#i-globe"/></svg>地球全景</button><button data-view="china" aria-pressed="false"><svg><use href="#i-focus"/></svg>中国近景</button></div>
+  <div class="zoomControl"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">+</button></div>
+</div>
+<section class="discover" aria-label="地形近看"><h2>地形近看</h2><div><button data-view="yellow">黄河中游<svg><use href="#i-arrow"/></svg></button><button data-view="sichuan">四川盆地<svg><use href="#i-arrow"/></svg></button></div></section>
+</main>
+<dialog id="timeDialog"><div class="dialog-head"><h2>选择年代</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前260 或 250" autocomplete="off"><button type="submit">前往</button></form><p class="error" id="timeError" hidden></p><div class="scroll-list" id="timeList"></div></dialog>
+<dialog id="searchDialog"><div class="dialog-head"><h2>查找地名</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><label class="sr" for="searchInput">古名或今名</label><input id="searchInput" placeholder="输入古名或今名" autocomplete="off"><div class="scroll-list" id="results"></div></dialog>
+<dialog id="layersDialog"><div class="dialog-head"><h2>地球图层</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div id="mobileSettingsSlot"></div></dialog>
+<dialog id="aboutDialog"><div class="dialog-head"><h2>制图说明</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="sources" id="sources"></div></dialog>
+</body></html>

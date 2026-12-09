@@ -1,0 +1,18 @@
+全球与东亚地形纹理
+
+全球图为等经纬投影，范围 −180° 至 180°、南纬 90° 至北纬 90°，以西北角为原点。输出 7200 × 3600 像素。东亚图同投影，东经 75° 至 135°、北纬 15° 至 55°，输出 3600 × 2400 像素。区域图使用源栅格的原始经纬采样间距。
+
+地形色阶与坡向阴影根据 NOAA National Centers for Environmental Information 的 ETOPO 2022 Ice Surface 全球 60 弧秒高程栅格制作。数据许可 CC0 1.0。使用日期 2026-12-09。DOI https://doi.org/10.25921/fd45-gt74
+产品页 https://www.ncei.noaa.gov/products/etopo-global-relief-model
+授权 https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022
+
+天然地物、海面、湖面、陆地设色与地形阴影另取自 Natural Earth。栅格采用 Cross Blended Hypso with Shaded Relief v3.2.0 与 Cross Blended Hypso with Relief, Water, Drains, and Ocean Bottom v3.2.0，海面及天然湖面取 1:10m Ocean 和 Lakes。按海陆重新设色，排除了标为 Reservoir 的湖泊要素。Natural Earth 数据为公有领域。
+陆地 https://www.naturalearthdata.com/downloads/10m-cross-blend-hypso/shaded-relief/
+海底 https://www.naturalearthdata.com/downloads/10m-cross-blend-hypso/cross-blended-hypso-with-relief-water-drains-and-ocean-bottom/
+海岸 https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/
+湖泊 https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/
+授权 https://www.naturalearthdata.com/about/terms-of-use/
+
+地形、水岸和湖盆反映现代自然地理；适合作为各历史图层的共同参照。上色结合了高程、坡向以及 Natural Earth 的气候色彩，局部色值不能单独换算为精确海拔。
+
+点选读数来自同一 ETOPO 2022 的 60 弧秒网格。查询范围是东经 70° 至 140°、北纬 4° 至 56°。每 5 角分取一个代表点，点选位置对应最近的代表点，结果取整至 10 米，负值表示该地表低于海平面。周边高差取约 11 公里见方范围内源栅格的最大值减最小值；东西方向按纬度调整窗口宽度，使实际长度接近南北方向。
