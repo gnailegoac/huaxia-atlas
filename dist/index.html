@@ -5,14 +5,18 @@
 <meta name="theme-color" content="#081217"><title>舆时 · 中国历史地球仪</title>
 <meta name="description" content="在可旋转的地球上查看从远古至东晋的中国历史疆域和地名，沿河流和山脉探索地形。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
-<link rel="stylesheet" href="./globe/interface.css">
+<link rel="stylesheet" href="./globe/interface.css?v=9b509206">
 <link rel="preload" href="./assets/geo/globe/earth.webp" as="image" type="image/webp">
 <script defer src="./atlas-data.js"></script>
-<script defer src="./globe/history.js"></script>
+<script defer src="./globe/annual-boundaries.js?v=bd7cbc6c"></script>
+<script defer src="./globe/qin-boundaries.js?v=564a0021"></script>
+<script defer src="./globe/dated-corrections.js?v=4607b254"></script>
+<script defer src="./globe/dated-places.js?v=e02c402d"></script>
+<script defer src="./globe/history.js?v=46348ca0"></script>
 <script defer src="./assets/geo/globe/hydro.js"></script>
 <script defer src="./assets/geo/globe/tex-elevation.js"></script>
 <script defer src="./globe/globe.js?v=a804e739"></script>
-<script defer src="./globe/interface.js"></script>
+<script defer src="./globe/interface.js?v=f6f96450"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -39,9 +43,10 @@
 <aside class="rail" aria-label="时间与图层">
   <section class="time">
     <div class="eyebrow"><span class="mark"></span><span id="eraName">三国</span></div>
-    <button id="timeOpen" title="选择年代" aria-label="选择年代"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span><svg><use href="#i-down"/></svg></button>
+    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="420" aria-valuenow="250" aria-valuetext="公元250年" title="点选后可用滚轮或方向键逐年切换"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
+    <div class="timeNav"><button id="previous" aria-label="上一年" title="上一年"><svg><use href="#i-prev"/></svg></button><button id="indexOpen" aria-haspopup="dialog">选择年份</button><button id="next" aria-label="下一年" title="下一年"><svg><use href="#i-next"/></svg></button></div>
+    <span id="yearHelp" class="sr">滚轮向上或右方向键前进一年，滚轮向下或左方向键后退一年。按回车可输入年份。</span>
     <p id="timeNote" hidden></p>
-    <div class="timeNav"><button id="previous" aria-label="上一历史图幅"><svg><use href="#i-prev"/></svg></button><button id="indexOpen">选择年代</button><button id="next" aria-label="下一历史图幅"><svg><use href="#i-next"/></svg></button></div>
   </section>
   <div id="railSettings"><section id="settings">
     <h2>球面图层</h2><div class="layers" id="layers"></div>
@@ -62,7 +67,7 @@
 </div>
 <section class="discover" aria-label="地形近看"><h2>地形近看</h2><div><button data-view="yellow">黄河中游<svg><use href="#i-arrow"/></svg></button><button data-view="sichuan">四川盆地<svg><use href="#i-arrow"/></svg></button></div></section>
 </main>
-<dialog id="timeDialog"><div class="dialog-head"><h2>选择年代</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前260 或 250" autocomplete="off"><button type="submit">前往</button></form><p class="error" id="timeError" hidden></p><div class="scroll-list" id="timeList"></div></dialog>
+<dialog id="timeDialog"><div class="dialog-head"><h2>选择年份</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前260 或 250" autocomplete="off"><button type="submit">前往</button></form><p class="error" id="timeError" hidden></p><h3 class="jumpTitle">快捷年份</h3><div class="scroll-list" id="timeList"></div></dialog>
 <dialog id="searchDialog"><div class="dialog-head"><h2>查找地名</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><label class="sr" for="searchInput">古名或今名</label><input id="searchInput" placeholder="输入古名或今名" autocomplete="off"><div class="scroll-list" id="results"></div></dialog>
 <dialog id="layersDialog"><div class="dialog-head"><h2>地球图层</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div id="mobileSettingsSlot"></div></dialog>
 <dialog id="aboutDialog"><div class="dialog-head"><h2>制图说明</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="sources" id="sources"></div></dialog>

@@ -2,15 +2,18 @@
 
 [打开中国历史地球仪](https://gnailegoac.github.io/huaxia-atlas/)
 
-在可旋转的地球上，查看中国自约 170 万年前至公元 420 年东晋末的 26 幅历史地图。切换年代时，视角保持在原处，便于观察同一片山河上的疆域与地名变化。
+在可旋转的地球上逐年查看中国自远古至公元 420 年的历史疆域与地名。地图取所选年份的年末状态，420 年显示刘宋代晋之后。切换年份时保留视角，可以在同一位置读出政权归属和地名的变化。
 
 ## 怎样读图
 
-- 打开「选择年代」，选取图幅或直接输入年份，例如 `前260`。输入的年份没有独立图幅时，界面会注明同一时期最接近的参考图幅。史前点位采用现代考古遗址名。
+- 左箭头后退一年，右箭头前进一年。点选年份后，滚轮向上前进一年、向下后退一年，也可按左右方向键。公元前 1 年与公元 1 年直接相接。点「选择年份」或在年份上按回车，可以输入 `前260` 等年份直接跳转。
+- 例如从公元 262 年切到 263 年可看蜀汉灭亡前后的控制区。代表性政权范围按各图源的有效期取用，资料没有记录边线变化的年份可以相同。归属有争议或缺少当年疆界的地点保留说明或留白，史前遗址使用现代考古名称和约略年代。
 - 拖动地球旋转，滚轮或双指缩放。点击球面上的古地名可查看对应今址，也可以在「查找地名」输入古名或今名定位。
 - 选择「黄河中游」，沿渭河看关中平原，再向南看秦岭。点选地表可读取该处的近似海拔和周边约 11 公里见方的高差。「历史疆域」「当时地名」「主要河流」「地貌名称」可分别开关。
 
 疆域线表示历史重建的概略范围，各图幅的依据可在「制图说明」中查阅。地形、河道与湖岸采用现代自然地理资料，黄河下游等河段的历史位置与图中所示可能不同。
+
+公元前 1600 年至公元 420 年共有 2020 个可选年份，其中 1954 年至少有一处政权疆域可画。按政权名称和边线几何去重，共有 137 种疆域图面。看秦统一的进程可从前 229 年的邯郸开始，看东晋末关中的变化可从 417 年的长安开始。
 
 ## 本地预览
 
@@ -19,6 +22,8 @@
 ## 资料与授权
 
 - 主要疆域取自 Seshat Global History Databank 的 Cliopatria 数据集，经过筛选、边界简化与名称汉化，使用 CC BY 4.0 许可。[Cliopatria 数据集](https://github.com/Seshat-Global-History-Databank/cliopatria) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 战国、秦汉及部分晋代分期使用 DeanChensj《江山时序》的政权几何。上游基于 aourednik/historical-basemaps 并参考历史文献重绘，本项目提取政权层，按年份和政权名校核，派生数据沿用 GPL-3.0。[江山时序及各图层许可](https://github.com/DeanChensj/jiangshan-map) · [historical-basemaps](https://github.com/aourednik/historical-basemaps) · [随附许可全文](dist/assets/licenses/Jiangshan-GPL-3.0.txt)
+- 汉末及三国交替的局部控制区据 MC Production《兵国志》整理，涉及分区合并、海岸裁切及年末归属校核，派生数据使用 CC BY-SA 4.0。图中仅覆盖有依据的分区。原书及维基文库转录出处见上游开放资料。[专题地图](https://swordandstate.com/zh-hans/three-kingdoms/history-atlas/) · [原始数据与出处](https://swordandstate.com/history-open/atlas.json) · [授权说明](https://swordandstate.com/history-open/LICENSE.txt)
 - 公元前 260 年的七国疆域据 Philg88 的战国形势图配准、矢量化与简化，改编图层沿用 CC BY-SA 3.0 许可。[Philg88 原图](https://commons.wikimedia.org/wiki/File:EN-WarringStatesAll260BCE.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - 高程数据来自 NOAA NCEI 的 ETOPO 2022。中国及周边的地表读数取最近的 5 角分采样点，四舍五入到十米。周边高差为采样点附近最高与最低地形之差。[ETOPO 2022 全球地形模型](https://doi.org/10.25921/fd45-gt74)
 - 地形设色、阴影、河流与湖岸采用 Natural Earth 的公有领域数据。[分层设色与阴影](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/) · [河流](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) · [使用条款](https://www.naturalearthdata.com/about/terms-of-use/)
