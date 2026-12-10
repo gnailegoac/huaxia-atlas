@@ -13,6 +13,20 @@ for(const [,script] of document.matchAll(/<script defer src="\.\/([^"?]+)(?:\?[^
 }
 const {atYear,lastYear}=window.GLOBE_HISTORY;
 
+test('minor European pins are spaced around the year’s key cities and each other',()=>{
+  const city={lon:2,lat:48,rank:1,world:true,major:true};
+  const village=lon=>({lon,lat:48,rank:4,world:true,zone:'europe'});
+  const nearby=village(2.3), distant=village(6), adjacent=village(6.1);
+  const overseas={...village(130),zone:'asia'};
+  const spacing=window.WORLD_NAVIGATION.settlementSpacing([city,nearby,distant,adjacent,overseas]);
+  assert.equal(spacing.size,3);
+  assert.ok(!spacing.has(city) && !spacing.has(overseas));
+  assert.ok(spacing.get(adjacent)>spacing.get(nearby));
+  assert.ok(spacing.get(nearby)>spacing.get(distant));
+  const withoutCity=window.WORLD_NAVIGATION.settlementSpacing([nearby,distant,adjacent]);
+  assert.ok(withoutCity.get(nearby)>spacing.get(nearby));
+});
+
 test('one date resolves the world and the original regional histories together',()=>{
   const frame=atYear(1644);
   assert.equal(lastYear,1644);
@@ -92,6 +106,31 @@ test('occupation, mobile courts and grouped territories do not acquire a nearby 
   const early=atYear(1370);
   assert.ok(!early.regions.some(r=>r.originalName==='Timurid Empire'));
   assert.ok(early.places.some(p=>p.name==='撒马尔罕'&&p.capitalPolities?.includes('Timurid Empire')));
+});
+
+test('the Frankish court and Mettis have independent dates and one point per city',()=>{
+  const polity='Kingdom of the Franks';
+  for(const year of [629,633,638]){
+    const {frame,info}=capitalProfile(year,polity);
+    assert.equal(info.capital,'巴黎');
+    assert.equal(info.capitalKind,'王廷驻地');
+    assert.equal(frame.places.filter(p=>p.name==='巴黎').length,1);
+    const points=frame.places.filter(p=>p.lon===6.1742 && p.lat===49.1181);
+    assert.equal(points.length,1);
+    assert.equal(points[0].name,'梅蒂斯');
+    assert.ok(points[0].major && points[0].aliases.includes('Divo Durimedio Matricorum'));
+    assert.ok(points[0].aliases.includes('Metz') && points[0].aliases.includes('梅斯'));
+  }
+  for(const y of [628,639]){
+    const paris=atYear(y).places.filter(p=>p.name==='巴黎');
+    assert.equal(paris.length,1);
+    assert.ok(!paris[0].capitalPolities?.includes(polity));
+  }
+  const metzAt=y=>atYear(y).places.filter(p=>p.lon===6.1742 && p.lat===49.1181).map(p=>p.name);
+  assert.deepEqual(metzAt(250),['迪沃杜隆']);
+  assert.deepEqual(metzAt(510),['梅迪奥马特里基人的迪沃杜鲁姆']);
+  assert.deepEqual(metzAt(511),['梅蒂斯']);
+  assert.deepEqual(metzAt(925),['梅蒂斯']);
 });
 
 test('two jurisdictions can share a map point and keep their own court attribution',()=>{

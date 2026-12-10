@@ -61,5 +61,36 @@
   const milestones=rows.map(([year,group,title,detail,area,lon,lat,source,sourceUrl])=>({
     year,group,title,detail,area,lon,lat,source,sourceUrl
   }));
-  window.WORLD_NAVIGATION={areas,nearArea,areaOf,milestones};
+  function settlementSpacing(places) {
+    const anchors=[], remaining=[], spacing=new Map();
+    const radians=Math.PI/180;
+    for (const place of places) {
+      const inEurope=place.zone==='europe'||nearArea('europe',place.lon,place.lat);
+      if (!inEurope) continue;
+      const lon=place.lon*radians, lat=place.lat*radians;
+      const location=[Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat)];
+      if (place.major||place.capitalOf||place.rank===1) anchors.push(location);
+      else if (place.world && place.rank>=3) remaining.push({place,location,distanceSquared:4});
+    }
+    // Choose the most isolated site next. Its chord distance to earlier sites
+    // gives nested detail levels that stay stable when the globe is rotated.
+    function measureFrom([x,y,z]) {
+      for (const site of remaining) {
+        const [sx,sy,sz]=site.location;
+        site.distanceSquared=Math.min(site.distanceSquared,(sx-x)**2+(sy-y)**2+(sz-z)**2);
+      }
+    }
+    for (const anchor of anchors) measureFrom(anchor);
+    while (remaining.length) {
+      let farthest=0;
+      for (let i=1;i<remaining.length;i++) {
+        if (remaining[i].distanceSquared>remaining[farthest].distanceSquared) farthest=i;
+      }
+      const [site]=remaining.splice(farthest,1);
+      spacing.set(site.place,Math.sqrt(site.distanceSquared));
+      measureFrom(site.location);
+    }
+    return spacing;
+  }
+  window.WORLD_NAVIGATION={areas,nearArea,areaOf,milestones,settlementSpacing};
 })();

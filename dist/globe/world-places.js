@@ -8,6 +8,8 @@
     constantine:['乌得勒支大学 · Constantinople through the Ages','https://research-portal.uu.nl/ws/files/248133413/9789004710986-BP000009.pdf'],
     ottoman:['《奥斯曼帝国百科全书》· Istanbul','https://psi424.cankaya.edu.tr/uploads/files/Agoston%20and%20Masters%2C%20Enc%20of%20Ott%20Empire.PDF#page=325'],
     lutetia:['法国文化部 · 罗马时代的卢泰西亚','https://archeologie.culture.gouv.fr/paris/en/early-roman-city'],
+    medievalParis:['《法国史辞典》· 中世纪巴黎','https://www.larousse.fr/archives/histoire_de_france/page/917'],
+    mettis:['梅斯市文保报告 · 墨洛温与加洛林时期的梅蒂斯','https://metz.fr/pages/conseil_municipal/seances/cm161124/doc/30_d1479823326140.pdf#page=93'],
     london:['伦敦博物馆 · 伦迪尼乌姆年表','https://www.londonmuseum.org.uk/collections/london-stories/timeline-roman-london-londinium/'],
     baghdad:['《伊朗百科全书》· 巴格达与阿拔斯王朝','https://www.iranicaonline.org/articles/baghdad/baghdad-iranian-connection-i-pr-mongol/'],
     seoul:['首尔市政府 · 城市沿革','https://english.seoul.go.kr/seoul-views/meaning-of-seoul/1-history/'],
@@ -127,6 +129,7 @@
     [50,300,-0.09,51.51,'伦迪尼乌姆','Londinium|Roman London','英国伦敦城','london'],
     [1100,1644,-0.09,51.51,'伦敦','London|Londres','英国伦敦',426],
     [1,300,2.34,48.85,'卢泰西亚','Lutetia|Lutèce|吕泰西亚','法国巴黎', 'lutetia'],
+    [508,1099,2.35,48.85,'巴黎','Paris|Parisius','法国巴黎','medievalParis'],
     [1100,1644,2.35,48.85,'巴黎','Paris','法国巴黎',600],
     [1000,1644,12.34,45.43,'威尼斯','Venezia|Venetia|Venice','意大利威尼斯',394,'都城',['威尼斯共和国','Republic of Venice']],
     [1250,1491,-3.60,37.18,'格拉纳达','Gharnāṭa|Granada','西班牙格拉纳达',314,'都城',['格拉纳达酋长国','Emirate of Granada']],
@@ -276,14 +279,21 @@
   // At manually edited city sites even out-of-period source rows are suppressed:
   // a conventional broad corpus period can predate the founding of a city.
   const curated=records.slice();
+  const mettisFrom=511;
   for (const [from,to,name,modern,lon,lat,zone,id,nameId,aliases] of window.PLEIADES_PLACE_ROWS) {
     if (curated.some(p=>Math.abs(p.lon-lon)<.075&&Math.abs(p.lat-lat)<.075)) continue;
-    records.push({from,to,name,modern,lon,lat,zone,aliases,kind:'古城邑 · 分期著录',world:true,rank:4,minZoom:3,
+    // The local Mettis chronology overlaps the broad late Roman name period.
+    const nameTo=id==='108927' && nameId==='divo-durimedio-matricorum' ? Math.min(to,mettisFrom-1) : to;
+    if(from>nameTo)continue;
+    records.push({from,to:nameTo,name,modern,lon,lat,zone,aliases,kind:'古城邑 · 分期著录',world:true,rank:4,minZoom:3,
       nameBasis:/\p{Script=Han}/u.test(name)?'按分期著录的古名中文译写':'古名的文献著录分期',
       source:'Pleiades · 古名原文与年代（CC BY 3.0）',
       sourceUrl:'https://pleiades.stoa.org/places/'+id+'/'+nameId,
       license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'});
   }
+  region('europe',[
+    [mettisFrom,925,6.1742,49.1181,'梅蒂斯','Mettis|Metz|梅斯|Divodurum|Divo Durimedio Matricorum|Divo Dvrimedio Matricorvm|梅迪奥马特里基人的迪沃杜鲁姆','法国梅斯','mettis'],
+  ]);
   function seatPoint(row) {
     return {...row,kind:row.kind||'都城',aliases:row.aliases||[],world:true,rank:1,major:true,
       nameBasis:'历史地名',capitalPolities:[row.polity]};

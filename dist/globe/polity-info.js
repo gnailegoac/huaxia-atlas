@@ -154,7 +154,11 @@
     const overrides = region.world ? [] : frame.regions.filter(r=>r.overlayLocal);
     const found = new Set();
     const seats = new Set(Array.isArray(capital) ? capital.map(p=>p.name) : [capital]);
-    for (const {name,lon,lat} of frame.places) {
+    for (const place of frame.places) {
+      // A polity card highlights key places. Minor European settlements remain
+      // available in the gazetteer and on the detailed map.
+      if (place.zone === 'europe' && place.rank > 2 && !place.major) continue;
+      const {name,lon,lat} = place;
       if (seats.has(name) || found.has(name)) continue;
       if (covers(geometry,lon,lat) && !overrides.some(r=>covers(r.geometry,lon,lat))) {
         found.add(name);

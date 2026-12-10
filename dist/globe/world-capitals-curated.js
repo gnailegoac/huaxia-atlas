@@ -114,6 +114,10 @@
   seat('Itza Mayans', 1525, 1644, '诺赫佩滕', -89.89, 16.93, 'north-america',
     ['塔亚萨尔考古项目 · 伊察王都的位置与名称', 'https://www.itzaarchaeology.com/wp-content/uploads/2014/07/Proyecto-Arqueologico-Tayasal-Informe-2012.pdf#page=3'], ['Noj Petén', 'Nojpetén', 'Taitza']);
 
+  // Dagobert's court used Paris and several nearby palaces until his death in January 639.
+  seat('Kingdom of the Franks', 629, 638, '巴黎', 2.35, 48.85, europe,
+    ['《法国史辞典》· 达戈贝尔特一世的王廷', 'https://www.larousse.fr/archives/histoire_de_france/page/335'],
+    ['Paris', 'Parisius'], '王廷驻地');
   const paris = ['《拉鲁斯百科全书》· 巴黎历史', 'https://www.larousse.fr/encyclopedie/divers/histoire_de_Paris/187123'];
   seat('Kingdom of France', 1200, 1417, '巴黎', 2.35, 48.85, europe, paris, ['Paris'], '政务中心');
   seat('Kingdom of France', 1436, 1587, '巴黎', 2.35, 48.85, europe, paris, ['Paris'], '政务中心');

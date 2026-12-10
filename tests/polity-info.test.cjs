@@ -67,6 +67,19 @@ test('mapped places exclude polygon holes and capitals and do not transfer owner
   assert.equal(window.polityInfoAt(frame,{...region}),null);
 });
 
+test('polity cards reserve European place examples for important sites', () => {
+  const region = {name:'法兰克王国',world:true,geometry:{type:'Polygon',coordinates:[
+    [[0,43],[10,43],[10,52],[0,52],[0,43]],
+    [[7,46],[9,46],[9,49],[7,49],[7,46]],
+  ]}};
+  const town = {name:'第十二里程碑',zone:'europe',rank:4,lon:6.3,lat:48.9};
+  const important = {name:'主要城市',zone:'europe',rank:2,major:true,lon:4,lat:48};
+  const excluded = {...important,name:'边界孔洞内的城址',lon:8};
+  const frame = {year:633,regions:[region],places:[town,excluded,important]};
+  assert.deepEqual(window.polityInfoAt(frame,region).places, [important.name]);
+  assert.deepEqual(window.polityInfoAt({...frame,places:[town]},region).places, []);
+});
+
 test('dated seats have a source and use the same point shown on the globe', () => {
   for (const [year,name,capital,kind] of [
     [-1000,'周','镐京','都城'], [-384,'秦','雍','都城'], [-383,'秦','栎阳','都城'],
