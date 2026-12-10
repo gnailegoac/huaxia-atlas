@@ -6,9 +6,9 @@
 <meta name="description" content="在可旋转的地球上逐年探索远古至公元1644年的世界历史疆域、政权与当时的地名。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
 <link rel="stylesheet" href="./globe/interface.css?v=9b509206">
-<link rel="stylesheet" href="./globe/sidebar.css?v=42dda030">
+<link rel="stylesheet" href="./globe/sidebar.css?v=3762e8ef">
 <link rel="stylesheet" href="./globe/year-dial.css?v=bfeb8a80">
-<link rel="stylesheet" href="./globe/theme.css?v=c5b77610">
+<link rel="stylesheet" href="./globe/theme.css?v=f76bf7a5">
 <link rel="preload" href="./assets/geo/globe/earth.webp" as="image" type="image/webp">
 <script defer src="./globe/milestones.js?v=6aec8f45"></script>
 <script defer src="./atlas-data.js"></script>
@@ -55,7 +55,6 @@
 </header>
 <main>
 <aside class="rail" aria-label="年代与疆域">
-  <div class="railScroll">
   <section class="time">
     <div class="timeHeading"><h2>年代</h2><span class="dialHint">点选后滚动</span><span id="eraName">3 世纪</span></div>
     <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="1644" aria-valuenow="250" aria-valuetext="公元250年" title="点选后，向下滚到下一年，向上滚到上一年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
@@ -68,7 +67,6 @@
     <div id="regionList"></div>
     <div id="regionDetails" hidden></div>
   </section>
-  </div>
   <div class="railTools">
     <button id="regionsOpen" aria-controls="regionPanel" aria-expanded="false"><svg><use href="#i-region"/></svg>疆域</button>
     <button id="mobileSettings" aria-haspopup="dialog" aria-label="地球图层"><svg><use href="#i-sliders"/></svg>地球图层<svg class="toolsArrow"><use href="#i-next"/></svg></button>

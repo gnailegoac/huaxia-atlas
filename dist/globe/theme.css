@@ -146,7 +146,7 @@ dialog input::placeholder {color:#abb5a6;}
 .list-row {border-bottom-color:#53615170;}
 .list-row strong,.sources h3 {color:#e5e6d7;}
 .list-row>span,.list-row>small {color:#b1bdaf;}
-.scroll-list,#timeList,.railScroll,dialog {scrollbar-color:#63715f #17251e;scrollbar-width:thin;}
+.scroll-list,#timeList,.regionPanel,dialog {scrollbar-color:#63715f #17251e;scrollbar-width:thin;}
 #timeDialog {width:min(570px,calc(100vw - 28px));max-height:86dvh;}
 #timeDialog[open] {display:flex;flex-direction:column;}
 #timeDialog .dialog-head,#timeForm,.milestoneHeader {flex:none;}

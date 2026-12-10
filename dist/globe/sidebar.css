@@ -13,18 +13,14 @@
 }
 .rail {
   top: clamp(16px, 3dvh, 38px); bottom: 72px;
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; align-items: stretch;
   background: linear-gradient(145deg,#1a292c 0%,#112023 39%,#101c20 85%);
   border: 1px solid #354749; border-top-color: #526161;
   border-radius: 14px;
   box-shadow: inset 0 1px #ffffff06, 0 14px 36px #030c1229;
-  overflow: hidden;
+  overflow: clip;
 }
-.railScroll {
-  min-height: 0; flex: 1 1 auto; overflow: auto; overscroll-behavior: contain;
-  scrollbar-width: thin; scrollbar-color: #415353 transparent;
-}
-.time {padding: 20px var(--rail-inset) 16px;}
+.time {flex: none; padding: 20px var(--rail-inset) 16px;}
 .timeHeading,.regionTop {display:flex; align-items:center; gap:9px;}
 .timeHeading {justify-content:space-between; margin-bottom:12px;}
 .dialHint {margin-right:auto;font-size:10px;letter-spacing:.03em;color:#97aaa3;}
@@ -45,7 +41,11 @@
 .time .timeNav button:hover:not(:disabled) {background:#233337;border-color:#73817a;color:#f0eee1;}
 .time .timeNav #indexOpen {background:transparent;border-color:transparent;letter-spacing:.09em;text-decoration:none;}
 .time #timeNote {margin:8px 0 0;text-align:center;font-size:10px;letter-spacing:.07em;color:#a1b2ad;}
-.regionPanel {padding: 16px var(--rail-inset) 19px;border-top:1px solid var(--rail-rule);}
+.regionPanel {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain;
+  padding: 16px var(--rail-inset) 19px; border-top: 1px solid var(--rail-rule);
+}
 .regionTop {min-height:25px;margin-bottom:7px;justify-content:space-between;}
 #regionCount {font:12px/1.4 var(--ui);color:#a0b1ac;font-variant-numeric:tabular-nums;}
 .regionRow {
@@ -94,7 +94,7 @@
 .sourceNotes {margin-top:4px;font-size:11px;}
 .sourceNotes p {margin:4px 0;}
 .sourceNotes a {display:block;color:#c6d8bb;text-underline-offset:3px;margin:4px 0;}
-.railTools {margin-top:auto;border-top:1px solid var(--rail-rule);padding:6px var(--rail-inset);background:#132125;}
+.railTools {flex:none;margin-top:auto;border-top:1px solid var(--rail-rule);padding:6px var(--rail-inset);background:#132125;}
 .railTools button {padding:9px 0;width:100%;display:flex;align-items:center;gap:9px;color:#c4d0ca;font-size:12px;}
 .railTools button svg {width:15px;height:15px;}
 .railTools .toolsArrow {margin-left:auto;width:13px;height:13px;}
@@ -114,7 +114,6 @@
 @media(max-width:760px) and (orientation:portrait) {
   :root{--edge:16px;}
   .rail {inset:10px 14px 97px;display:block;width:auto;pointer-events:none;overflow:visible;border:0;background:none;box-shadow:none;}
-  .railScroll{display:contents;}
   .time {
     display:grid;grid-template-columns:minmax(0,1.25fr) minmax(104px,1fr);grid-template-areas:"title controls" "dial meta";
     align-items:center;gap:3px 12px;
@@ -138,7 +137,7 @@
   }
   .railTools button svg{width:12px;height:12px;} .railTools .toolsArrow{display:none;}
   .regionPanel {
-    display:none;pointer-events:auto;position:absolute;inset:auto 0 0;max-height:34dvh;overflow:auto;
+    display:none;pointer-events:auto;position:absolute;inset:auto 0 0;max-height:34dvh;
     padding:10px 16px 14px;border:1px solid #52635f;border-radius:12px;
     background:linear-gradient(130deg,#1a2b2efc,#102025fc);box-shadow:0 6px 24px #06121580;
   }
@@ -159,7 +158,7 @@
 @media(orientation:landscape) and (max-height:510px), (orientation:landscape) and (max-width:760px) {
   :root{--edge:10px;--rail:clamp(180px,28vw,240px);}
   .rail{display:flex;inset:5px auto 6px var(--edge);width:var(--rail);pointer-events:auto;}
-  .railScroll{display:block;}.time{padding:7px 12px;max-width:none;}.timeHeading{margin-bottom:3px;}
+  .time{padding:7px 12px;max-width:none;}.timeHeading{margin-bottom:3px;}
   .time .timeNav{margin-top:3px;}.time .timeNav button{min-height:25px;height:25px;}
   .regionPanel{padding:7px 12px 11px;}.railTools{padding:2px 12px;}.railTools button{padding:4px 0;}
   .space{left:calc(var(--rail) + 18px);right:10px;top:0;bottom:36px;}.sceneFooter{left:calc(var(--rail) + 18px);right:10px;bottom:3px;}
