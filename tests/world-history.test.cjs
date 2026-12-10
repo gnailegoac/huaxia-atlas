@@ -13,18 +13,35 @@ for(const [,script] of document.matchAll(/<script defer src="\.\/([^"?]+)(?:\?[^
 }
 const {atYear,lastYear}=window.GLOBE_HISTORY;
 
-test('minor European pins are spaced around the year’s key cities and each other',()=>{
+test('the same scale and spacing rules govern settlements on every continent',()=>{
+  const {placeLabelLevels,showsPlace}=window.WORLD_NAVIGATION;
   const city={lon:2,lat:48,rank:1,world:true,major:true};
   const village=lon=>({lon,lat:48,rank:4,world:true,zone:'europe'});
   const nearby=village(2.3), distant=village(6), adjacent=village(6.1);
   const overseas={...village(130),zone:'asia'};
-  const spacing=window.WORLD_NAVIGATION.settlementSpacing([city,nearby,distant,adjacent,overseas]);
-  assert.equal(spacing.size,3);
-  assert.ok(!spacing.has(city) && !spacing.has(overseas));
-  assert.ok(spacing.get(adjacent)>spacing.get(nearby));
-  assert.ok(spacing.get(nearby)>spacing.get(distant));
-  const withoutCity=window.WORLD_NAVIGATION.settlementSpacing([nearby,distant,adjacent]);
-  assert.ok(withoutCity.get(nearby)>spacing.get(nearby));
+  const levels=placeLabelLevels([city,nearby,distant,adjacent,overseas]);
+  assert.equal(levels.size,4);
+  assert.ok(!levels.has(city) && levels.get(overseas).detail);
+  assert.ok(levels.get(adjacent).spacing>levels.get(nearby).spacing);
+  assert.ok(levels.get(nearby).spacing>levels.get(distant).spacing);
+  for (const place of [nearby,overseas]) {
+    assert.ok(!showsPlace(place,levels,4.205,1900,false));
+    assert.ok(showsPlace(place,levels,4.205,1900,false,true));
+  }
+  assert.ok(showsPlace(city,levels,1,350,true));
+  assert.ok(showsPlace(overseas,levels,12,4800,false));
+});
+
+test('regional seats survive a crowded group of prefectures while sparse sites remain visible',()=>{
+  const {placeLabelLevels,showsPlace}=window.WORLD_NAVIGATION;
+  const seat={kind:'都城',lon:120,lat:31};
+  const towns=[120.1,120.2,120.3,120.4,120.5,120.6,135].map(lon=>({kind:'治所',lat:31,lon}));
+  const levels=placeLabelLevels([seat,...towns]);
+  const visible=towns.filter(p=>showsPlace(p,levels,2.9,1200,false));
+  assert.equal(visible.length,1);
+  assert.ok(visible.includes(towns.at(-1)));
+  assert.ok(showsPlace(seat,levels,2.9,1200,false));
+  assert.ok(showsPlace(towns[0],levels,2.9,1200,false,true));
 });
 
 test('one date resolves the world and the original regional histories together',()=>{

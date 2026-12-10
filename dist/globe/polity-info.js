@@ -155,9 +155,9 @@
     const found = new Set();
     const seats = new Set(Array.isArray(capital) ? capital.map(p=>p.name) : [capital]);
     for (const place of frame.places) {
-      // A polity card highlights key places. Minor European settlements remain
+      // A polity card highlights key places. Minor settlements remain
       // available in the gazetteer and on the detailed map.
-      if (place.zone === 'europe' && place.rank > 2 && !place.major) continue;
+      if (place.rank > 2 && !place.major && !place.capitalOf) continue;
       const {name,lon,lat} = place;
       if (seats.has(name) || found.has(name)) continue;
       if (covers(geometry,lon,lat) && !overrides.some(r=>covers(r.geometry,lon,lat))) {

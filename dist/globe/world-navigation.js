@@ -61,36 +61,51 @@
   const milestones=rows.map(([year,group,title,detail,area,lon,lat,source,sourceUrl])=>({
     year,group,title,detail,area,lon,lat,source,sourceUrl
   }));
-  function settlementSpacing(places) {
-    const anchors=[], remaining=[], spacing=new Map();
+  const isSeat=place=>!!place.capitalOf||place.rank===1||/都|京师|行在/.test(place.kind||'');
+  function placeLabelLevels(places) {
+    const anchors=[], towns=[], settlements=[], levels=new Map();
     const radians=Math.PI/180;
     for (const place of places) {
-      const inEurope=place.zone==='europe'||nearArea('europe',place.lon,place.lat);
-      if (!inEurope) continue;
+      if (/战场|事件地点/.test(place.kind||'')) continue;
       const lon=place.lon*radians, lat=place.lat*radians;
       const location=[Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat)];
-      if (place.major||place.capitalOf||place.rank===1) anchors.push(location);
-      else if (place.world && place.rank>=3) remaining.push({place,location,distanceSquared:4});
+      if (isSeat(place)||place.major||place.rank===2) anchors.push(location);
+      else {
+        const group=place.rank>=3&&!place.major ? settlements : towns;
+        group.push({place,location,nearest:4});
+      }
     }
     // Choose the most isolated site next. Its chord distance to earlier sites
     // gives nested detail levels that stay stable when the globe is rotated.
-    function measureFrom([x,y,z]) {
+    function measureFrom([x,y,z],remaining) {
       for (const site of remaining) {
         const [sx,sy,sz]=site.location;
-        site.distanceSquared=Math.min(site.distanceSquared,(sx-x)**2+(sy-y)**2+(sz-z)**2);
+        site.nearest=Math.min(site.nearest,(sx-x)**2+(sy-y)**2+(sz-z)**2);
       }
     }
-    for (const anchor of anchors) measureFrom(anchor);
-    while (remaining.length) {
-      let farthest=0;
-      for (let i=1;i<remaining.length;i++) {
-        if (remaining[i].distanceSquared>remaining[farthest].distanceSquared) farthest=i;
+    for (const remaining of [towns,settlements]) {
+      const detail=remaining===settlements;
+      for (const anchor of anchors) measureFrom(anchor,remaining);
+      while (remaining.length) {
+        let farthest=0;
+        for (let i=1;i<remaining.length;i++) {
+          if (remaining[i].nearest>remaining[farthest].nearest) farthest=i;
+        }
+        const [site]=remaining.splice(farthest,1);
+        levels.set(site.place,{spacing:Math.sqrt(site.nearest),detail});
+        anchors.push(site.location);
+        measureFrom(site.location,remaining);
       }
-      const [site]=remaining.splice(farthest,1);
-      spacing.set(site.place,Math.sqrt(site.distanceSquared));
-      measureFrom(site.location);
     }
-    return spacing;
+    return levels;
   }
-  window.WORLD_NAVIGATION={areas,nearArea,areaOf,milestones,settlementSpacing};
+  function showsPlace(place,levels,zoom,radius,overview,active=false) {
+    if (/战场|事件地点/.test(place.kind||'')) return false;
+    if (active) return true;
+    if (zoom<(place.minZoom||0) || (overview&&!isSeat(place)&&!place.major)) return false;
+    const level=levels.get(place);
+    if (!level) return true;
+    return level.detail ? zoom>=4.8 && level.spacing*radius>=145 : level.spacing*radius>=115;
+  }
+  window.WORLD_NAVIGATION={areas,nearArea,areaOf,milestones,isSeat,placeLabelLevels,showsPlace};
 })();
