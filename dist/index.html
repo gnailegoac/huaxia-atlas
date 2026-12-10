@@ -6,9 +6,9 @@
 <meta name="description" content="在可旋转的地球上逐年探索远古至公元1644年的世界历史疆域、政权与当时的地名。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
 <link rel="stylesheet" href="./globe/interface.css?v=9b509206">
-<link rel="stylesheet" href="./globe/sidebar.css?v=8fdfeb42">
-<link rel="stylesheet" href="./globe/year-dial.css?v=bfeb8a80">
-<link rel="stylesheet" href="./globe/theme.css?v=f76bf7a5">
+<link rel="stylesheet" href="./globe/sidebar.css?v=2baf48d1">
+<link rel="stylesheet" href="./globe/year-dial.css?v=2cae0344">
+<link rel="stylesheet" href="./globe/theme.css?v=0b819142">
 <script defer src="./globe/milestones.js?v=6aec8f45" type="application/x-atlas-script"></script>
 <script defer src="./atlas-data.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/annual-boundaries.js?v=bd7cbc6c" type="application/x-atlas-script"></script>
@@ -38,13 +38,13 @@
 <script defer src="./globe/roman-magistrates.js?v=96c2e452" type="application/x-atlas-script"></script>
 <script defer src="./globe/ruler-facts.js?v=892bbfac" type="application/x-atlas-script"></script>
 <script defer src="./globe/polity-info.js?v=0d005711" type="application/x-atlas-script"></script>
-<script defer src="./globe/year-dial.js?v=615a1b76" type="application/x-atlas-script"></script>
+<script defer src="./globe/year-dial.js?v=b14a1d91" type="application/x-atlas-script"></script>
 <script defer src="./globe/region-panel.js?v=935c625c" type="application/x-atlas-script"></script>
 <script defer src="./assets/geo/globe/hydro.js" type="application/x-atlas-script"></script>
 <script defer src="./assets/geo/globe/tex-elevation.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-physical.js?v=93769962" type="application/x-atlas-script"></script>
 <script defer src="./globe/globe.js?v=58a34205" type="application/x-atlas-script"></script>
-<script defer src="./globe/interface.js?v=668b7045" type="application/x-atlas-script"></script>
+<script defer src="./globe/interface.js?v=8aeb48ae" type="application/x-atlas-script"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -70,10 +70,10 @@
 <main>
 <aside class="rail" aria-label="年代与疆域">
   <section class="time">
-    <div class="timeHeading"><h2>年代</h2><span class="dialHint">点选后滚动</span><span id="eraName">3 世纪</span></div>
-    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="1644" aria-valuenow="250" aria-valuetext="公元250年" title="点选后，向下滚到下一年，向上滚到上一年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
-    <div class="timeNav"><button id="previous" aria-label="上一年" title="上一年"><svg><use href="#i-prev"/></svg></button><button id="indexOpen" aria-haspopup="dialog">选择年份</button><button id="next" aria-label="下一年" title="下一年"><svg><use href="#i-next"/></svg></button></div>
-    <span id="yearHelp" class="sr">滚轮向下到下一年，向上到上一年。右方向键前进一年，左方向键后退一年。按回车可输入年份。</span>
+    <div class="timeHeading"><h2>年代</h2><span class="dialHint" aria-hidden="true">上下拨动<span class="wheelHint"> · 点选后滚动</span></span><span id="eraName">3 世纪</span></div>
+    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份拨盘" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="1644" aria-valuenow="250" aria-valuetext="公元250年" title="上下拖动调年，或点选后用滚轮调年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
+    <div class="timeNav"><button id="previous" aria-label="上一年" title="上一年"><svg><use href="#i-prev"/></svg></button><button id="indexOpen" aria-haspopup="dialog" aria-controls="timeDialog">选择年份<svg aria-hidden="true"><use href="#i-down"/></svg></button><button id="next" aria-label="下一年" title="下一年"><svg><use href="#i-next"/></svg></button></div>
+    <span id="yearHelp" class="sr">上下拖动拨盘可调年。点选后滚轮向下到下一年，向上到上一年。右方向键前进一年，左方向键后退一年。按回车可输入年份。</span>
     <p id="timeNote" hidden></p>
   </section>
   <section class="regionPanel" id="regionPanel" aria-label="疆域资料">

@@ -131,7 +131,7 @@ function goView(name, position, animate=true){
 }
 $('areaSelect').onchange=e=>goView(e.target.value||'world');
 const yearControl=$('timeOpen');
-const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear});
+const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear,onChange:applyYear});
 let shareTimer;
 function updateLink(){
   if(!frame || !/^https?:$/.test(yearLink.protocol))return;
@@ -243,18 +243,22 @@ $('next').onclick=()=>{yearControl.focus();stepYear(1);};
 yearControl.addEventListener('click',()=>yearControl.focus());
 let drag=null;
 yearControl.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'||!e.isPrimary)return;
+  if(!e.isPrimary||e.button!==0)return;
   drag={id:e.pointerId,y:e.clientY};yearControl.focus({preventScroll:true});
   yearControl.setPointerCapture(e.pointerId);
+  yearControl.classList.add('is-dragging');
 });
 yearControl.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
-  const step=Math.trunc((drag.y-e.clientY)/26);
-  if(!step)return;
-  drag.y-=step*26;
-  for(let i=0;i<Math.abs(step);i++)stepYear(Math.sign(step));
+  yearDial.rollBy((drag.y-e.clientY)/26);
+  drag.y=e.clientY;
 });
-yearControl.addEventListener('lostpointercapture',()=>{drag=null;});
+yearControl.addEventListener('lostpointercapture',e=>{
+  if(drag?.id!==e.pointerId)return;
+  drag=null;
+  yearDial.release();
+  yearControl.classList.remove('is-dragging');
+});
 yearControl.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   switch(e.key){

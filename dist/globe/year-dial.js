@@ -13,16 +13,18 @@
     return node;
   }
 
-  window.createYearDial = (host, {min, max}) => {
+  window.createYearDial = (host, {min, max, onChange}) => {
     const face = element('div', 'dial-face');
     face.setAttribute('aria-hidden', 'true');
+    const crown = element('span', 'dial-crown');
+    crown.setAttribute('aria-hidden', 'true');
     host.classList.add('year-dial');
-    host.replaceChildren(face);
+    host.replaceChildren(face, crown);
 
     const rows = new Map();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const first = toPosition(min), last = toPosition(max);
-    let position, target, velocity = 0, lastTime, timer = 0;
+    let position, target, dragPosition = null, velocity = 0, lastTime, timer = 0;
 
     function addRow(index) {
       const year = toYear(index);
@@ -43,6 +45,8 @@
 
     function paint() {
       const center = Math.round(position);
+      // One year advances one ridge. Only the fractional turn affects its texture.
+      crown.style.setProperty('--turn', (position - center).toFixed(4));
       const lower = Math.max(center - 2, first);
       const upper = Math.min(center + 2, last);
       for (const [index, row] of rows) {
@@ -64,12 +68,12 @@
         // The softer angular foreshortening keeps neighbouring figures legible.
         const angle = offset * anglePerYear;
         const depth = Math.cos(angle);
-        const size = .45 + .55 * depth * depth * depth;
+        const size = .55 + .45 * depth * depth;
         row.style.setProperty('--travel', Math.sin(angle).toFixed(4));
         row.style.setProperty('--tilt', (-angle * .65).toFixed(4) + 'rad');
         row.style.setProperty('--size', size.toFixed(4));
         row.style.setProperty('--front-light', (100 * depth * depth).toFixed(1) + '%');
-        row.style.opacity = Math.max(0,1 - .70 * distance ** 1.65).toFixed(3);
+        row.style.opacity = Math.max(0,1 - .49 * distance ** 1.9).toFixed(3);
         const crossesEra = (index < 0) !== (target < 0);
         row.style.setProperty('--era-opacity', crossesEra ? 1 : Math.max(0, 1 - distance * 1.8).toFixed(3));
         row.style.setProperty('--unit-opacity', Math.max(0, 1 - distance * 1.8).toFixed(3));
@@ -93,19 +97,44 @@
       timer = position === target && velocity === 0 ? 0 : requestAnimationFrame(animate);
     }
 
+    function settle() {
+      if (timer || position === target) return;
+      lastTime = performance.now();
+      timer = requestAnimationFrame(animate);
+    }
+
     return {
+      rollBy(years) {
+        if (!years) return;
+        cancelAnimationFrame(timer);
+        timer = 0;
+        velocity = 0;
+        dragPosition = Math.min(last, Math.max(first, (dragPosition ?? target) + years));
+        const nearest = Math.round(dragPosition);
+        if (nearest !== target) {
+          onChange(toYear(nearest));
+        } else {
+          position = reduced.matches ? target : dragPosition;
+          paint();
+        }
+      },
+      release() {
+        dragPosition = null;
+        settle();
+      },
       setYear(year) {
         if (!Number.isInteger(year) || year === 0 || year < min || year > max) return;
         const next = toPosition(year);
         if (next === target) return;
+        if (dragPosition !== null && Math.round(dragPosition) !== next) dragPosition = null;
         const previous = rows.get(target);
         if (previous) for (const child of previous.children) child.removeAttribute('id');
-        const adjacent = Math.abs(next - target) === 1 && !reduced.matches;
+        const adjacent = dragPosition === null && Math.abs(next - target) === 1 && !reduced.matches;
         target = next;
         if (!adjacent) {
           cancelAnimationFrame(timer);
           timer = 0;
-          position = target;
+          position = reduced.matches ? target : (dragPosition ?? target);
           velocity = 0;
         }
         paint();
@@ -113,10 +142,7 @@
         prefix.id = 'prefix';
         number.id = 'year';
         suffix.id = 'suffix';
-        if (adjacent && !timer) {
-          lastTime = performance.now();
-          timer = requestAnimationFrame(animate);
-        }
+        if (adjacent) settle();
       }
     };
   };

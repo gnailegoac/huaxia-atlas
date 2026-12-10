@@ -1,8 +1,10 @@
 #timeOpen.year-dial {
   --dial-height: 148px;
-  --dial-radius: 65px;
+  --dial-radius: 59px;
   --dial-type: 76px;
-  --era-room: 88px;
+  --era-room: 76px;
+  --crown-w: 21px;
+  --drum-right: calc(var(--crown-w) + 12px);
   --unit-type: 11px;
   --unit-gap: 8px;
   position: relative;
@@ -15,38 +17,46 @@
   margin: 0;
   overflow: hidden;
   isolation: isolate;
-  border: 0;
-  border-radius: 10px;
+  border: 1px solid;
+  border-color: #101915 #566052 #657061 #1b241d;
+  border-radius: 12px;
   outline: 0;
-  cursor: ns-resize;
+  cursor: grab;
   user-select: none;
-  background:
-    radial-gradient(95% 42% at 33% 42%, #c7c7a717, transparent 85%),
-    linear-gradient(90deg, #0610114d, transparent 9% 91%, #0610114d),
-    linear-gradient(180deg, #0b1619 0%, #101f22 10%, #202f31 28%, #2b3c3a 44%, #2b3938 52%, #1a2b2d 74%, #0e1c1f 92%, #0a1618 100%);
-  box-shadow: inset 0 2px 5px #0610137a, inset 0 -1px 3px #0814168f, 0 1px 1px #a5b7a91c;
+  background: linear-gradient(180deg,#0c1310,#080e0b 23%,#18211b 52%,#090f0d 83%);
+  box-shadow: inset 0 2px 5px #040805bd, 0 1px 0 #c8c1a91a;
 }
+#timeOpen.year-dial.is-dragging {cursor: grabbing;}
+#timeOpen.year-dial:focus {border-color:#706e58 #8c8e72 #8c8e72 #555b49;}
+/* A fixed index on the housing aligns with the selected face of the drum. */
 #timeOpen.year-dial::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 1;
+  left: 1px;
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  z-index: 2;
   pointer-events: none;
-  border-radius: inherit;
-  background: radial-gradient(ellipse at center, #d6d9b910, transparent 73%);
-  opacity: 0;
-  transition: opacity .24s ease;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+  background: var(--brass);
 }
-#timeOpen.year-dial:focus::before {opacity: 1;}
 #timeOpen.year-dial:focus-visible {
-  outline: 1px solid #abc2b5;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .dial-face {
   position: absolute;
-  inset: 0;
+  inset: 3px var(--drum-right) 3px 4px;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 6px / 20%;
   perspective: 560px;
   pointer-events: none;
+  background:
+    linear-gradient(90deg,#060b0875,transparent 8%,#d1d7b707 46%,transparent 87%,#07100b91),
+    linear-gradient(180deg,#0c1411 0%,#1b2721 9%,#32433a 26%,#47564a 43%,#3c4c42 52%,#2c3b32 67%,#1c2a23 84%,#0a120e 100%);
+  box-shadow: inset 0 1px 0 #96a08b60,inset 0 -1px 0 #7c897147;
 }
 .dial-face::before, .dial-face::after {
   content: "";
@@ -56,11 +66,41 @@
 }
 .dial-face::before {
   background-image: var(--finish-grain, none);
-  opacity: .35;
+  opacity: .48;
 }
 .dial-face::after {
-  background: linear-gradient(90deg, #bcc7b559, #bcc7b50a 1.5px, transparent 5px calc(100% - 5px), #bcc7b50a calc(100% - 1.5px), #bcc7b54d);
-  mask-image: linear-gradient(180deg, transparent 7%, #000 42% 52%, transparent 93%);
+  pointer-events: none;
+  border-inline: 1px solid #c1c7aa4a;
+  mask-image: linear-gradient(180deg,transparent,#000 25% 70%,transparent);
+}
+/* The narrow knurled thumbwheel shares the drum's horizontal axle. */
+.dial-crown {
+  position: absolute;
+  pointer-events: none;
+  width: var(--crown-w);
+  right: 5px;
+  top: 11%;
+  bottom: 11%;
+  overflow: hidden;
+  border: 1px solid #6a634d;
+  border-inline-color: #b5ac8c #4f5243;
+  border-radius: 4px / 15%;
+  background: linear-gradient(90deg,#4c5144,#a99f80 18%,#c3b796 61%,#8a8770 89%,#525648);
+  box-shadow: -2px 0 2px #050a07a6,2px 0 2px #030805a8;
+}
+.dial-crown::before,.dial-crown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dial-crown::before {
+  --pitch: 6px;
+  inset-block: calc(-1 * var(--pitch));
+  background: repeating-linear-gradient(180deg,#f4ebc94f 0px,#f4ebc94f 1px,#403e2d20 2px,#272c2385 4px,#55544450 5px,transparent var(--pitch));
+  transform: translateY(calc(var(--turn, 0) * -1 * var(--pitch)));
+}
+.dial-crown::after {
+  background: linear-gradient(180deg,#111910f5 0%,#171c1599 12%,transparent 36%,#fcebc61c 47%,transparent 60%,#1c231ab8 86%,#101810f5);
 }
 .dial-row {
   position: absolute;
@@ -105,22 +145,28 @@
   justify-content: center;
 }
 @media (min-width: 761px) and (max-height: 720px) {
-  #timeOpen.year-dial {--dial-height: 118px; --dial-radius: 52px; --dial-type: 60px;}
+  #timeOpen.year-dial {--dial-height: 118px; --dial-radius: 47px; --dial-type: 60px;}
 }
 @media (max-width: 760px), (max-height: 510px) and (orientation: landscape) {
   #timeOpen.year-dial {
     --dial-height: 88px;
-    --dial-radius: 38px;
+    --dial-radius: 33px;
     --dial-type: 46px;
-    --era-room: 58px;
+    --era-room: 43px;
+    --crown-w: 13px;
+    --drum-right: 21px;
     --unit-type: 9px;
     --unit-gap: 4px;
     width: min(var(--dial-mobile-width, 192px), 100%);
   }
+  .dial-crown {right: 3px;}
+  .dial-crown::before {--pitch: 5px;}
+  .dial-face {inset-block: 2px;}
+  #timeOpen.year-dial::before {width: 5px;height: 5px;top: calc(50% - 2.5px);}
 }
 @media (max-height: 510px) and (orientation: landscape) {
-  #timeOpen.year-dial {--dial-height: 69px; --dial-radius: 30px; --dial-type: 36px; width: 100%;}
+  #timeOpen.year-dial {--dial-height: 69px; --dial-radius: 26px; --dial-type: 36px; width: 100%;}
 }
-@media (prefers-reduced-motion: reduce) {
-  #timeOpen.year-dial::before {transition: none;}
+@media (max-width:360px) and (orientation:portrait) {
+  .time #timeOpen.year-dial {width:calc(100% + 8px);max-width:none;}
 }

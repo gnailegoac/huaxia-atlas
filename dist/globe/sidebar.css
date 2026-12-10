@@ -23,7 +23,7 @@
 .time {flex: none; padding: 20px var(--rail-inset) 16px;}
 .timeHeading,.regionTop {display:flex; align-items:center; gap:9px;}
 .timeHeading {justify-content:space-between; margin-bottom:12px;}
-.dialHint {margin-right:auto;font-size:10px;letter-spacing:.03em;color:#97aaa3;}
+.dialHint {margin-right:auto;font-size:10px;letter-spacing:.03em;white-space:nowrap;color:#97aaa3;}
 .timeHeading h2,.regionTop h2 {
   font: 550 12px/1.4 var(--ui); letter-spacing: .15em; color:#c1cfc9;
 }
@@ -35,11 +35,15 @@
   margin: 7px 0 0; display:grid;grid-template-columns:36px 1fr 36px;gap:5px;
 }
 .time .timeNav button {
-  border:1px solid #3a4d4e;border-radius:6px;background:#172529;min-height:32px;
+  border:1px solid #3a4d4e;border-radius:6px;background:#172529;min-height:36px;
   margin:0;color:#c4d0cb;transition:background .15s,border-color .15s;
 }
 .time .timeNav button:hover:not(:disabled) {background:#233337;border-color:#73817a;color:#f0eee1;}
-.time .timeNav #indexOpen {background:transparent;border-color:transparent;letter-spacing:.09em;text-decoration:none;}
+.time .timeNav #indexOpen {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-width:0;font-weight:600;letter-spacing:.08em;white-space:nowrap;text-decoration:none;
+}
+.time .timeNav #indexOpen svg {width:12px;height:12px;flex:none;}
 .time #timeNote {margin:8px 0 0;text-align:center;font-size:10px;letter-spacing:.07em;color:#a1b2ad;}
 .regionPanel {
   flex: 1 1 auto; min-height: 0;
@@ -122,11 +126,13 @@
     background:linear-gradient(115deg,#1a2a2df2,#0f1d21f5);pointer-events:auto;
   }
   .timeHeading{grid-area:title;margin:0;min-height:24px;}
-  .dialHint{display:none;}
+  .timeHeading{gap:5px;}
   .timeHeading h2,.timeHeading #eraName{font-size:11px;}
   .time #timeOpen{grid-area:dial; width:100%;--dial-mobile-width:100%;}
-  .time .timeNav{grid-area:controls;grid-template-columns:27px 1fr 27px;gap:0;margin:0;}
-  .time .timeNav button{min-width:0;min-height:28px;height:28px;font-size:11px;}
+  .time .timeNav{grid-area:controls;grid-template-columns:26px minmax(0,1fr) 26px;gap:3px;margin:0;}
+  .time .timeNav button{min-width:0;min-height:32px;height:32px;font-size:11px;}
+  .time .timeNav #indexOpen{gap:3px;letter-spacing:.02em;padding-inline:2px;}
+  .time .timeNav #indexOpen svg{width:10px;height:10px;}
   .time #timeNote{grid-area:meta;align-self:end;margin:0 0 2px;color:#adbbb0;font-size:9px;}
   .railTools {
     position:absolute;right:12px;top:57px;display:flex;align-items:center;justify-content:center;gap:7px;
@@ -151,7 +157,11 @@
   .space{top:139px;bottom:93px;left:0;right:0;}
   .discover{bottom:13px;} .sceneFooter{bottom:51px;}
 }
-@media (hover:none), (max-height:510px) and (orientation:landscape) { .dialHint{display:none;} }
+@media (hover:none), (max-width:760px), (max-height:510px) and (orientation:landscape) { .wheelHint{display:none;} }
+@media (max-width:360px) and (orientation:portrait) {
+  .time .timeNav #indexOpen svg{display:none;}
+  .timeHeading .dialHint{font-size:9px;letter-spacing:0;}
+}
 @media(max-width:760px) and (orientation:portrait) and (min-height:680px) {
   main:has(.regionPanel.openCompact) .space {bottom:calc(102px + var(--sheet-height, 210px));}
 }
