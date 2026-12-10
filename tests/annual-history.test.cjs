@@ -4,7 +4,7 @@ const test = require('node:test');
 global.window = {};
 for (const asset of [
   'atlas-data', 'globe/annual-boundaries', 'globe/qin-boundaries',
-  'globe/dated-corrections', 'globe/dated-places', 'globe/history',
+  'globe/dated-corrections', 'globe/dated-places', 'globe/history', 'globe/milestones',
 ]) require('../dist/' + asset + '.js');
 const {atYear, frames} = window.GLOBE_HISTORY;
 const hasRegion = (year, name) => atYear(year).regions.some(region => region.name === name);
@@ -94,4 +94,43 @@ test('point names can change independently of the borders', () => {
   assert.ok(hasPlace(265,'武昌','都城') && hasPlace(267,'建业','都城'));
   assert.ok(hasPlace(282,'建邺') && hasPlace(313,'建康'));
   assert.ok(atYear(420).era === 'liusong');
+});
+
+test('each curated shortcut leads to the documented year-end change on the map', () => {
+  // City coordinates are independent of the region labels drawn by the application.
+  const transfers = [
+    [-316,104.07,30.67,'蜀','秦'],             // 成都
+    [-316,106.55,29.55,'巴','秦'],             // 今重庆
+    [-221,118.34,36.83,'齐','秦'],             // 临淄
+    [-202,117.18,34.27,'西楚','西汉'],         // 彭城
+    [-121,100.45,38.93,'匈奴','西汉'],         // 今张掖
+    [-121,98.51,39.74,'匈奴','西汉'],          // 今酒泉
+    [-111,113.26,23.13,'南越','西汉'],         // 番禺
+    [-60,84.30,41.80,null,'西域都护府'],       // 今轮台附近
+    [25,112.63,34.73,'更始','东汉'],           // 雒阳
+    [220,112.63,34.73,'曹操','曹魏'],          // 洛阳
+    [263,104.07,30.67,'蜀汉','曹魏'],          // 成都
+    [280,118.80,32.05,'孙吴','西晋'],          // 建业（当年改秣陵）
+    [317,118.80,32.05,null,'东晋'],            // 建康
+    [376,102.63,37.92,'前凉','前秦'],          // 姑臧
+    [417,108.86,34.34,'后秦','东晋'],          // 长安
+    [420,118.80,32.05,'东晋','刘宋'],          // 建康
+  ];
+  for (const [year,lon,lat,before,after] of transfers) {
+    assert.deepEqual(ownersAt(year-1,lon,lat),before ? [before] : []);
+    assert.deepEqual(ownersAt(year,lon,lat),[after]);
+  }
+  // Formal recognition in 403 BCE and the Wu capital move in 229 are
+  // documented political changes, independent of any one border segment.
+  for (const state of ['韩','赵','魏']) assert.ok(hasRegion(-403,state) && !hasRegion(-404,state));
+  assert.ok(!hasPlace(-771,'王城','都城') && hasPlace(-770,'王城','都城'));
+  assert.deepEqual(atYear(-770).regions,[]);
+  assert.ok(hasPlace(228,'武昌','都城') && !hasPlace(228,'建业','都城'));
+  assert.ok(hasPlace(229,'建业','都城') && !hasPlace(229,'武昌','都城'));
+  const checked = [...new Set([...transfers.map(item => item[0]), -770, -403, 229])].sort((a,b) => a-b);
+  assert.deepEqual(window.ATLAS_MILESTONES.map(item => item.year),checked);
+  for (const item of window.ATLAS_MILESTONES) {
+    assert.ok(item.group && item.title && item.detail && item.source);
+    assert.equal(new URL(item.sourceUrl).protocol,'https:');
+  }
 });

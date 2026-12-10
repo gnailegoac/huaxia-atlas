@@ -11,6 +11,10 @@ const stations={world:[102,33,1],china:[106,34,2.8],yellow:[110.8,36.7,6.5],sich
 const dataSource=(href,label)=>{const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener';return a;};
 const addLine=(parent,tag,content)=>{const n=document.createElement(tag);n.textContent=content;parent.append(n);return n;};
 let frame,globe,previousView,activeView='world',picked=null;
+const regionPanel=window.createRegionPanel({
+  highlight:region=>globe.setSelectedRegion(region),
+  enableRegions:()=>document.querySelector('[data-layer="regions"]').click(),
+});
 function markView(name){
   activeView=name;
   for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===name));
@@ -30,6 +34,7 @@ function positionHit(){
 function showPick(p){
   if(!p){hideHit();return;}
   const item=p.item||{},kind=p.type||p.kind;
+  if(kind==='region'){hideHit();regionPanel.select(item);return;}
   const lon=Number.isFinite(item.lon)?item.lon:p.lon,lat=Number.isFinite(item.lat)?item.lat:p.lat;
   const anchored=Number.isFinite(lon)&&Number.isFinite(lat);
   const coord=anchored?Math.abs(lat).toFixed(2)+'°'+(lat>=0?'N':'S')+'  '+Math.abs(lon).toFixed(2)+'°'+(lon>=0?'E':'W'):'';
@@ -43,12 +48,6 @@ function showPick(p){
   if(kind==='place'){
     description=item.modern?'今 · '+item.modern:'';
     if(frame.placeReferenceYear!=null&&frame.placeReferenceYear!==frame.year)description+=' · 地名据'+exactYear(frame.placeReferenceYear);
-  }else if(kind==='region'){
-    description=exactYear(frame.year)+' · 概略范围';
-    const from=item.from??frame.boundaryFrom,to=item.to??frame.boundaryTo;
-    if(Number.isInteger(from)&&Number.isInteger(to)){
-      description+=' · 图源适用期 '+yearRange(from,to);
-    }else if(frame.referenceYear!=null&&frame.referenceYear!==frame.year)description+=' · 图源年份 '+exactYear(frame.referenceYear);
   }
   $('hitSecondary').textContent=description;
   if(kind==='place'){
@@ -87,14 +86,13 @@ function goView(name){
   const [lon,lat,z]=stations[name];globe.focus(lon,lat,z,true);
 }
 const yearControl=$('timeOpen');
+const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear});
 function applyYear(y){
   if(frame?.year===y)return;
   frame=atYear(y);
   hideHit();
   $('eraName').textContent=nameOf(frame);
-  $('prefix').textContent=y<0?'公元前':'公元';
-  $('year').textContent=Math.abs(y);
-  yearControl.classList.toggle('long',String(Math.abs(y)).length>4);
+  yearDial.setYear(y);
   yearControl.setAttribute('aria-valuenow',String(y));
   yearControl.setAttribute('aria-valuetext',exactYear(y));
   $('timeNote').textContent=frame.coverageLabel||'';
@@ -102,6 +100,7 @@ function applyYear(y){
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
   globe.setFrame(frame);
+  regionPanel.setFrame(frame);
 }
 function stepYear(direction){
   let target=frame.year+direction;
@@ -111,29 +110,74 @@ function stepYear(direction){
 const btn=(tag='button')=>document.createElement(tag);
 for(const [key,icon,text] of [['regions','region','历史疆域'],['places','place','当时地名'],['rivers','river','主要河流'],['terrain','mountain','地貌名称']]){
   const b=btn();b.type='button';b.className='layer';b.dataset.layer=key;b.setAttribute('aria-pressed','true');b.innerHTML='<svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>';b.append(document.createTextNode(text));
-  b.onclick=()=>{layers[key]=!layers[key];b.setAttribute('aria-pressed',String(layers[key]));hideHit();globe.setLayers(layers);};
+  b.onclick=()=>{layers[key]=!layers[key];b.setAttribute('aria-pressed',String(layers[key]));hideHit();globe.setLayers(layers);if(key==='regions')regionPanel.setEnabled(layers.regions);};
   $('layers').append(b);
 }
-function syncSettings(){
-  if(innerWidth<=760||matchMedia('(max-height:510px) and (orientation:landscape)').matches)$('mobileSettingsSlot').append($('settings'));
-  else{if($('layersDialog').open)$('layersDialog').close();$('railSettings').append($('settings'));}
-}
-syncSettings();addEventListener('resize',()=>{syncSettings();if(picked)positionHit();});
+addEventListener('resize',()=>{if(picked)positionHit();});
 $('mobileSettings').onclick=()=>$('layersDialog').showModal();
-function renderYearList(){
-  $('timeList').replaceChildren();
-  for(const f of frames){
-    const b=btn();b.type='button';b.className='list-row';b.setAttribute('aria-current',String(frame.year===f.year));addLine(b,'strong',exactYear(f.year));addLine(b,'span',nameOf(f));
-    b.onclick=()=>{$('timeDialog').close();applyYear(f.year);yearControl.focus();};$('timeList').append(b);
+const milestones=window.ATLAS_MILESTONES;
+function renderYearList(group){
+  for(const button of $('timeGroups').children){
+    button.setAttribute('aria-pressed',String(button.dataset.group===group));
   }
+  const list=$('timeList');
+  list.replaceChildren();
+  for(const milestone of milestones.filter(item=>item.group===group)){
+    const row=btn();
+    row.type='button';
+    row.className='milestoneRow';
+    row.dataset.year=String(milestone.year);
+    if(milestone.year===frame.year)row.setAttribute('aria-current','date');
+    const date=addLine(row,'span','');
+    date.className='milestoneDate';
+    addLine(date,'small',milestone.year<0?'公元前':'公元');
+    addLine(date,'b',String(Math.abs(milestone.year)));
+    const copy=addLine(row,'span','');
+    copy.className='milestoneCopy';
+    addLine(copy,'strong',milestone.title);
+    addLine(copy,'span',milestone.detail);
+    const arrow=addLine(row,'span','›');
+    arrow.className='milestoneArrow';arrow.setAttribute('aria-hidden','true');
+    row.onclick=()=>{$('timeDialog').close();applyYear(milestone.year);yearControl.focus({preventScroll:true});};
+    list.append(row);
+  }
+  list.scrollTop=0;
+}
+for(const group of new Set(milestones.map(item=>item.group))){
+  const button=btn();
+  button.type='button';button.textContent=group;button.dataset.group=group;
+  button.setAttribute('aria-controls','timeList');
+  button.onclick=()=>renderYearList(group);
+  $('timeGroups').append(button);
 }
 function openTime(){
-  renderYearList();$('timeInput').value=frame.year<0?'前'+Math.abs(frame.year):String(frame.year);$('timeError').hidden=true;$('timeDialog').showModal();$('timeList').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});$('timeInput').focus();$('timeInput').select();
+  const recent=milestones.filter(item=>item.year<=frame.year).at(-1)||milestones[0];
+  renderYearList(recent.group);
+  const input=$('timeInput');
+  input.value=frame.year<0?'前'+Math.abs(frame.year):String(frame.year);
+  $('timeError').hidden=true;
+  $('timeDialog').showModal();
+  if(matchMedia('(pointer:coarse)').matches)$('timeTitle').focus({preventScroll:true});
+  else {input.focus();input.select();}
 }
 $('indexOpen').onclick=openTime;
 $('previous').onclick=()=>{yearControl.focus();stepYear(-1);};
 $('next').onclick=()=>{yearControl.focus();stepYear(1);};
 yearControl.addEventListener('click',()=>yearControl.focus());
+let drag=null;
+yearControl.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'||!e.isPrimary)return;
+  drag={id:e.pointerId,y:e.clientY};yearControl.focus({preventScroll:true});
+  yearControl.setPointerCapture(e.pointerId);
+});
+yearControl.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const step=Math.trunc((drag.y-e.clientY)/26);
+  if(!step)return;
+  drag.y-=step*26;
+  for(let i=0;i<Math.abs(step);i++)stepYear(Math.sign(step));
+});
+yearControl.addEventListener('lostpointercapture',()=>{drag=null;});
 yearControl.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   switch(e.key){
@@ -151,7 +195,7 @@ yearControl.addEventListener('blur',()=>{wheelDistance=0;wheelDirection=0;});
 yearControl.closest('.time').addEventListener('wheel',e=>{
   if(document.activeElement!==yearControl||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   e.preventDefault();
-  const direction=e.deltaY<0?1:-1;
+  const direction=e.deltaY>0?1:-1;
   const distance=Math.abs(e.deltaY),now=performance.now();
   // A mouse wheel notch has a line/page delta or a large, quantized pixel delta.
   if(e.deltaMode!==0||(distance>=80&&distance%20===0)){
@@ -205,6 +249,11 @@ function about(){
     ['NOAA ETOPO 2022','https://www.ncei.noaa.gov/products/etopo-global-relief-model'],
   ])links.append(dataSource(url,label));
   addLine(el,'h3',nameOf(frame)+' · '+exactYear(frame.year));
+  const turningPoint=milestones.find(item=>item.year===frame.year);
+  if(turningPoint){
+    const line=addLine(el,'p',turningPoint.title+'。'+turningPoint.detail+' ');
+    line.append(dataSource(turningPoint.sourceUrl,turningPoint.source));
+  }
   if(frame.coverageLabel)addLine(el,'p',frame.coverageLabel);
   if(Number.isInteger(frame.boundaryFrom)&&Number.isInteger(frame.boundaryTo)){
     addLine(el,'p','本图所用分期资料的适用期为'+yearRange(frame.boundaryFrom,frame.boundaryTo)+'。');
@@ -232,7 +281,7 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=
 $('hitClose').onclick=hideHit;
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>goView(b.dataset.view);
 $('zoomIn').onclick=()=>{hideHit();markView(null);globe.zoomBy(1.45);};$('zoomOut').onclick=()=>{hideHit();markView(null);globe.zoomBy(1/1.45);};
-document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape')hideHit();if(e.key==='/'){e.preventDefault();openSearch();}});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(picked)hideHit();else if(regionPanel.selected||$('regionPanel').classList.contains('openCompact'))regionPanel.close();}if(e.key==='/'){e.preventDefault();openSearch();}});
 $('retryLoad').onclick=()=>window.location.reload();
 globe=window.createAtlasGlobe({
   canvas:$('earth'),overlay:$('overlay'),

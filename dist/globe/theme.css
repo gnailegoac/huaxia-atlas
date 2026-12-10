@@ -1,0 +1,192 @@
+/* Shared finishes for the atlas case, its insets, and the controls mounted in them. */
+:root {
+  --bg: #101a1a;
+  --ink: #f1ecdf;
+  --type: #d4d4c8;
+  --muted: #a7b2aa;
+  --accent: #e6cc9e;
+  --brass: #dfc392;
+  --fine: #42504a;
+  --rail-rule: #384640;
+  --edge-light: #59625a;
+  --edge-dark: #2a3632;
+  --finish-grain: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAABEAgMAAABFfXshAAAADFBMVEUHDQ3x5sgVHh3x4sApSU3NAAAABHRSTlMOBAYIDMSWwQAABNNJREFUeNoByAQ3+wNS+XuD+ZMI38so++QF1NVlAgPcedZxazJRoeiX2EHu//sbEwCGGhIEJydxEMDB5CSlEA9wzQDEu1GQZG6lASvfJLwAzQUWJQTfr9UPyHivQ/ySDgYlPE4+AAId0loURDO/dMH6sWGjJ4ki6AFIPP0C3aexevvlNDO8KS/9QAD9mcgJJSjCKIFBWQEBFZDtuAHwPOu/2yOI9br7+kM91WtQVgBZQSCWDLQdmyUdCVMpnBasDwH8jDlPiDAIgNXd/kJEHiUE9wAIGxETBU8PPEACAETCoTGFFAKRywMRQNECCgTBAIC+AOHPGQAEDKkhaEw2xx6llBVYMCAlDAJNMOiyGAFOh7OrFvLzgXUVAQSzMDWks+r+vffh5wn2cAZ7rgLY8I4c6ZbTAlOu4/An/OayVwEVKdNP9O5Rh3bySwhwATSazwJe4j/5QOb2xwTpDJsDPBLslwHRRVqjTmOy3Pl5bu/gHBA/OgLC/5BhIWgM8B4y0xID4wDYHwNR8SaC42yKWkLF8dcqMMvyHgP3+xNmgN8Ttw25Ohc14GnDmABo0gkJBwfQgApUUAlLpbxsQAAVyMMKGrcGZ8hG4hiP1hThNQKB8d358lYW2PbwpLDESpFjLQEAAEY/IGAi51Thwy4sBLQ8xQBCDMbF9kReBCH3EEwVlCoEnAEBBPsAAj/0G1yIasLDIT2aAwPaEfB0UePA07C0qxcHGDIsPgBwDlgQQsBF3BBBa0BNBEPY0AABwxGMhFaeISQAj4gBN7UKxgGhxiI/QZ+85hrc9F6A8q7FsgLyuRxaB9oJ/tzNRnIUAQ8jhwPEbq3ZSBmp7d8HAvbwyZYRuQAYCAd8hjITAAOaKlWyRUWYKgCCQJoiWIZsCQ2F9AAcUZvgEQSPMLz0AiECx2oWG0gqnMK/EgBDJAtWwCYEBoAqJVIQRHgBgAABoqAbhoLSIKVmJNp1HewdoABFAhe8E4QsCIQMvpk5fFGRkgNW9/wSl5PIFSvjxlkFgdrHOQDoPZkDHFwSdISjCWE9IGobEwDA1QkQBaGAFtG0cwqBdsgX5wMXAEUmmsignbv2p3LflNUa5QBM8BDhMYAIY0MCWRv9ADQJYgRJ3fYz9wNCY45T6EVNvAb/BADcwAQWzBC+j6aMOAxK6t9cAQPLu/8dyy6PURurGtb2kAYCyADlggMBHHBBAQBuRIGkHNQZhQT7kA37CePTuuElGvpkOcn8awNAM2/yZDcoX9JSXAScFQ8OXwOo+AxQ+n0b2ufQVz7vbu0Y0wF2KvmQ5Vcb1bYBPzbXMQuw/gBOQAsEh9rqGQWTAiS0HL8eSgP62BtEF3E75WI06XCinjqnwQATQCKgIYbHhBnC0yAy0qAowAMPBm662gmDPvgA11Lvb8wRVgTxKCgosvEX5EJbBCgPvVxUYAIN/BNAO+RImN7MDzDFQEfobAAUkgSBeVXYCgCkJgcPoxPCKgM+5hnwax+6DJRwShh8Euw8IQAecfBtICA88BKAagFAbAdF2AJitGRvycwEOn7ZQEH0HI3z9AMA50TPA3nMLd/wzeFBFg6aPAAOBIGTBxKCBiViEEIFGMKpAAQAB8CYDNsiP2jvJsAJQQsspAAZ5eISlAB0MRQEIAHQVllHwbAR9ZqEHvwEAAAAAElFTkSuQmCC");
+  --case-surface: var(--finish-grain), linear-gradient(139deg,#293733 0%,#1d2c29 28%,#172622 68%,#182522 100%);
+  --button-surface: var(--finish-grain), linear-gradient(165deg,#36443e 0%,#2c3933 32%,#24312b 100%);
+  --inset-surface: var(--finish-grain), linear-gradient(171deg,#101c1a,#192723 80%);
+  --brass-surface: var(--finish-grain), linear-gradient(164deg,#e3d5b1,#c9b98f 47%,#bcaa80);
+  --case-shadow: inset 0 1px 0 #f4ebc61b,inset 1px 0 0 #d3d5ae08,0 2px 3px #020a0759,0 12px 28px #050b092b;
+  --button-shadow: inset 0 1px 0 #fcf4d119,0 1px 2px #060c0980;
+  --display-face: AtlasSerif,"Songti SC","STSong","SimSun",serif;
+}
+body {background:var(--bg);color:var(--ink);}
+main {
+  background:radial-gradient(ellipse at 65% 38%,#263834 0%,#192b28 36%,#111f1c 66%,#0f1918 100%);
+}
+main::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--finish-grain);opacity:.42;}
+.mast {
+  background:var(--finish-grain),linear-gradient(100deg,#22302b,#1a2824 49%,#172420);
+  border-bottom:1px solid #505850;box-shadow:0 1px 0 #08110ec9;
+}
+.identity {gap:12px;}
+.identity .logo {
+  color:#ddc698;width:28px;height:28px;padding:5px;box-sizing:content-box;
+  border:1px solid #a293703d;border-radius:50%;stroke-width:1.2;
+  background:var(--inset-surface);box-shadow:inset 0 2px 4px #050b095e,0 1px 0 #e3dfbf0c;
+}
+.identity strong {font:600 26px/1.25 var(--display-face);letter-spacing:.09em;color:#f3ecda;}
+.mast-desc {border-color:#6270667a;color:#c3c9ba;font-weight:450;}
+.mast nav {gap:10px;}
+.mast nav button,.dialog-head button,.compactClose,#regionBack {
+  border:1px solid transparent;border-radius:6px;color:var(--type);
+}
+.mast nav button {padding:7px 10px;}
+.mast nav svg {color:#d7c296;}
+.mast nav button:hover,.dialog-head button:hover,#regionBack:hover,.compactClose:hover {
+  color:var(--ink);border-color:#5d685a;background:var(--button-surface);box-shadow:var(--button-shadow);
+}
+.rail,.regionPanel.openCompact,dialog,#hit {
+  border-color:var(--edge-dark);border-top-color:var(--edge-light);
+  background:var(--case-surface);box-shadow:var(--case-shadow);
+}
+.rail {border-right-color:#455149;}
+.timeHeading h2,.regionTop h2,.discover h2,.terrainHeading {color:#dfddcf;}
+.timeHeading #eraName,.regionDate,#regionCount {color:#c9c9b5;}
+.timeHeading #eraName::before {background:var(--brass);}
+.dialHint,.time #timeNote,.regionHint {color:var(--muted);}
+.time .timeNav :is(#previous,#next),.layer,.views,.zoomControl,#loadState {
+  background:var(--button-surface);border:1px solid #4a574b;border-bottom-color:#233128;
+  box-shadow:var(--button-shadow);color:var(--ink);
+}
+.time .timeNav button:hover:not(:disabled),.layer:hover {border-color:#777c67;color:var(--ink);}
+.time .timeNav #indexOpen {color:#d2cbb4;}
+.time .timeNav #indexOpen:hover {color:var(--accent);background:#d6c79d09;}
+.railTools {
+  border-top:1px solid #49554a;background:var(--finish-grain),linear-gradient(140deg,#24322b,#1c2823);
+  box-shadow:inset 0 1px #ffffff05;
+}
+.railTools button,.discover button {color:#d1d1bf;}
+.railTools button svg,.discover svg {color:var(--brass);}
+.regionPanel {border-top-color:#435146;}
+.regionTop h2,.timeHeading h2 {letter-spacing:.15em;font-size:12px;}
+.regionRow {border-color:#c4c7a917;}
+.regionRowName {color:#ebe8d9;}
+.regionRow:hover {background:#e2d4a60a;}
+.regionTitle h3 {color:#f7edd6;letter-spacing:.075em;}
+.regionDate {font-variant-numeric:tabular-nums;}
+.regionFacts {border-color:#84937d52;}
+.regionFacts dt,.key-labels,.water-note {color:var(--muted);}
+.regionFacts dd {color:#ece9d9;}
+.regionSummary,.sourceNotes,.sources {color:#c8cec0;}
+.regionEvidence summary,.sourceNotes a,.sources a,#hitSecondary a {color:var(--accent);}
+.regionHero .regionFigure {
+  border:1px solid #767a6233;border-radius:5px;
+  background:var(--inset-surface);box-shadow:inset 0 2px 4px #050a093d,0 1px 0 #d1d3ad0b;
+}
+.regionFigure svg {width:84%;height:84%;}
+.views,.zoomControl {border-radius:9px;}
+.views {gap:2px;}
+.views button,.zoomControl button {color:#c6cdbf;border-radius:6px;}
+.views button[aria-pressed=true],#timeForm button {
+  color:#263128;background:var(--brass-surface);border-color:#d7c9a6;
+  box-shadow:inset 0 1px #fff6d685,0 1px 2px #040a0666;
+}
+.layer {gap:8px;padding:9px 10px;min-height:40px;}
+.layer[aria-pressed=true] {background:var(--button-surface);border-color:#606958 #435043 #28372b;color:#eae7d5;}
+.layer[aria-pressed=true] svg {color:var(--brass);}
+.layer[aria-pressed=false] {background:var(--inset-surface);border-color:#425046;color:#aeb8a9;}
+.layer[aria-pressed=false] svg {color:#93a18f;}
+.layer::after {
+  content:"";flex:0 0 19px;height:10px;margin-left:auto;border-radius:8px;
+  background:radial-gradient(circle at 4px 50%,#88938a 2.5px,transparent 3.3px),#17231f;
+  box-shadow:inset 0 1px 2px #050b0880,0 0 0 1px #506054;
+}
+.layer[aria-pressed=true]::after {
+  background:radial-gradient(circle at 15px 45%,#f2dfad 2px,#cfb880 3px,transparent 4px),#485347;
+}
+.time .timeNav button:not(:disabled):active,.views button:active,.layer:active,.zoomControl button:active,#timeForm button:active {
+  box-shadow:inset 0 1px 3px #04100a5e;
+}
+.zoomControl button+button {border-left:1px solid #616b574f;border-radius:0 6px 6px 0;}
+.views button:hover:not([aria-pressed=true]),.zoomControl button:hover {color:var(--accent);}
+.discover button[aria-pressed=true] {color:var(--accent);}
+button:focus-visible,input:focus-visible,canvas:focus-visible,.regionEvidence summary:focus-visible {
+  outline:2px solid #dfc696;outline-offset:2px;
+}
+#timeOpen.year-dial:focus-visible {outline-color:var(--accent);}
+#hit {border-radius:9px;border-color:#697564;}
+#hit small,#heightReadout {color:#d1bf94;}
+#hit strong {font-family:var(--display-face);color:#f2ebd7;}
+#hitSecondary {color:var(--type);}
+dialog {border-radius:14px;border-right-color:#49554a;padding:24px 26px;box-shadow:var(--case-shadow),0 26px 90px #050c0a96;}
+dialog::backdrop {background:#07100e9c;backdrop-filter:blur(5px);}
+.dialog-head {margin-bottom:20px;}
+.dialog-head h2 {font:550 26px/1.25 var(--display-face);letter-spacing:.07em;color:var(--ink);}
+.dialog-head h2:focus {outline:none;}
+.dialog-head button {background:transparent;color:#c8d0c1;}
+dialog input {
+  background:var(--inset-surface);border:1px solid #536054;border-top-color:#334239;
+  border-radius:6px;box-shadow:inset 0 2px 3px #050b084f,0 1px 0 #cdd0b00e;color:var(--ink);
+}
+dialog input::placeholder {color:#abb5a6;}
+#timeForm {gap:8px;}
+#timeForm button {display:flex;align-items:center;gap:5px;border:1px solid #c6b893;border-radius:6px;font-size:13px;}
+#timeForm button svg {width:13px;height:13px;}
+.list-row {border-bottom-color:#53615170;}
+.list-row strong,.sources h3 {color:#e5e6d7;}
+.list-row>span,.list-row>small {color:#b1bdaf;}
+.scroll-list,#timeList,.railScroll,dialog {scrollbar-color:#63715f #17251e;scrollbar-width:thin;}
+#timeDialog {width:min(570px,calc(100vw - 28px));max-height:86dvh;}
+#timeDialog[open] {display:flex;flex-direction:column;}
+#timeDialog .dialog-head,#timeForm,.milestoneHeader {flex:none;}
+.milestoneHeader {margin:22px 0 2px;}
+.milestoneHeader h3 {margin:0 0 11px;font:550 13px/1.4 var(--ui);letter-spacing:.11em;color:#e6e1d0;}
+#timeGroups {
+  display:flex;gap:2px;padding:3px;margin-bottom:3px;border-radius:7px;
+  border:1px solid #344438;background:var(--inset-surface);box-shadow:inset 0 1px 3px #040b074a;
+}
+#timeGroups button {
+  flex:1;min-height:30px;white-space:nowrap;border:1px solid transparent;border-radius:4px;
+  color:#b9c3b2;font-size:12px;letter-spacing:.035em;
+}
+#timeGroups button[aria-pressed=true] {
+  color:#f2e3c4;background:var(--button-surface);border-color:#566454;border-bottom-color:#263427;box-shadow:var(--button-shadow);
+}
+#timeGroups button:hover {color:var(--accent);}
+#timeList {min-height:0;overflow:auto;overscroll-behavior:contain;}
+.milestoneRow {
+  width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 15px;
+  align-items:center;gap:15px;padding:11px 3px;text-align:left;border-bottom:1px solid #82927d36;
+}
+.milestoneRow:last-child {border-bottom:0;}
+.milestoneRow:is(:hover,[aria-current=date]) {background:#e1d1a308;}
+.milestoneDate,.milestoneCopy {display:flex;flex-direction:column;}
+.milestoneDate {align-items:flex-start;justify-content:center;padding-left:2px;color:var(--brass);}
+.milestoneDate small {font-size:10px;line-height:1.4;color:#b9b9a5;}
+.milestoneDate b {font:450 25px/1.01 var(--num);letter-spacing:-.035em;font-variant-numeric:tabular-nums;}
+.milestoneCopy strong {font-size:15px;font-weight:550;color:#eee9d8;line-height:1.6;letter-spacing:.035em;}
+.milestoneCopy span {font-size:12px;color:#b4bfb1;line-height:1.6;}
+.milestoneArrow {font:19px/1 var(--num);color:#b8b69d;}
+@media(min-width:761px) and (min-height:511px){
+  .regionPanel.openCompact {background:transparent;box-shadow:none;}
+}
+@media(max-width:760px) and (orientation:portrait) {
+  .rail {border:0;background:none;box-shadow:none;}
+  .time,.regionPanel.openCompact {background:var(--case-surface);border-color:#4a574d;box-shadow:var(--case-shadow);}
+  .railTools {border:0;box-shadow:none;background:none;}
+}
+@media(max-width:760px) {
+  dialog {padding:19px 18px;} .dialog-head h2 {font-size:23px;}
+  .identity {gap:7px;}.identity .logo {width:21px;height:21px;padding:3px;}
+  .identity strong {font-size:21px;}.mast nav {gap:2px;}.mast nav button {padding:8px;}
+  .milestoneRow {grid-template-columns:48px minmax(0,1fr) 11px;gap:10px;padding:9px 2px;}
+  .milestoneDate b {font-size:23px;}.milestoneCopy strong {font-size:14px;}
+  .milestoneHeader {margin-top:15px;}.milestoneCopy span {font-size:11px;}
+}
+@media(max-width:360px) { .layer {gap:5px;padding-inline:7px;}.layer::after {flex-basis:17px;} }
+@media(max-height:510px) and (orientation:landscape) {
+  #timeDialog {max-height:94dvh;padding-block:12px;}
+  #timeDialog .dialog-head {margin-bottom:8px;}
+  #timeDialog .milestoneHeader {margin-top:8px;}
+  #timeDialog .milestoneHeader h3 {margin-bottom:5px;}
+}

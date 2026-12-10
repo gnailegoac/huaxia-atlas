@@ -1,0 +1,126 @@
+#timeOpen.year-dial {
+  --dial-height: 148px;
+  --dial-radius: 65px;
+  --dial-type: 76px;
+  --era-room: 88px;
+  --unit-type: 11px;
+  --unit-gap: 8px;
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  width: 100%;
+  height: var(--dial-height);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 10px;
+  outline: 0;
+  cursor: ns-resize;
+  user-select: none;
+  background:
+    radial-gradient(95% 42% at 33% 42%, #c7c7a717, transparent 85%),
+    linear-gradient(90deg, #0610114d, transparent 9% 91%, #0610114d),
+    linear-gradient(180deg, #0b1619 0%, #101f22 10%, #202f31 28%, #2b3c3a 44%, #2b3938 52%, #1a2b2d 74%, #0e1c1f 92%, #0a1618 100%);
+  box-shadow: inset 0 2px 5px #0610137a, inset 0 -1px 3px #0814168f, 0 1px 1px #a5b7a91c;
+}
+#timeOpen.year-dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, #d6d9b910, transparent 73%);
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+#timeOpen.year-dial:focus::before {opacity: 1;}
+#timeOpen.year-dial:focus-visible {
+  outline: 1px solid #abc2b5;
+  outline-offset: 2px;
+}
+.dial-face {
+  position: absolute;
+  inset: 0;
+  perspective: 560px;
+  pointer-events: none;
+}
+.dial-face::before, .dial-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.dial-face::before {
+  background-image: var(--finish-grain, none);
+  opacity: .35;
+}
+.dial-face::after {
+  background: linear-gradient(90deg, #bcc7b559, #bcc7b50a 1.5px, transparent 5px calc(100% - 5px), #bcc7b50a calc(100% - 1.5px), #bcc7b54d);
+  mask-image: linear-gradient(180deg, transparent 7%, #000 42% 52%, transparent 93%);
+}
+.dial-row {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1;
+  transform-origin: center center;
+  transform: translateY(-50%) translateY(calc(var(--dial-radius) * var(--travel))) rotateX(var(--tilt)) scale(var(--size));
+}
+#timeOpen.year-dial .dial-number {
+  display: block;
+  font-family: var(--num);
+  font-size: min(var(--dial-type), calc((100cqw - var(--era-room)) / var(--digit-width)));
+  font-weight: 350;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: -.045em;
+  color: color-mix(in srgb, #faf4e4 var(--front-light), #acbbb5);
+  text-shadow: 0 -.5px .4px #f7f4d521, 0 1px 1.5px #06131660;
+}
+#timeOpen.year-dial :is(.dial-era, .dial-unit, #prefix, #suffix) {
+  font: 450 var(--unit-type)/1 var(--ui);
+  letter-spacing: .05em;
+  color: #d0c9b8;
+}
+#timeOpen.year-dial .dial-era {
+  justify-self: end;
+  margin-right: var(--unit-gap);
+  opacity: var(--era-opacity);
+}
+#timeOpen.year-dial :is(.dial-unit, #suffix) {
+  margin: 0 0 0 var(--unit-gap);
+  opacity: var(--unit-opacity);
+}
+.dial-row.dial-long {
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 761px) and (max-height: 720px) {
+  #timeOpen.year-dial {--dial-height: 118px; --dial-radius: 52px; --dial-type: 60px;}
+}
+@media (max-width: 760px), (max-height: 510px) and (orientation: landscape) {
+  #timeOpen.year-dial {
+    --dial-height: 88px;
+    --dial-radius: 38px;
+    --dial-type: 46px;
+    --era-room: 58px;
+    --unit-type: 9px;
+    --unit-gap: 4px;
+    width: min(var(--dial-mobile-width, 192px), 100%);
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #timeOpen.year-dial {--dial-height: 69px; --dial-radius: 30px; --dial-type: 36px; width: 100%;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #timeOpen.year-dial::before {transition: none;}
+}

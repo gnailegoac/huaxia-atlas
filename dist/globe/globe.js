@@ -156,7 +156,7 @@
     let renderer=glRenderer(canvas) || cpuRenderer(canvas), ctx=overlay.getContext('2d'), cam=camera(view.lon,view.lat);
     let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],dpr=1;
     let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true;
-    let loaded=[], selected=null;
+    let loaded=[], selected=null, selectedRegion=null;
     const geometryCache=new WeakMap(),traces=new WeakMap();
     const majorRiver=/长江|黄河|扬子|Yangtze|Chang Jiang|Huang He|Yellow River/i;
     const secondaryRiver=/渭河|汉江|淮河|珠江|海河|松花江|雅鲁藏布|澜沧江|金沙江|嘉陵江|岷江|辽河|Weihe|Hanshui|Xi Jiang|Hai He|Songhua|Yarlung|Lancang|Min Jiang|Huai|Jialing/i;
@@ -226,9 +226,14 @@
     function drawRegionFills(){
       areas=[]; if(!layers.regions)return;
       for(const item of frame.regions||[]){
-        const path=regionPath(item),hot=selected?.item===item;
-        ctx.fillStyle=rgb(accents[item.name]||item.color,hot?.27:.16);
-        ctx.fill(path,'evenodd');areas.push({item,path,type:'region',name:item.name});
+        const path=regionPath(item);
+        ctx.fillStyle=rgb(accents[item.name]||item.color,.16);
+        ctx.fill(path,'evenodd');
+        if(item===selectedRegion){
+          ctx.fillStyle='rgba(17,72,65,.23)';
+          ctx.fill(path,'evenodd');
+        }
+        areas.push({item,path,type:'region',name:item.name});
       }
     }
     function drawBoundaries(){
@@ -237,7 +242,7 @@
       let selectedPath;
       for(const {item,path} of areas){
         boundaries.addPath(path);
-        if(selected?.item===item)selectedPath=path;
+        if(item===selectedRegion)selectedPath=path;
       }
       const width=clamp(1.21+view.zoom*.16,1.35,1.9);
       // Stroke shared edges together so adjoining territories have one consistent outline.
@@ -248,8 +253,11 @@
       ctx.lineWidth=width;
       ctx.stroke(boundaries);
       if(selectedPath){
-        ctx.strokeStyle='#50223f';
-        ctx.lineWidth=width+.55;
+        ctx.strokeStyle='#173e38';
+        ctx.lineWidth=width+2.55;
+        ctx.stroke(selectedPath);
+        ctx.strokeStyle='#f4d7a0';
+        ctx.lineWidth=width+.05;
         ctx.stroke(selectedPath);
       }
     }
@@ -291,7 +299,8 @@
       const regions=frame.regions||[],mixed=regions.length>8;
       if(layers.regions)for(const r of regions){
         if(!r.label)continue;const p=project(...r.label);
-        candidates.push({item:r,name:r.name,type:'region',p,priority:70,size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:'#fff6d5',halo:'rgba(48,42,30,.91)'});
+        const active=r===selectedRegion;
+        candidates.push({item:r,name:r.name,type:'region',p,active,priority:active?95:70,size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'});
       }
       if(layers.rivers||layers.terrain)for(const item of terrain){
         const isWater=/河流|水系|河道/.test(item.kind||item.type||'');
@@ -332,10 +341,20 @@
         const shifts=c.type==='place'?[[tw/2+6,0],[-tw/2-6,0],[tw/2+5,-10],[0,-13],[0,13]]:
           c.type==='region'?[...localOffsets,[0,0],[0,-size*.64],[0,size*.70],[-size*.65,0],[size*.65,0]]:[[0,0],[0,-8],[0,8]];
         for(const [dx,dy] of shifts){
-          const x=p.x+dx,y=p.y+dy;const box={x:x-tw/2-1,y:y-th/2,w:tw+2,h:th};
+          const x=p.x+dx,y=p.y+dy;
+          const padX=c.active?5:1,padY=c.active?2:0;
+          const box={x:x-tw/2-padX,y:y-th/2-padY,w:tw+padX*2,h:th+padY*2};
           if(!onSheet(box,p)||used.some(b=>intersects(box,b)))continue;
           if(symbols.some(m=>m.item!==c.item&&intersects(box,{x:m.p.x-2,y:m.p.y-2,w:4,h:4})))continue;
-          ctx.lineWidth=c.type==='region'?2.65:2.25;ctx.strokeStyle=c.halo;ctx.strokeText(label,x,y);
+          if(c.active){
+            ctx.fillStyle='#183c37';
+            ctx.beginPath();
+            if(ctx.roundRect)ctx.roundRect(box.x,box.y,box.w,box.h,3);
+            else ctx.rect(box.x,box.y,box.w,box.h);
+            ctx.fill();
+          }else{
+            ctx.lineWidth=c.type==='region'?2.65:2.25;ctx.strokeStyle=c.halo;ctx.strokeText(label,x,y);
+          }
           ctx.fillStyle=c.ink;ctx.fillText(label,x,y);used.push(box);hits.push({type:c.type,item:c.item,name,x:p.x,y:p.y,box});break;
         }
       }
@@ -389,13 +408,23 @@
     function zoomBy(factor,animate=true){
       if(!(factor>0))return;focus(view.lon,view.lat,view.zoom*factor,animate);
     }
-    function setFrame(next){if(!next)return;frame=next;selected=null;queue(false,false);}
-    function setLayers(next){for(const key of Object.keys(layers))if(key in next)layers[key]=!!next[key];queue(true,false);}
+    function setSelectedRegion(region){
+      const next=layers.regions && frame.regions?.includes(region)?region:null;
+      if(selectedRegion===next)return;
+      selectedRegion=next;queue(false,false);
+    }
+    function setFrame(next){if(!next)return;frame=next;selected=null;selectedRegion=null;queue(false,false);}
+    function setLayers(next){
+      for(const key of Object.keys(layers))if(key in next)layers[key]=!!next[key];
+      if(!layers.regions)selectedRegion=null;
+      queue(true,false);
+    }
     function reset(){selected=null;focus(102,33,1);}
     function at(evt){
       const r=canvas.getBoundingClientRect();return {x:(evt.clientX-r.left)*view.width/r.width,y:(evt.clientY-r.top)*view.height/r.height};
     }
     function pick(x,y){
+      if(pending){cancelAnimationFrame(pending);display();}
       const ll=unproject(x,y);if(!ll)return null;
       const active={place:layers.places,region:layers.regions,river:layers.rivers,terrain:layers.terrain};
       const hit=[...hits].reverse().find(h=>active[h.type]&&x>=h.box.x&&x<=h.box.x+h.box.w&&y>=h.box.y&&y<=h.box.y+h.box.h);
@@ -434,7 +463,12 @@
     });
     on(canvas,'pointerup',e=>{
       if(!pointers.has(e.pointerId))return;const p=at(e);pointers.delete(e.pointerId);
-      if(!dragged&&!pointers.size){const hit=pick(p.x,p.y);selected=hit;onPick(hit);}
+      if(!dragged&&!pointers.size){
+        const hit=pick(p.x,p.y);
+        selected=hit;
+        if(hit?.type==='region')setSelectedRegion(hit.item);
+        onPick(hit);
+      }
       if(!pointers.size){busy=false;canvas.style.cursor='grab';}queue(false,true);
     });
     on(canvas,'pointercancel',e=>{pointers.delete(e.pointerId);dragged=true;if(!pointers.size){busy=false;canvas.style.cursor='grab';queue(false,true);}});
@@ -482,8 +516,12 @@
       renderer=glRenderer(canvas);loaded.forEach(({img,spec},i)=>renderer.image(img,i,spec));queue(true,true);
     });
     return {
-      setFrame,setLayers,focus,zoomBy,reset,resize,project,unproject,getView,pick,
-      select(item,type='place'){selected=item?{item,type}:null;queue(false,false);},
+      setFrame,setLayers,setSelectedRegion,focus,zoomBy,reset,resize,project,unproject,getView,pick,
+      select(item,type='place'){
+        selected=item?{item,type}:null;
+        if(type==='region')setSelectedRegion(item);
+        queue(false,false);
+      },
       destroy(){canceled=true;stop();cancelAnimationFrame(pending);clearTimeout(wheelStop);ro.disconnect();eventKey.abort();}
     };
   }
