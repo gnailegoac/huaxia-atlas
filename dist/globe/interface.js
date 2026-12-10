@@ -86,13 +86,27 @@ function showPick(p){
   const anchor=anchored?[lon,lat]:null;
   picked={x:p.x,y:p.y,anchor};positionHit();
 }
+const textureMessages={
+  base:'地球底图未能载入。', slow:'地形下载较慢，可继续等待或重试。',
+  upgrade:'已显示基础地形，高清地形下载失败。', detail:'已显示全球地形，区域细节下载失败。'
+};
+let terrainStatus;
+function updateTerrainStatus(v){
+  const status=v.textureError||(v.ready?'ready':'loading');
+  if(status===terrainStatus)return;
+  terrainStatus=status;
+  const box=$('loadState'), retry=$('retryLoad');
+  box.hidden=status==='ready';
+  box.style.top=v.ready?'auto':'';
+  box.style.bottom=v.ready?'8px':'';
+  box.style.transform=v.ready?'translateX(-50%)':'';
+  retry.hidden=!v.textureError;
+  if(status==='ready')return;
+  $('loadMessage').textContent=textureMessages[status]||'正在载入地形…';
+}
 function move(v){
   if(!v)return;
-  if(v.ready)$('loadState').hidden=true;
-  else if($('earth').dataset.error==='texture'){
-    $('loadMessage').textContent='地球底图未能载入。';
-    $('retryLoad').hidden=false;
-  }
+  updateTerrainStatus(v);
   if(previousView&&picked&&!picked.anchor&&(Math.abs(v.lon-previousView.lon)>.01||Math.abs(v.lat-previousView.lat)>.01||Math.abs(v.zoom-previousView.zoom)>.005))hideHit();
   if(picked)positionHit();
   previousView={lon:v.lon,lat:v.lat,zoom:v.zoom};
@@ -404,10 +418,13 @@ $('hitClose').onclick=hideHit;
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>goView(b.dataset.view);
 $('zoomIn').onclick=()=>{hideHit();markView(null);globe.zoomBy(1.45);};$('zoomOut').onclick=()=>{hideHit();markView(null);globe.zoomBy(1/1.45);};
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(picked)hideHit();else if(regionPanel.selected||$('regionPanel').classList.contains('openCompact'))regionPanel.close();}if(e.key==='/'){e.preventDefault();openSearch();}});
-$('retryLoad').onclick=()=>window.location.reload();
+$('retryLoad').textContent='重试地形';
+$('retryLoad').style.pointerEvents='auto';
+$('retryLoad').onclick=()=>globe.retryTextures();
 globe=window.createAtlasGlobe({
   home:stations.world,
   canvas:$('earth'),overlay:$('overlay'),
+  previewTexture:document.getElementById('terrainPreview'),
   texture:'./assets/geo/globe/earth.webp',detailTexture:'./assets/geo/globe/earth-asia.webp',
   detailBounds:[75,15,135,55],frames,rivers:window.GLOBE_RIVERS,
   lakes:window.GLOBE_LAKES,terrainLabels:window.GLOBE_TERRAIN,onPick:showPick,onMove:move
@@ -417,5 +434,5 @@ const initialYear=Number(requestedYear);
 setArea(area);
 applyYear(/^-?\d+$/.test(requestedYear||'')&&initialYear!==0&&initialYear>=firstYear&&initialYear<=lastYear ? initialYear : 250);
 if(area!=='world')goView(area,null,false);
-if(globe.getView().ready)$('loadState').hidden=true;
+updateTerrainStatus(globe.getView());
 })();

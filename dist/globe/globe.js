@@ -86,10 +86,16 @@
         source=document.createElement('canvas');source.width=pw;source.height=ph;
         const cx=source.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(img,0,0,pw,ph);
       }
-      gl.activeTexture(gl.TEXTURE0+index);gl.bindTexture(gl.TEXTURE_2D,tex[index]);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
-      gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-      if(!index)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+      const next=makeTexture(index);
+      try{
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+        gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        if(!index)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+        if(gl.getError()!==gl.NO_ERROR)throw Error('Globe texture upload failed');
+      }catch(error){
+        gl.bindTexture(gl.TEXTURE_2D,tex[index]);gl.deleteTexture(next);throw error;
+      }
+      gl.deleteTexture(tex[index]);tex[index]=next;
       if(index){dh=true;detailSpec=spec;}
     }
     function draw(v,c) {
@@ -109,12 +115,13 @@
       const c=document.createElement('canvas'),width=img.naturalWidth||img.width,height=img.naturalHeight||img.height;
       c.width=Math.min(4096,width);c.height=Math.round(c.width*height/width);
       const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,c.width,c.height);
-      sources[index]={data:cx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height,spec};
+      const next={data:cx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height,spec};
       if(!index){
         const small=document.createElement('canvas');small.width=Math.min(1600,c.width);small.height=Math.round(c.height*small.width/c.width);
         const sx=small.getContext('2d',{willReadFrequently:true});sx.imageSmoothingQuality='high';sx.drawImage(c,0,0,small.width,small.height);
-        sources[index].overview={data:sx.getImageData(0,0,small.width,small.height).data,w:small.width,h:small.height,spec};
+        next.overview={data:sx.getImageData(0,0,small.width,small.height).data,w:small.width,h:small.height,spec};
       }
+      sources[index]=next;
     }
     function draw(v,c,busy) {
       const w=Math.round(Math.min(busy?490:1040,el.width)),h=Math.max(1,Math.round(w*v.height/v.width));
@@ -450,7 +457,13 @@
       drawBoundaries();
       drawLabels();
       canvas.dataset.ready=String(view.ready);overlay.dataset.ready=String(view.ready);
+      canvas.dataset.textureQuality=view.textureQuality;
+      updateTextureStatus();
       if(queuedMove){queuedMove=false;onMove(getView());}
+      if(view.ready){
+        startTexture('world');
+        scheduleDetail();
+      }
     }
     function queue(move=false,base=false){
       redrawBase ||= base;queuedMove ||=move;
@@ -597,36 +610,112 @@
       e.preventDefault();
     });
     const ro=new ResizeObserver(resize);ro.observe(canvas);
-    const version={world:0,detail:0};
-    function load(src,index,spec){
-      if(!src)return;
-      const key=index?'detail':'world';const n=++version[key];
-      function accept(img){
-        if(canceled||version[key]!==n)return;
-        loaded[index]={img,spec};renderer.image(img,index,spec);
-        if(index)view.detailReady=true;else view.ready=true;queue(true,true);
+    const detail=options.detailTexture;
+    const bounds=options.detailBounds||detail?.bounds||[75,15,135,55];
+    const detailSpec={bounds,projection:detail?.projection||'equirectangular'};
+    function detailInView(){
+      if(!detail||view.zoom<1.7)return false;
+      // Sample the actual projected screen. A spherical bounding circle also
+      // includes corners behind the horizon and can reach China from Europe.
+      let samplesInside=0;
+      for(let row=0;row<5;row++)for(let col=0;col<7;col++){
+        const p=unproject(view.width*(col+.5)/7,view.height*(row+.5)/5);
+        if(p&&p.lon>bounds[0]&&p.lon<bounds[2]&&p.lat>bounds[1]&&p.lat<bounds[3]){
+          if(++samplesInside>=2)return true;
+        }
       }
-      if(typeof src==='string'){
-        const img=new Image();img.onload=()=>accept(img);img.onerror=()=>{if(!index){canvas.dataset.error='texture';queue(true,true);}};
-        img.src=src;
-      }else if(src.complete===false){src.addEventListener('load',()=>accept(src),{once:true});}else accept(src);
+      return false;
+    }
+    let detailTimer=0;
+    function scheduleDetail(){
+      if(requests.detail!=='idle')return;
+      clearTimeout(detailTimer);
+      if(!busy&&detailInView())detailTimer=setTimeout(()=>{
+        if(!busy&&detailInView())startTexture('detail');
+      },200);
+    }
+    const sources={preview:options.previewTexture,world:options.texture,detail:detail?.src||detail};
+    const requests={preview:'idle',world:'idle',detail:'idle'};
+    const cleanups=new Map();
+    view.textureQuality='none';view.textureError='';
+    function updateTextureStatus(){
+      const failed=key=>!sources[key]||requests[key]==='failed';
+      let error='';
+      if(!view.ready){
+        if(failed('preview')&&failed('world'))error='base';
+        else if(requests.preview==='slow'||requests.world==='slow')error='slow';
+      }else if(sources.world&&requests.world==='failed')error='upgrade';
+      else if(requests.detail==='failed'&&detailInView())error='detail';
+      view.textureError=error;
+      if(error)canvas.dataset.error='texture';else delete canvas.dataset.error;
+    }
+    function startTexture(key){
+      const src=sources[key];
+      if(!src||requests[key]!=='idle'||canceled)return;
+      requests[key]='loading';
+      const ownImage=typeof src==='string', img=ownImage?new Image():src;
+      let active=true;
+      const timer=setTimeout(()=>{
+        requests[key]='slow';queue(true,false);
+      },15000);
+      function cleanup(){
+        active=false;clearTimeout(timer);cleanups.delete(key);
+        img.removeEventListener?.('load',accept);img.removeEventListener?.('error',failed);
+      }
+      function failed(){
+        if(!active||canceled)return;
+        cleanup();requests[key]='failed';
+        if(key==='preview')startTexture('world');
+        queue(true,false);
+      }
+      function accept(){
+        if(!active||canceled)return;
+        if(key!=='preview'||view.textureQuality!=='full'){
+          const index=key==='detail'?1:0, spec=index?detailSpec:{};
+          try{renderer.image(img,index,spec);}catch{failed();return;}
+          loaded[index]={img,spec};
+          if(index)view.detailReady=true;
+          else {view.ready=true;view.textureQuality=key==='world'?'full':'preview';}
+        }
+        cleanup();requests[key]='done';queue(true,true);
+      }
+      cleanups.set(key,()=>{
+        cleanup();
+        if(ownImage)img.removeAttribute('src');
+      });
+      if(ownImage||img.complete===false){
+        img.addEventListener('load',accept);img.addEventListener('error',failed);
+        if(ownImage){img.fetchPriority=key==='preview'?'high':'low';img.src=src;}
+      }else accept();
+    }
+    function retryTextures(){
+      for(const key of ['preview','world','detail']){
+        if(!['failed','slow'].includes(requests[key]))continue;
+        if(key==='preview'&&view.ready||key==='detail'&&!detailInView())continue;
+        cleanups.get(key)?.();requests[key]='idle';startTexture(key);
+      }
+      queue(true,false);
     }
     resize();
-    load(options.texture,0,{});
-    const detail=options.detailTexture;
-    if(detail)load(detail.src||detail,1,{bounds:options.detailBounds||detail.bounds||[75,15,135,55],projection:detail.projection||'equirectangular'});
+    startTexture(sources.preview?'preview':'world');
+    // A stalled preview must not prevent the full map from recovering the first paint.
+    const worldTimer=setTimeout(()=>startTexture('world'),1600);
     on(canvas,'webglcontextlost',e=>{e.preventDefault();});
     on(canvas,'webglcontextrestored',()=>{
       renderer=glRenderer(canvas);loaded.forEach(({img,spec},i)=>renderer.image(img,i,spec));queue(true,true);
     });
     return {
-      setFrame,setLayers,setSelectedRegion,focus,zoomBy,reset,resize,project,unproject,getView,pick,
+      setFrame,setLayers,setSelectedRegion,focus,zoomBy,reset,resize,project,unproject,getView,pick,retryTextures,
       select(item,type='place'){
         selected=item?{item,type}:null;
         if(type==='region')setSelectedRegion(item);
         queue(false,false);
       },
-      destroy(){canceled=true;stop();cancelAnimationFrame(pending);clearTimeout(wheelStop);ro.disconnect();eventKey.abort();}
+      destroy(){
+        canceled=true;stop();cancelAnimationFrame(pending);clearTimeout(wheelStop);clearTimeout(worldTimer);clearTimeout(detailTimer);
+        for(const cancel of cleanups.values())cancel();
+        ro.disconnect();eventKey.abort();
+      }
     };
   }
   window.createAtlasGlobe=createAtlasGlobe;

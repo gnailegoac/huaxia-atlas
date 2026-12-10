@@ -3,6 +3,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildOffline } from './tools/build-offline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
 const port = Number(process.env.PORT || 8776);
@@ -11,6 +12,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const server = createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if (path === '/offline.html') {
+      response.writeHead(200, { 'Content-Type': types['.html'] });
+      response.end(buildOffline());
+      return;
+    }
     const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
     if (!file.startsWith(root + sep) || !(await stat(file)).isFile()) throw new Error('Missing file');
     response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });

@@ -121,15 +121,24 @@
       figure.style.setProperty('--territory',selected.color); figure.append(silhouette(selected));
       hero.append(title,figure); details.append(hero);
       const facts = make('dl','regionFacts');
-      function fact(label,value) {
-        if (value) facts.append(make('dt','',label),make('dd','',value));
+      function fact(label,value,note) {
+        if (!value) return;
+        const detail=make('dd','',value);
+        if (note) detail.append(make('small','rulerScope',note));
+        facts.append(make('dt','',label),detail);
       }
       if(info.seats?.length){
         for(const seat of info.seats)fact(seat.kind,seat.name);
       }else{
         fact(info.capitalKind||'都城',info.capital||info.capitalStatus||'本年资料暂缺');
       }
-      fact('君主',info.ruler);
+      if(info.rulerRows?.length){
+        for(const ruler of info.rulerRows)fact(ruler.kind||'君主',ruler.name,ruler.scope);
+      }else if(info.ruler){
+        fact('君主',info.ruler);
+      }else if(info.rulerStatus){
+        fact(info.rulerCoverage==='republic'?'政体':'统治者',info.rulerStatus);
+      }
       if (info.places?.length) fact('图内地名',info.places.join('、'));
       if (facts.childElementCount) details.append(facts);
       if (info.summary) details.append(make('p','regionSummary',info.summary));
@@ -147,7 +156,8 @@
       if (selected.supplement) sources.append(sourceLink('跨区域疆域补图',selected.supplement.sourceUrl));
       const links = new Set();
       const capitalLinks=(info.seats||info.capitalPoints||[]).map(p=>[p.source,p.sourceUrl]);
-      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],...capitalLinks,[info.rulerSource,info.rulerSourceUrl]]) {
+      const rulerLinks=(info.rulerRows||[]).map(r=>[r.source,r.sourceUrl]);
+      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],...capitalLinks,[info.rulerSource,info.rulerSourceUrl],...rulerLinks]) {
         if (text && url && !links.has(url)) { sources.append(sourceLink(text,url)); links.add(url); }
       }
       evidence.append(sources); details.append(evidence);

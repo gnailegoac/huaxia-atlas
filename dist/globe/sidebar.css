@@ -87,6 +87,7 @@
 }
 .regionFacts dt {color:#a6b8b0;}
 .regionFacts dd {margin:0;text-align:right;color:#e0e6dc;font-weight:530;}
+.regionFacts .rulerScope {display:block;margin-top:1px;color:#a6b8b0;font-size:11px;font-weight:400;}
 .regionSummary {margin:9px 0;color:#bdcbc4;}
 .regionEvidence {font-size:11px;color:#aebfb3;}
 .regionEvidence summary {cursor:pointer;width:fit-content;padding:4px 3px 4px 0;text-underline-offset:3px;}

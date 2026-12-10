@@ -1,16 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-
-global.window={};
 // Use the deployed script order, including source data and the regional overlay.
-const dist=path.join(__dirname,'../dist');
-const document=fs.readFileSync(path.join(dist,'index.html'),'utf8');
-for(const [,script] of document.matchAll(/<script defer src="\.\/([^"?]+)(?:\?[^"]*)?"><\/script>/g)){
-  require(path.join(dist,script));
-  if(script==='globe/polity-info.js')break;
-}
+const window=require('../tools/atlas-year-states.cjs').loadAtlas();
 const {atYear,lastYear}=window.GLOBE_HISTORY;
 
 test('the same scale and spacing rules govern settlements on every continent',()=>{

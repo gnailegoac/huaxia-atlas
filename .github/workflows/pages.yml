@@ -22,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      - name: Build downloadable offline atlas
+        run: node tools/build-offline.mjs dist/offline.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -3,7 +3,8 @@ const test = require('node:test');
 
 global.window = {};
 for (const file of ['atlas-data', 'globe/annual-boundaries', 'globe/qin-boundaries',
-  'globe/later-boundaries', 'globe/dated-corrections', 'globe/dated-places', 'globe/later-places', 'globe/history', 'globe/polity-info']) {
+  'globe/later-boundaries', 'globe/dated-corrections', 'globe/dated-places', 'globe/later-places',
+  'globe/history', 'globe/regional-rulers', 'globe/ruler-facts', 'globe/polity-info']) {
   require('../dist/' + file + '.js');
 }
 function profile(year, name) {
@@ -28,7 +29,7 @@ test('the three states in the same year have separately attested capitals and ru
 test('changes of seat, city names and uncertain transitions follow the chosen year', () => {
   assert.equal(profile(-260,'秦').capital,'咸阳');
   assert.equal(profile(-260,'楚').capital,'陈');
-  assert.equal(profile(-260,'魏').ruler,undefined);
+  assert.equal(profile(-260,'魏').ruler,'魏安釐王');
   assert.equal(profile(9,'新').capital,'常安');
   assert.equal(profile(189,'汉廷').capital,'雒阳');
   assert.equal(profile(196,'汉廷').capital,'许');

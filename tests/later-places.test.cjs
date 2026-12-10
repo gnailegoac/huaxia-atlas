@@ -4,7 +4,8 @@ const test = require('node:test');
 global.window = {};
 for (const file of ['atlas-data', 'globe/annual-boundaries', 'globe/qin-boundaries',
   'globe/later-boundaries', 'globe/dated-corrections', 'globe/dated-places',
-  'globe/later-places', 'globe/history', 'globe/polity-info']) require('../dist/' + file + '.js');
+  'globe/later-places', 'globe/history', 'globe/korean-rulers', 'globe/ruler-facts',
+  'globe/polity-info']) require('../dist/' + file + '.js');
 
 function profile(year, name) {
   const frame = window.GLOBE_HISTORY.atYear(year);
@@ -42,7 +43,7 @@ test('dated capitals distinguish repeated names and an itinerant Southern Song c
   assert.equal(mobileCourt.capital, '崖山');
   assert.equal(profile(1127,'南宋').capitalKind, '行在');
   assert.equal(profile(619,'郑（王世充）').capital, '洛阳');
-  assert.equal(profile(1644,'朝鲜').ruler, undefined);
+  assert.equal(profile(1644,'朝鲜').ruler, '仁祖李倧');
 });
 
 test('a change of jurisdiction or occupation can change a city label independently of its outline', () => {

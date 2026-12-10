@@ -176,7 +176,7 @@
       const facts=window.worldPolityFactsAt?.(frame,region) || {};
       return {name,year,coverageLabel:'按图源分期重建',boundaryFrom:region.from,boundaryTo:region.to,
         boundarySource:region.source,boundarySourceUrl:region.sourceUrl,
-        places:mappedPlaces(frame,region,facts.capitalPoints),...facts};
+        places:mappedPlaces(frame,region,facts.capitalPoints),...facts,...window.datedRulerFacts?.(region,year)};
     }
     const alternate = frame.additionalBoundarySources?.find(entry => entry.source.startsWith(name + ' · '));
     const boundary = alternate && year <= 420 ? window.periodAtlasAt(year) : frame;
@@ -189,6 +189,7 @@
     };
     if (year > 420) {
       Object.assign(info, window.laterPolityFactsAt(frame, name));
+      if (!info.ruler) Object.assign(info,window.datedRulerFacts?.(region,year));
       info.places = mappedPlaces(frame, region, info.capital);
       return info;
     }
@@ -216,7 +217,7 @@
     if (ruler) {
       info.ruler = ruler[2];
       [info.rulerSource, info.rulerSourceUrl] = refs.chronology;
-    }
+    } else Object.assign(info,window.datedRulerFacts?.(region,year));
     info.places = mappedPlaces(frame, region, info.capital);
     return info;
   };

@@ -1,0 +1,243 @@
+{
+  "scope": "全图所有可选年份中实际有疆域的记录。每个年份每个疆域计一次，按公历年末取值，公元前1年与公元1年相邻。",
+  "unit": "地图疆域按全球图层的稳定 ID 或专题图层的名称统计。一个疆域可含分国或共治者。named 表示至少收录一位，并且资料卡有来源。",
+  "categories": {
+    "named": "有姓名和来源",
+    "unrecorded": "当年统治者资料尚未收录",
+    "grouped": "多个政权合绘",
+    "republic": "共和国等无君主政体",
+    "uncertain": "有来源的治理方式或年末人选争议",
+    "regency": "摄政，未立新君",
+    "ended": "年末政权已结束，原始分期图仍沿用",
+    "vacant": "年末空位",
+    "interrupted": "王朝统治中断"
+  },
+  "baselineCommit": "99332fe",
+  "before": {
+    "firstYear": -1700000,
+    "lastYear": 1644,
+    "yearsWithTerritories": 5044,
+    "territoryYears": 181504,
+    "territoryKeys": 1116,
+    "keysWithNamedRulers": 24,
+    "territoryYearsByStatus": {
+      "named": 1058,
+      "unrecorded": 180446
+    },
+    "byLayer": {
+      "regional": {
+        "territoryYears": 17067,
+        "named": 1058,
+        "unrecorded": 16009
+      },
+      "world": {
+        "territoryYears": 164437,
+        "named": 0,
+        "unrecorded": 164437
+      }
+    },
+    "territoriesWithMostUnrecordedYears": [
+      {
+        "key": "world:Elam",
+        "name": "埃兰",
+        "years": 2085,
+        "named": 0,
+        "unrecorded": 2085
+      },
+      {
+        "key": "world:Sumerian City-States",
+        "name": "苏美尔诸城邦",
+        "years": 1490,
+        "named": 0,
+        "unrecorded": 1490
+      },
+      {
+        "key": "world:Chámpa",
+        "name": "占城",
+        "years": 1424,
+        "named": 0,
+        "unrecorded": 1424
+      },
+      {
+        "key": "world:Kingdom of Kush",
+        "name": "库施",
+        "years": 1346,
+        "named": 0,
+        "unrecorded": 1346
+      },
+      {
+        "key": "world:Anurādhapura",
+        "name": "阿努拉德普勒",
+        "years": 1308,
+        "named": 0,
+        "unrecorded": 1308
+      },
+      {
+        "key": "world:Alodia",
+        "name": "阿勒底亚",
+        "years": 1160,
+        "named": 0,
+        "unrecorded": 1160
+      },
+      {
+        "key": "world:Mayan City-States",
+        "name": "玛雅诸城邦",
+        "years": 1096,
+        "named": 0,
+        "unrecorded": 1096
+      },
+      {
+        "key": "world:Makuria",
+        "name": "马库里亚",
+        "years": 1053,
+        "named": 0,
+        "unrecorded": 1053
+      },
+      {
+        "key": "world:Hadhramaut",
+        "name": "哈德拉毛王国",
+        "years": 1005,
+        "named": 0,
+        "unrecorded": 1005
+      },
+      {
+        "key": "world:Kingdom of Axum",
+        "name": "阿克苏姆王国",
+        "years": 996,
+        "named": 0,
+        "unrecorded": 996
+      },
+      {
+        "key": "world:Babylonia",
+        "name": "巴比伦尼亚",
+        "years": 965,
+        "named": 0,
+        "unrecorded": 965
+      },
+      {
+        "key": "world:Pyu City-States",
+        "name": "骠国诸城邦",
+        "years": 962,
+        "named": 0,
+        "unrecorded": 962
+      }
+    ]
+  },
+  "after": {
+    "firstYear": -1700000,
+    "lastYear": 1644,
+    "yearsWithTerritories": 5044,
+    "territoryYears": 181504,
+    "territoryKeys": 1116,
+    "keysWithNamedRulers": 258,
+    "territoryYearsByStatus": {
+      "named": 32519,
+      "unrecorded": 138596,
+      "grouped": 7902,
+      "republic": 1692,
+      "uncertain": 751,
+      "regency": 3,
+      "ended": 16,
+      "vacant": 10,
+      "interrupted": 15
+    },
+    "byLayer": {
+      "regional": {
+        "territoryYears": 17067,
+        "named": 11309,
+        "unrecorded": 5754
+      },
+      "world": {
+        "territoryYears": 164437,
+        "named": 21210,
+        "unrecorded": 132842
+      }
+    },
+    "territoriesWithMostUnrecordedYears": [
+      {
+        "key": "world:Elam",
+        "name": "埃兰",
+        "years": 2085,
+        "named": 75,
+        "unrecorded": 2010
+      },
+      {
+        "key": "world:Kingdom of Kush",
+        "name": "库施",
+        "years": 1346,
+        "named": 90,
+        "unrecorded": 1256
+      },
+      {
+        "key": "world:Alodia",
+        "name": "阿勒底亚",
+        "years": 1160,
+        "named": 0,
+        "unrecorded": 1160
+      },
+      {
+        "key": "world:Chámpa",
+        "name": "占城",
+        "years": 1424,
+        "named": 309,
+        "unrecorded": 1115
+      },
+      {
+        "key": "world:Makuria",
+        "name": "马库里亚",
+        "years": 1053,
+        "named": 0,
+        "unrecorded": 1053
+      },
+      {
+        "key": "world:Anurādhapura",
+        "name": "阿努拉德普勒",
+        "years": 1308,
+        "named": 281,
+        "unrecorded": 1027
+      },
+      {
+        "key": "world:Hadhramaut",
+        "name": "哈德拉毛王国",
+        "years": 1005,
+        "named": 0,
+        "unrecorded": 1005
+      },
+      {
+        "key": "world:Kingdom of Axum",
+        "name": "阿克苏姆王国",
+        "years": 996,
+        "named": 0,
+        "unrecorded": 996
+      },
+      {
+        "key": "world:Sunda Kingdom",
+        "name": "巽他王国",
+        "years": 905,
+        "named": 0,
+        "unrecorded": 905
+      },
+      {
+        "key": "world:Sabaeans",
+        "name": "示巴王国",
+        "years": 880,
+        "named": 0,
+        "unrecorded": 880
+      },
+      {
+        "key": "world:Babylonia",
+        "name": "巴比伦尼亚",
+        "years": 965,
+        "named": 160,
+        "unrecorded": 805
+      },
+      {
+        "key": "world:Kamarupa Kingdom",
+        "name": "迦摩缕波",
+        "years": 786,
+        "named": 0,
+        "unrecorded": 786
+      }
+    ]
+  }
+}

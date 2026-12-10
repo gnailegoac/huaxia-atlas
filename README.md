@@ -6,6 +6,8 @@
 
 [公元 250 年的地中海](https://gnailegoac.github.io/yushi-atlas/?year=250&view=europe) · [1500 年的美洲](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=northamerica) · [1500 年的太平洋](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=oceania) · [1644 年的中华地区](https://gnailegoac.github.io/yushi-atlas/?year=1644&view=china)
 
+网络较慢时，基础地形随首页加载，高清地形在后台下载。「制图说明」中的「下载离线地图」可保存一个 HTML 文件，断网也能旋转地球、切换年份和点选疆域。源码可用 `node tools/build-offline.mjs atlas.html` 生成同一份离线地图。
+
 ## 怎样读图
 
 - 左箭头后退一年，右箭头前进一年。点选年份后，滚轮向下到下一年，向上到上一年，也可按左右方向键。公元前 1 年与公元 1 年直接相接。点「选择年份」或在年份上按回车，可以输入 `前260` 等年份直接跳转。
@@ -25,6 +27,8 @@
 安装 Node.js 后，在仓库目录运行 `npm start`，打开终端显示的本地地址（默认 `http://127.0.0.1:8776`）。
 
 ## 资料与授权
+
+- 政权详情按所选年份的年末显示统治者。共治者与分国君主分列，资料可在「资料依据」中查看。个人任职数据引用固定版本的 Wikidata 声明，手工校核的王表优先。[君主资料覆盖统计](docs/ruler-coverage-audit.json) · [核查脚本](tools/audit-rulers.cjs) · [Wikidata 数据许可](https://www.wikidata.org/wiki/Wikidata:Licensing)
 
 - 全球政权分期使用 Seshat 的 Cliopatria，并对接中华专题图。世界各地的可考年份与制图精度不同。早期时段及部分美洲、非洲和大洋洲地区以遗址、聚落或政权核心为主；岛屿上的王廷不能确定其跨海影响力的边界。每个政权可展开「资料依据」查看图源的适用年段。[Cliopatria 数据与授权](https://github.com/Seshat-Global-History-Databank/cliopatria) · [数据论文](https://doi.org/10.1038/s41597-025-04516-9)
 - 古典世界部分地名来自 Pleiades，按名称记载的日期筛选并链接至对应记录。欧洲古城依当时的名称译写为中文，也可用原文拼写搜索；点选城址可查看今址。其他地区依据考古资料、遗产档案与地区史料补录，遗址使用现代考古名称并标明类型。[Pleiades](https://pleiades.stoa.org/) · [署名与修改说明](dist/assets/licenses/Pleiades-attribution.txt) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
