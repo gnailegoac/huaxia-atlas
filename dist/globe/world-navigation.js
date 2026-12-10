@@ -19,6 +19,25 @@
     yellow:{name:'黄河中游',camera:[110.8,36.7,6.5],regional:true,bounds:[99,27,125,46]},
     sichuan:{name:'四川盆地',camera:[105.2,30.4,7],regional:true,bounds:[95,21,117,40]}
   };
+  const surfaceAreas = new WeakMap();
+  function areaOf(region) {
+    if(Number.isFinite(region.areaKm2))return region.areaKm2;
+    const g=region.geometry;
+    if(surfaceAreas.has(g))return surfaceAreas.get(g);
+    const rad=Math.PI/180;
+    const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+    let area=0;
+    for(const rings of polygons)for(const [index,ring] of rings.entries()){
+      let sum=0;
+      for(let i=1;i<ring.length;i++){
+        const [ax,ay]=ring[i-1],[bx,by]=ring[i];
+        const dx=((bx-ax+540)%360-180)*rad;
+        sum+=dx*(Math.sin(ay*rad)+Math.sin(by*rad));
+      }
+      area+=(index===0?1:-1)*Math.abs(sum)*6371**2/2;
+    }
+    surfaceAreas.set(g,area);return area;
+  }
   function nearArea(area, lon, lat) {
     const box=areas[area]?.bounds;
     if (!box) return true;
@@ -42,5 +61,5 @@
   const milestones=rows.map(([year,group,title,detail,area,lon,lat,source,sourceUrl])=>({
     year,group,title,detail,area,lon,lat,source,sourceUrl
   }));
-  window.WORLD_NAVIGATION={areas,nearArea,milestones};
+  window.WORLD_NAVIGATION={areas,nearArea,areaOf,milestones};
 })();

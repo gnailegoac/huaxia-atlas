@@ -337,10 +337,14 @@
       const used=[],symbols=[],candidates=[];
       hits=[];const z=view.zoom,compact=view.width<550;
       const regions=frame.regions||[],mixed=regions.length>8;
+      const overview=mixed && z<1.7;
+      const space=overview?clamp((1.7-z)*40,0,28):0;
+      const labelLimit=overview?Math.round((compact?9:18)*z*z):Infinity;
+      let namedRegions=0;
       if(layers.regions)for(const r of regions){
         if(!r.label)continue;const p=project(...r.label);
         const active=r===selectedRegion;
-        candidates.push({item:r,name:r.name,type:'region',p,active,priority:active?95:70,importance:r.world?Math.log1p(r.areaKm2||0):20,size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'});
+        candidates.push({item:r,name:r.name,type:'region',p,active,priority:active?95:70,importance:Math.log1p(window.WORLD_NAVIGATION?.areaOf(r)??r.areaKm2??0)*Math.max(.35,p.z),size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'});
       }
       if(layers.rivers||layers.terrain)for(const item of terrain){
         const isWater=/河流|水系|河道|湖泊/.test(item.kind||item.type||'');
@@ -357,11 +361,12 @@
         if(!active && z<(item.minZoom||0))continue;
         const p=project(item.lon,item.lat);if(!p.visible||p.z<.075)continue;
         const isSite=item.kind?.includes('遗址'),capital=!!item.capitalOf||/都|京师|行在/.test(item.kind);
-        const radius=active?4.1:capital?3.2:2.5;
+        if(overview && !active && !capital && !item.major)continue;
+        const radius=active?4.1:overview?1.8:capital?3.2:2.5;
         symbols.push({p,item,radius,isSite,active});
         const major=capital||item.major||item.rank===1;
         const key={item,name:item.name,type:'place',p,priority:active?110:!regions.length?80:major?67:65,importance:5-(item.rank||3),size:clamp((compact?10.5:11.2)+z*.35,11,15),weight:550,ink:'#fffdfa',halo:'rgba(35,43,38,.95)'};
-        if(z>=1.70||!regions.length||active||(item.world&&major))candidates.push(key);
+        if(z>=1.70||!regions.length||active||(item.world&&(overview?capital:major)))candidates.push(key);
       }
       for(const mark of symbols){
         const {p,radius:r,isSite,active,item}=mark;ctx.beginPath();
@@ -375,6 +380,7 @@
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
       for(const c of candidates){
         const {p,name,size}=c;if(!p.visible||p.z<.105)continue;
+        if(c.type==='region' && !c.active && namedRegions>=labelLimit)continue;
         let label=name;
         if(c.type==='region'&&z>1.1&&name.length<=3)label=Array.from(name).join('\u200a');
         ctx.font=c.weight+' '+size+'px '+font;
@@ -398,7 +404,10 @@
           }else{
             ctx.lineWidth=c.type==='region'?2.65:2.25;ctx.strokeStyle=c.halo;ctx.strokeText(label,x,y);
           }
-          ctx.fillStyle=c.ink;ctx.fillText(label,x,y);used.push(box);hits.push({type:c.type,item:c.item,name,x:p.x,y:p.y,box});break;
+          ctx.fillStyle=c.ink;ctx.fillText(label,x,y);
+          if(c.type==='region')namedRegions++;
+          used.push({x:box.x-space,y:box.y-space*.56,w:box.w+space*2,h:box.h+space*1.12});
+          hits.push({type:c.type,item:c.item,name,x:p.x,y:p.y,box});break;
         }
       }
     }
