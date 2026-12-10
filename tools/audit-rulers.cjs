@@ -8,6 +8,9 @@ const byLayer = {
   world: {territoryYears:0,named:0,unrecorded:0},
 };
 const keys = new Set(), namedKeys = new Set(), byRegion = new Map();
+const authorityKeys = new Set();
+const authority = {territoryYears:0,withAnnualOfficers:0,withConstitutionalOffices:0,withDeFactoAuthorities:0,
+  withNamedRuler:0,withVacantThroneOrRegency:0};
 let yearsWithTerritories=0, territoryYears=0;
 for (const {from,to,frame} of yearStates(atlas)) {
   if (!frame.regions.length) continue;
@@ -25,6 +28,16 @@ for (const {from,to,frame} of yearStates(atlas)) {
       snapshot.year=year;
       const facts=atlas.polityInfoAt(snapshot,region);
       const category=facts.ruler ? 'named' : facts.rulerCoverage||'unrecorded';
+      const officers=facts.authorityRows||[];
+      if (officers.length) {
+        authorityKeys.add(key);
+        authority.territoryYears++;
+        if (officers.some(r=>r.annual)) authority.withAnnualOfficers++;
+        if (officers.some(r=>r.office)) authority.withConstitutionalOffices++;
+        if (officers.some(r=>!r.annual&&!r.office)) authority.withDeFactoAuthorities++;
+        if (facts.ruler) authority.withNamedRuler++;
+        if (category==='vacant'||category==='regency') authority.withVacantThroneOrRegency++;
+      }
       totals[category]=(totals[category]||0)+1;
       layer.territoryYears++;
       if(category==='named'||category==='unrecorded') layer[category]++;
@@ -41,7 +54,7 @@ for (const {from,to,frame} of yearStates(atlas)) {
 console.log(JSON.stringify({
   firstYear:atlas.GLOBE_HISTORY.firstYear,lastYear:atlas.GLOBE_HISTORY.lastYear,
   yearsWithTerritories,territoryYears,territoryKeys:keys.size,keysWithNamedRulers:namedKeys.size,
-  territoryYearsByStatus:totals,byLayer,
+  territoryYearsByStatus:totals,byLayer,authority:{territoryKeys:authorityKeys.size,...authority},
   territoriesWithMostUnrecordedYears:[...byRegion.values()].filter(r=>r.unrecorded)
     .sort((a,b)=>b.unrecorded-a.unrecorded).slice(0,12),
 },null,2));

@@ -14,6 +14,12 @@
   const korea = index(window.KOREAN_RULERS);
   const ancient = index(window.ANCIENT_RULERS);
   const mesopotamia = index(window.MESOPOTAMIAN_RULERS);
+  const authorities = [window.CHINA_AUTHORITY,window.ASIA_AUTHORITY,window.WEST_AUTHORITY,
+    window.WORLD_AUTHORITY,window.VENICE_AUTHORITY,window.ROMAN_MAGISTRATES].flatMap(table => table || []);
+  const authorityByPolity = {
+    local:index(authorities.filter(r => r.area === 'local')),
+    world:index(authorities.filter(r => r.area === 'world')),
+  };
   const koreanKey = {朝鲜:'Joseon',高丽:'Goryeo','Unified Silla':'Silla'};
   // These exceptions refer to a particular dated polity, including known
   // discrepancies between the map's source interval and a sovereign's reign.
@@ -21,6 +27,11 @@
     ...[[1268,1270],[1292,1293],[1314,1315],[1415,1416]].map(([from,to])=>
       ['world','Papal States',from,to,'vacant','依教廷历任名录，此年年末宗座出缺','罗马教廷 · 历任教宗与任期',
         'https://www.vatican.va/content/vatican/en/holy-father.html']),
+    ['world','Roman Republic',-375,-371,'republic','共和政体。传统年表记作未选出最高政务官的时期，持续年数在古代记载中有分歧。','《古典季刊》· 罗马早期缺官期的年代问题',
+      'https://www.cambridge.org/core/journals/classical-quarterly/article/diodorus-and-the-length-of-the-solitvdo-magistratvvm/E35B3E76E719E38C7CD1BC5C22866245'],
+    ...[-333,-324,-309,-301].map(year=>['world','Roman Republic',year,year,'republic',
+      '共和政体。部分古代年表单列为「独裁官年」，不同年表对此年的记载有分歧。','C. S. Mackay｜罗马早期纪年与独裁官年',
+      'https://sites.ualberta.ca/~csmackay/Consuls.List.html']),
     ['world','Roman Republic',-509,-28,'republic','共和政体，无国王','罗马共和国的政制',
       'https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/roman-republic'],
     ['world','Republic of Venice',1100,1644,'republic','共和国，由选举产生总督','威尼斯总督府博物馆 · 总督与共和国',
@@ -31,9 +42,11 @@
       'https://www.metmuseum.org/zh/toah/ht/08/euwl'],
     ['world','Republic of Florence',1494,1511,'republic','共和国，由选举产生官员','大都会艺术博物馆 · 佛罗伦萨的政制变迁',
       'https://www.metmuseum.org/exhibitions/listings/2021/medici-portraits-and-politics/exhibition-galleries'],
+    ['world','Republic of Florence',1434,1493,'republic','共和国，设执政团与议会','布朗大学 · 佛罗伦萨公职档案与政制沿革',
+      'https://cds.library.brown.edu/projects/tratte/historicalOverview.html'],
     ['world','Republic of Florence',1527,1529,'republic','共和国，由选举产生官员','大都会艺术博物馆 · 佛罗伦萨的政制变迁',
       'https://www.metmuseum.org/exhibitions/listings/2021/medici-portraits-and-politics/exhibition-galleries'],
-    ['local','西汉',6,8,'regency','王莽摄政，刘婴被立为皇太子','辛德勇 · 改订西汉新莽纪年表',
+    ['local','西汉',6,8,'regency','刘婴被立为皇太子，未即帝位','辛德勇 · 改订西汉新莽纪年表',
       'https://zggds.pku.edu.cn/docs/20200628203020311248.pdf#page=11'],
     ['world','Achaemenid Empire',-424,-424,'uncertain','阿尔塔薛西斯一世在十二月下旬仍在位，年末交接日期不详','Jona Lendering · 阿契美尼德王表',
       'https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings'],
@@ -61,9 +74,26 @@
   function during(rows, year) {
     return rows?.filter(r => r.from <= year && year <= r.to) || [];
   }
+  function polityKey(region) {
+    return region.world ? (region.originalName||'').replace(/^\((.*)\)$/,'$1') : region.name;
+  }
+  window.addGoverningAuthorities = (info,region) => {
+    if (region.groupedPolities || info.rulerCoverage==='ended') return;
+    const index=authorityByPolity[region.world?'world':'local'];
+    const rows=during(index.get(polityKey(region)),info.year);
+    if (!rows.length) return;
+    info.authorityRows=rows;
+    const vacancy=rows.find(r=>r.throneStatus);
+    if (vacancy && !info.ruler && !['vacant','regency'].includes(info.rulerCoverage)) {
+      info.rulerCoverage=vacancy.throneStatus;
+      info.rulerStatus=vacancy.throneNote;
+      info.rulerSource=vacancy.source;
+      info.rulerSourceUrl=vacancy.sourceUrl;
+    }
+  };
   window.datedRulerFacts = (region,year) => {
     if (region.groupedPolities) return {rulerCoverage:'grouped',rulerStatus:'多个政权合绘，各有统治者'};
-    const key = region.world ? (region.originalName||'').replace(/^\((.*)\)$/,'$1') : region.name;
+    const key = polityKey(region);
     const exception = exceptions.find(([area,polity,from,to]) =>
       area === (region.world ? 'world' : 'local') && polity === key && from <= year && year <= to);
     if (exception) {

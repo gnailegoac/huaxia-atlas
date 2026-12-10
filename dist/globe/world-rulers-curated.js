@@ -19,6 +19,9 @@
   const islam = met('伊斯兰世界君主表', 'isru');
   const india = met('南亚苏丹与莫卧儿君主表', 'ssar');
   const roman = 'Roman Empire';
+  tenure('Palmyrene Empire',267,271,'瓦巴拉图斯','君主',
+    ['大都会艺术博物馆 · 帕尔米拉的王位继承与摄政',
+     'https://resources.metmuseum.org/resources/metpublications/pdf/The_World_between_Empires_Art_and_Identity_in_the_Ancient_Middle_East.pdf#page=279']);
   succession(roman,'皇帝',rome,283,[
     [-27,'奥古斯都'],[14,'提比略'],[37,'卡利古拉'],[41,'克劳狄'],[54,'尼禄'],[68,'加尔巴'],
     [69,'韦斯帕芗'],[79,'提图斯'],[81,'图密善'],[96,'涅尔瓦'],[98,'图拉真'],[117,'哈德良'],

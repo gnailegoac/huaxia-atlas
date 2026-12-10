@@ -136,8 +136,19 @@
         for(const ruler of info.rulerRows)fact(ruler.kind||'君主',ruler.name,ruler.scope);
       }else if(info.ruler){
         fact('君主',info.ruler);
-      }else if(info.rulerStatus){
-        fact(info.rulerCoverage==='republic'?'政体':'统治者',info.rulerStatus);
+      }else if(info.rulerStatus && !(info.rulerCoverage==='unrecorded' && info.authorityRows?.length)){
+        const label=info.rulerCoverage==='republic'?'政体':
+          ['vacant','regency'].includes(info.rulerCoverage)?'君位':'统治者';
+        fact(label,info.rulerStatus);
+      }
+      for (const officer of info.authorityRows||[]) {
+        if (officer.annual) {
+          fact('本年'+officer.role,officer.name,officer.scope);
+        } else if (officer.office) {
+          fact(officer.role,officer.name,officer.scope);
+        } else {
+          fact('实际掌权者',officer.name,[officer.role,officer.scope].filter(Boolean).join(' · '));
+        }
       }
       if (info.places?.length) fact('著名地点',info.places.join('、'));
       if (facts.childElementCount) details.append(facts);
@@ -145,6 +156,10 @@
       const evidence = make('details','regionEvidence');
       evidence.append(make('summary','','资料依据'));
       const sources = make('div','sourceNotes');
+      if (info.authorityRows?.some(r=>r.annual)) {
+        sources.append(make('p','','罗马官员按任职年度列名，年内卸任和补任者可在同一张卡片出现。'));
+        if (frame.year < -300) sources.append(make('p','','早期年份采用瓦罗纪年，具体年月和部分人选有争议。'));
+      }
       const from = info.boundaryFrom, to = info.boundaryTo;
       sources.append(make('p','',info.coverageLabel));
       if (Number.isInteger(from) && Number.isInteger(to)) {
@@ -156,7 +171,7 @@
       if (selected.supplement) sources.append(sourceLink('跨区域疆域补图',selected.supplement.sourceUrl));
       const links = new Set();
       const capitalLinks=(info.seats||info.capitalPoints||[]).map(p=>[p.source,p.sourceUrl]);
-      const rulerLinks=(info.rulerRows||[]).map(r=>[r.source,r.sourceUrl]);
+      const rulerLinks=[...(info.rulerRows||[]),...(info.authorityRows||[])].map(r=>[r.source,r.sourceUrl]);
       for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],...capitalLinks,[info.rulerSource,info.rulerSourceUrl],...rulerLinks]) {
         if (text && url && !links.has(url)) { sources.append(sourceLink(text,url)); links.add(url); }
       }

@@ -28,7 +28,8 @@
 
 ## 资料与授权
 
-- 政权详情按所选年份的年末显示统治者。共治者与分国君主分列，资料可在「资料依据」中查看。个人任职数据引用固定版本的 Wikidata 声明，手工校核的王表优先。[君主资料覆盖统计](docs/ruler-coverage-audit.json) · [核查脚本](tools/audit-rulers.cjs) · [Wikidata 数据许可](https://www.wikidata.org/wiki/Wikidata:Licensing)
+- 政权资料按年末列出在位君主。遇到君位空缺、摄政或军政分掌，会另列有史料可考的实际掌权者、身份与掌权范围。罗马共和国的执政官按任职年度列名，补任者标明职务。点开「资料依据」可查各条记录的出处。个人任职数据引用固定版本的 Wikidata 声明，手工校核的王表优先。[统治者与掌权者覆盖统计](docs/ruler-coverage-audit.json) · [核查脚本](tools/audit-rulers.cjs) · [Wikidata 数据许可](https://www.wikidata.org/wiki/Wikidata:Licensing)
+- 罗马共和国官员的年度名单据 C. S. Mackay 等人的年表校核。部分中文译名改编自中文维基百科编者的《罗马共和国执政官列表》，译名数据沿用 CC BY-SA 4.0 许可。[执政官年表](https://sites.ualberta.ca/~csmackay/Consuls.List.html) · [中文译名固定版本](https://zh.wikipedia.org/w/index.php?title=罗马共和国执政官列表&oldid=94393956) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 - 全球政权分期使用 Seshat 的 Cliopatria，并对接中华专题图。世界各地的可考年份与制图精度不同。早期时段及部分美洲、非洲和大洋洲地区以遗址、聚落或政权核心为主；岛屿上的王廷不能确定其跨海影响力的边界。每个政权可展开「资料依据」查看图源的适用年段。[Cliopatria 数据与授权](https://github.com/Seshat-Global-History-Databank/cliopatria) · [数据论文](https://doi.org/10.1038/s41597-025-04516-9)
 - 古典世界部分地名来自 Pleiades，按名称记载的日期筛选并链接至对应记录。欧洲古城依当时的名称译写为中文，也可用原文拼写搜索；点选城址可查看今址。其他地区依据考古资料、遗产档案与地区史料补录，遗址使用现代考古名称并标明类型。[Pleiades](https://pleiades.stoa.org/) · [署名与修改说明](dist/assets/licenses/Pleiades-attribution.txt) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)

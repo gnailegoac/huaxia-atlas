@@ -168,7 +168,7 @@
     return [...found];
   }
 
-  window.polityInfoAt = (frame, region) => {
+  function polityProfile(frame, region) {
     if (!frame || !region || !frame.regions.includes(region)) return null;
     const {year,eraName,coverageLabel} = frame;
     const {name} = region;
@@ -219,6 +219,11 @@
       [info.rulerSource, info.rulerSourceUrl] = refs.chronology;
     } else Object.assign(info,window.datedRulerFacts?.(region,year));
     info.places = mappedPlaces(frame, region, info.capital);
+    return info;
+  }
+  window.polityInfoAt = (frame, region) => {
+    const info=polityProfile(frame,region);
+    if (info) window.addGoverningAuthorities?.(info,region);
     return info;
   };
 })();
