@@ -106,7 +106,7 @@
       function fact(label,value) {
         if (value) facts.append(make('dt','',label),make('dd','',value));
       }
-      fact('都城',info.capital); fact('君主',info.ruler);
+      fact(info.capitalKind?.includes('行在')?'行在':'都城',info.capital); fact('君主',info.ruler);
       if (info.places?.length) fact('图内地名',info.places.join('、'));
       if (!facts.childElementCount && !info.summary) fact('疆域资料', info.coverageLabel);
       if (facts.childElementCount) details.append(facts);
@@ -119,8 +119,9 @@
       if (Number.isInteger(from) && Number.isInteger(to)) {
         sources.append(make('p','','疆域图适用年份　'+yearText(from)+(to === from ? '' : ' 至 '+yearText(to))));
       }
+      if (frame.year > 420 && frame.note) sources.append(make('p','',frame.note));
       const links = new Set();
-      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],[info.rulerSource,info.rulerSourceUrl]]) {
+      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],[info.rulerSource,info.rulerSourceUrl]]) {
         if (text && url && !links.has(url)) { sources.append(sourceLink(text,url)); links.add(url); }
       }
       evidence.append(sources); details.append(evidence);
@@ -150,9 +151,14 @@
       setEnabled(show) {enabled = show; if (!show) {select(null); openCompact(false);}},
       setFrame(next) {
         const previous = selected;
-        const match = previous && next.regions.find(region => region.name === previous.name);
+        const named = previous && next.regions.find(region => region.name === previous.name);
+        // A name such as Jin can return centuries later for a different polity.
+        const continued = named && !window.GLOBE_HISTORY.frames.some(f =>
+          f.year > Math.min(frame.year,next.year) && f.year < Math.max(frame.year,next.year) &&
+          !f.regions.some(region => region.name === previous.name));
+        const match = continued ? named : null;
         frame = next; selected = match || null; highlight(selected);
-        const message = previous && !match ? yearText(next.year)+'的图中未单列'+previous.name+'。' : '';
+        const message = previous && !named ? yearText(next.year)+'的图中未单列'+previous.name+'。' : '';
         render(message);
       }
     };

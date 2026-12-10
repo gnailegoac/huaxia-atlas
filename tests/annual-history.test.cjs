@@ -4,7 +4,7 @@ const test = require('node:test');
 global.window = {};
 for (const asset of [
   'atlas-data', 'globe/annual-boundaries', 'globe/qin-boundaries',
-  'globe/dated-corrections', 'globe/dated-places', 'globe/history', 'globe/milestones',
+  'globe/later-boundaries', 'globe/dated-corrections', 'globe/dated-places', 'globe/later-places', 'globe/history', 'globe/milestones',
 ]) require('../dist/' + asset + '.js');
 const {atYear, frames} = window.GLOBE_HISTORY;
 const hasRegion = (year, name) => atYear(year).regions.some(region => region.name === name);
@@ -29,12 +29,12 @@ function ownersAt(year, longitude, latitude) {
 }
 
 test('valid dates resolve to their own year, including original gaps and the BCE/CE transition', () => {
-  for (const y of [-1700000,-1699999,-5000,-259,-1,1,192,249,250,251,419,420]) {
+  for (const y of [-1700000,-1699999,-5000,-259,-1,1,192,249,250,251,419,420,421,1643,1644]) {
     const frame = atYear(y);
     assert.equal(frame.year,y);
     assert.ok(frame.eraName && frame.coverageLabel);
   }
-  for (const y of [-1700001,0,421,1.5,NaN]) assert.throws(() => atYear(y),RangeError);
+  for (const y of [-1700001,0,1645,1.5,NaN]) assert.throws(() => atYear(y),RangeError);
   assert.deepEqual(frames.map(f=>f.year),[...new Set(frames.map(f=>f.year))].sort((a,b)=>a-b));
 });
 
@@ -128,7 +128,7 @@ test('each curated shortcut leads to the documented year-end change on the map',
   assert.ok(hasPlace(228,'武昌','都城') && !hasPlace(228,'建业','都城'));
   assert.ok(hasPlace(229,'建业','都城') && !hasPlace(229,'武昌','都城'));
   const checked = [...new Set([...transfers.map(item => item[0]), -770, -403, 229])].sort((a,b) => a-b);
-  assert.deepEqual(window.ATLAS_MILESTONES.map(item => item.year),checked);
+  assert.deepEqual(window.ATLAS_MILESTONES.filter(item=>item.year<=420).map(item => item.year),checked);
   for (const item of window.ATLAS_MILESTONES) {
     assert.ok(item.group && item.title && item.detail && item.source);
     assert.equal(new URL(item.sourceUrl).protocol,'https:');

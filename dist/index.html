@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2925"><title>舆时 · 中国历史地球仪</title>
-<meta name="description" content="在可旋转的地球上查看从远古至东晋的中国历史疆域和地名，沿河流和山脉探索地形。">
+<meta name="description" content="在可旋转的地球上逐年查看远古至明末（1644年）的中国历史疆域、政权与地名，沿河流和山脉探索地形。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
 <link rel="stylesheet" href="./globe/interface.css?v=9b509206">
 <link rel="stylesheet" href="./globe/sidebar.css?v=42dda030">
 <link rel="stylesheet" href="./globe/year-dial.css?v=bfeb8a80">
-<link rel="stylesheet" href="./globe/theme.css?v=e07bdf5d">
+<link rel="stylesheet" href="./globe/theme.css?v=c904f0b9">
 <link rel="preload" href="./assets/geo/globe/earth.webp" as="image" type="image/webp">
-<script defer src="./globe/milestones.js?v=899f352d"></script>
+<script defer src="./globe/milestones.js?v=6aec8f45"></script>
 <script defer src="./atlas-data.js"></script>
 <script defer src="./globe/annual-boundaries.js?v=bd7cbc6c"></script>
 <script defer src="./globe/qin-boundaries.js?v=564a0021"></script>
+<script defer src="./globe/later-boundaries.js?v=d017e71e"></script>
 <script defer src="./globe/dated-corrections.js?v=4607b254"></script>
 <script defer src="./globe/dated-places.js?v=e02c402d"></script>
-<script defer src="./globe/history.js?v=46348ca0"></script>
-<script defer src="./globe/polity-info.js?v=e0ca49d3"></script>
+<script defer src="./globe/later-places.js?v=68daf497"></script>
+<script defer src="./globe/history.js?v=958ddf33"></script>
+<script defer src="./globe/polity-info.js?v=bd06ace8"></script>
 <script defer src="./globe/year-dial.js?v=615a1b76"></script>
-<script defer src="./globe/region-panel.js?v=7d293a1a"></script>
+<script defer src="./globe/region-panel.js?v=62b9e5ac"></script>
 <script defer src="./assets/geo/globe/hydro.js"></script>
 <script defer src="./assets/geo/globe/tex-elevation.js"></script>
 <script defer src="./globe/globe.js?v=f2945929"></script>
-<script defer src="./globe/interface.js?v=f5986f25"></script>
+<script defer src="./globe/interface.js?v=8418b5d5"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -51,7 +53,7 @@
   <div class="railScroll">
   <section class="time">
     <div class="timeHeading"><h2>年代</h2><span class="dialHint">点选后滚动</span><span id="eraName">三国</span></div>
-    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="420" aria-valuenow="250" aria-valuetext="公元250年" title="点选后，向下滚到下一年，向上滚到上一年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
+    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="1644" aria-valuenow="250" aria-valuetext="公元250年" title="点选后，向下滚到下一年，向上滚到上一年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
     <div class="timeNav"><button id="previous" aria-label="上一年" title="上一年"><svg><use href="#i-prev"/></svg></button><button id="indexOpen" aria-haspopup="dialog">选择年份</button><button id="next" aria-label="下一年" title="下一年"><svg><use href="#i-next"/></svg></button></div>
     <span id="yearHelp" class="sr">滚轮向下到下一年，向上到上一年。右方向键前进一年，左方向键后退一年。按回车可输入年份。</span>
     <p id="timeNote" hidden></p>
@@ -80,7 +82,7 @@
 </main>
 <dialog id="timeDialog" aria-labelledby="timeTitle">
   <div class="dialog-head"><h2 id="timeTitle" tabindex="-1">选择年份</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
-  <form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前221 或 280" autocomplete="off" aria-describedby="timeError"><button type="submit">前往<svg aria-hidden="true"><use href="#i-next"/></svg></button></form>
+  <form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前221 或 1421" autocomplete="off" aria-describedby="timeError"><button type="submit">前往<svg aria-hidden="true"><use href="#i-next"/></svg></button></form>
   <p class="error" id="timeError" role="alert" hidden></p>
   <div class="milestoneHeader"><h3>重大变革</h3><div id="timeGroups" role="group" aria-label="按时期查看"></div></div>
   <div id="timeList" aria-label="重大变革年份"></div>

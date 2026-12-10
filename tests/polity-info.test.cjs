@@ -3,7 +3,7 @@ const test = require('node:test');
 
 global.window = {};
 for (const file of ['atlas-data', 'globe/annual-boundaries', 'globe/qin-boundaries',
-  'globe/dated-corrections', 'globe/dated-places', 'globe/history', 'globe/polity-info']) {
+  'globe/later-boundaries', 'globe/dated-corrections', 'globe/dated-places', 'globe/later-places', 'globe/history', 'globe/polity-info']) {
   require('../dist/' + file + '.js');
 }
 function profile(year, name) {

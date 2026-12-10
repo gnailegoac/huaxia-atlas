@@ -1,8 +1,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const {frames,eras,atYear}=window.GLOBE_HISTORY;
-const firstYear=frames[0].year,lastYear=frames[frames.length-1].year;
+const {frames,eras,atYear,firstYear,lastYear}=window.GLOBE_HISTORY;
 const nameOf=f=>f.eraName||eras.find(e=>e.id===f.era)?.name||'';
 const exactYear=y=>(y<0?'公元前':'公元')+Math.abs(y)+'年';
 const yearRange=(from,to)=>from===to?exactYear(from):exactYear(from)+'至'+exactYear(to);
@@ -42,7 +41,9 @@ function showPick(p){
   const name=kind==='surface'?'地表位置':p.name||item.name||item.properties?.name;
   if(!name){hideHit();return;}
   const type=kind==='place'?item.kind:kind==='region'?'政权疆域':kind==='river'?'河流':kind==='surface'?'自然地理':(item.kind||'地貌');
-  $('hitType').textContent=type||'地名';
+  const owners=kind==='place' && item.capitalOf ? item.capitalOf.split('／') : [];
+  const owner=owners.find(name=>frame.regions.some(r=>r.name===name))||owners[0];
+  $('hitType').textContent=owner ? owner+' · '+type : type||'地名';
   $('hitName').textContent=name;
   let description=coord;
   if(kind==='place'){
@@ -87,15 +88,27 @@ function goView(name){
 }
 const yearControl=$('timeOpen');
 const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear});
+const yearLink=new URL(location.href);
+let shareTimer;
 function applyYear(y){
   if(frame?.year===y)return;
+  const showYearInLink=!!frame || yearLink.searchParams.has('year');
   frame=atYear(y);
+  if(showYearInLink && /^https?:$/.test(yearLink.protocol)){
+    clearTimeout(shareTimer);
+    shareTimer=setTimeout(()=>{
+      if(yearLink.searchParams.get('year')===String(y))return;
+      yearLink.searchParams.set('year',String(y));
+      window.history.replaceState(window.history.state,'',yearLink.href);
+    },400);
+  }
   hideHit();
   $('eraName').textContent=nameOf(frame);
   yearDial.setYear(y);
   yearControl.setAttribute('aria-valuenow',String(y));
   yearControl.setAttribute('aria-valuetext',exactYear(y));
-  $('timeNote').textContent=frame.coverageLabel||'';
+  const datedRange=y>420 && frame.boundaryFrom<frame.boundaryTo;
+  $('timeNote').textContent=datedRange ? '概略疆域 · '+frame.boundaryFrom+'–'+frame.boundaryTo+' 年' : frame.coverageLabel||'';
   $('timeNote').hidden=!frame.coverageLabel;
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
@@ -152,7 +165,8 @@ for(const group of new Set(milestones.map(item=>item.group))){
 }
 function openTime(){
   const recent=milestones.filter(item=>item.year<=frame.year).at(-1)||milestones[0];
-  renderYearList(recent.group);
+  const era=eras.find(item=>item.id===frame.era);
+  renderYearList(recent.year===frame.year ? recent.group : (era?.group||recent.group));
   const input=$('timeInput');
   input.value=frame.year<0?'前'+Math.abs(frame.year):String(frame.year);
   $('timeError').hidden=true;
@@ -211,7 +225,7 @@ $('timeForm').onsubmit=e=>{
   e.preventDefault();
   const v=$('timeInput').value.trim().replace(/\s/g,'').replace(/^公元前|^前|^[−－]/,'-').replace(/^公元/,'').replace(/年$/,'');
   const y=Number(v);
-  if(!/^-?\d+$/.test(v)||!Number.isSafeInteger(y)||y===0||y<firstYear||y>lastYear){$('timeError').textContent='请输入公元前170万年至公元420年间的年份。纪年没有零年。';$('timeError').hidden=false;return;}
+  if(!/^-?\d+$/.test(v)||!Number.isSafeInteger(y)||y===0||y<firstYear||y>lastYear){$('timeError').textContent='请输入公元前170万年至'+exactYear(lastYear)+'间的年份。纪年没有零年。';$('timeError').hidden=false;return;}
   $('timeDialog').close();applyYear(y);yearControl.focus();
 };
 function placeList(){
@@ -289,5 +303,8 @@ globe=window.createAtlasGlobe({
   detailBounds:[75,15,135,55],frames,rivers:window.GLOBE_RIVERS,
   lakes:window.GLOBE_LAKES,terrainLabels:window.GLOBE_TERRAIN,onPick:showPick,onMove:move
 });
-applyYear(250);if(globe.getView().ready)$('loadState').hidden=true;
+const requestedYear=yearLink.searchParams.get('year');
+const initialYear=Number(requestedYear);
+applyYear(/^-?\d+$/.test(requestedYear||'')&&initialYear!==0&&initialYear>=firstYear&&initialYear<=lastYear ? initialYear : 250);
+if(globe.getView().ready)$('loadState').hidden=true;
 })();

@@ -2,10 +2,27 @@
   'use strict';
 
   const atlas = window.ATLAS;
-  const firstYear = atlas.eras[0].start;
-  const lastYear = atlas.eras[atlas.eras.length - 1].end;
   const eras = atlas.eras.map(era => era.id === 'easternjin' ? {...era, end:419} : era);
-  eras.push({id:'liusong', name:'刘宋初年', start:420, end:420});
+  // These are navigation periods. Each political polygon is dated independently.
+  eras.push(
+    {id:'liusong', name:'南北朝 · 刘宋', start:420, end:478, group:'南北朝'},
+    {id:'southernqi', name:'南北朝 · 南齐', start:479, end:501, group:'南北朝'},
+    {id:'liang', name:'南北朝 · 梁', start:502, end:556, group:'南北朝'},
+    {id:'chen', name:'南北朝 · 陈', start:557, end:580, group:'南北朝'},
+    {id:'sui', name:'隋', start:581, end:617, group:'隋唐'},
+    {id:'earlytang', name:'唐', start:618, end:689, group:'隋唐'},
+    {id:'wuzhou', name:'武周', start:690, end:704, group:'隋唐'},
+    {id:'tang', name:'唐', start:705, end:906, group:'隋唐'},
+    {id:'fivedynasties', name:'五代十国', start:907, end:959, group:'五代十国'},
+    {id:'northernsong', name:'北宋时期', start:960, end:1126, group:'宋辽金夏'},
+    {id:'southernsong', name:'南宋时期', start:1127, end:1233, group:'宋辽金夏'},
+    {id:'songmongol', name:'南宋与蒙古', start:1234, end:1270, group:'蒙元'},
+    {id:'songyuan', name:'宋元之际', start:1271, end:1278, group:'蒙元'},
+    {id:'yuan', name:'元', start:1279, end:1367, group:'蒙元'},
+    {id:'ming', name:'明', start:1368, end:1643, group:'明'},
+    {id:'mingqing', name:'明清之际', start:1644, end:1644, group:'明'}
+  );
+  const firstYear = eras[0].start, lastYear = eras.at(-1).end;
   const keyframes = new Map(atlas.frames.map(frame => [frame.year, frame]));
   const dataUrl = 'https://github.com/Seshat-Global-History-Databank/cliopatria';
   const paperUrl = 'https://doi.org/10.1038/s41597-025-04516-9';
@@ -40,7 +57,7 @@
     // Han and has dated transfers during the Shu, Wei and Wu successions.
     const localControl = (year >= 189 && year <= 229) || (year >= 263 && year <= 279);
     const regional = localControl && window.annualControlAt(year);
-    const map = regional || window.periodAtlasAt(year);
+    const map = regional || (year > 420 ? window.laterAtlasAt(year) : window.periodAtlasAt(year));
     if (map) {
       return {
         regions:map.regions, coverageLabel:map.coverageLabel,
@@ -82,20 +99,26 @@
     else if (year >= 189 && year <= 219) eraName = '东汉末年';
     else if (year >= 266 && year < 280) eraName = '西晋与孙吴';
     else if (year === 316) eraName = '西晋末年';
+    else if (year === 420) eraName = '刘宋初年';
+    else if (year >= 581 && year < 589) eraName = '隋陈并立';
+    else if (year >= 960 && year < 979) eraName = '北宋与十国';
+    else if (year >= 1616 && year < 1636) eraName = '明与后金';
+    else if (year >= 1636 && year < 1644) eraName = '明清并立';
     return {
       year, era:era.id, eraName, places:placesAt(year,original),
       ...boundariesAt(year,original)
     };
   }
 
-  const changes = new Set(keyframes.keys());
+  const changes = new Set([...keyframes.keys(), lastYear, ...eras.map(era=>era.start)]);
   for (const {from,to} of window.ANNUAL_BOUNDARIES) {
     changes.add(from);
     changes.add(to+1);
   }
   for (const date of window.periodAtlasAt.changeYears) changes.add(date);
+  for (const date of window.laterAtlasAt.changeYears) changes.add(date);
   for (const date of window.annualControlAt.changeYears) changes.add(date);
   for (const point of window.ATLAS_DATED_PLACES) changes.add(point.from);
   const frames = [...changes].filter(y => y && y >= firstYear && y <= lastYear).sort((a,b)=>a-b).map(atYear);
-  window.GLOBE_HISTORY = {eras, frames, atYear};
+  window.GLOBE_HISTORY = {eras, frames, atYear, firstYear, lastYear};
 })();

@@ -151,7 +151,7 @@
     const {year,eraName,coverageLabel} = frame;
     const {name} = region;
     const alternate = frame.additionalBoundarySources?.find(entry => entry.source.startsWith(name + ' · '));
-    const boundary = alternate ? window.periodAtlasAt(year) : frame;
+    const boundary = alternate && year <= 420 ? window.periodAtlasAt(year) : frame;
     const info = {
       name, year, eraName, coverageLabel:boundary.coverageLabel || coverageLabel,
       boundaryFrom:region.from ?? boundary.from ?? boundary.boundaryFrom,
@@ -159,6 +159,11 @@
       boundarySource:alternate?.source || frame.boundarySource,
       boundarySourceUrl:alternate?.sourceUrl || frame.boundarySourceUrl,
     };
+    if (year > 420) {
+      Object.assign(info, window.laterPolityFactsAt(frame, name));
+      info.places = mappedPlaces(frame, region, info.capital);
+      return info;
+    }
     const description = descriptions[name]?.find(([from,to]) => from <= year && year <= to);
     if (description) {
       info.summary = description[2];
