@@ -139,7 +139,7 @@
       }else if(info.rulerStatus){
         fact(info.rulerCoverage==='republic'?'政体':'统治者',info.rulerStatus);
       }
-      if (info.places?.length) fact('图内地名',info.places.join('、'));
+      if (info.places?.length) fact('著名地点',info.places.join('、'));
       if (facts.childElementCount) details.append(facts);
       if (info.summary) details.append(make('p','regionSummary',info.summary));
       const evidence = make('details','regionEvidence');
