@@ -138,8 +138,22 @@
         type:'MultiPolygon', coordinates:[...parts(original.geometry),...parts(region.geometry)]
       }};
     }
-    return {...frame, regions:[...outside,...local,...detailed],
-      places:[...frame.places,...(window.worldPlacesAt?.(year) || [])],
+    const regions=[...outside,...local,...detailed];
+    const places=frame.places.slice();
+    const localOwners=new Set(local.map(r=>r.name));
+    const worldOwners=new Set([...outside,...detailed].map(r=>r.originalName.replace(/^\((.*)\)$/,'$1')));
+    for(const point of window.worldPlacesAt?.(year,global)||[]){
+      // Regional and world gazetteers overlap in East Asia. Match the city
+      // by name and site, then keep the record for the government on this map.
+      const i=frame.places.findIndex(p=>Math.abs(p.lon-point.lon)<.09 && Math.abs(p.lat-point.lat)<.09
+        && (p.name===point.name || point.aliases.includes(p.name)));
+      if(i<0){places.push(point);continue;}
+      if(point.capitalPolities?.some(n=>worldOwners.has(n))){
+        if(places[i].world || places[i].capitalOf?.split('／').some(n=>localOwners.has(n)))places.push(point);
+        else places[i]=point;
+      }
+    }
+    return {...frame, regions,places,
       worldCount:global.length, localCount:local.length};
   }
   window.GLOBE_HISTORY = {eras, frames, atYear, firstYear, lastYear};

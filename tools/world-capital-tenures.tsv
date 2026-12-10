@@ -1,0 +1,116 @@
+polity	polityRevision	from	to	placeRevision	name	zone	source	kind
+Kingdom of Judah	Q48685@2574314979	-900	-701	Q1218@2579780726	耶路撒冷	asia	wikidata	都城
+Kingdom of Pontus	Q7380487@2566204756	-281	-184	Q170532@2575325790	阿马塞亚	asia	wikidata	都城
+Kingdom of Pontus	Q7380487@2566204756	-183	-71	Q599416@2574000099	锡诺佩	asia	wikidata	王都
+Seleucid Empire	Q93180@2578184455	-311	-306	Q5684@2571929873	巴比伦	asia	wikidata	都城
+Seleucid Empire	Q93180@2578184455	-300	-241	Q1136681@2579251721	底格里斯河畔塞琉西亚	asia	seleucids	王都
+Seleucid Empire	Q93180@2578184455	-239	-84	Q200441@2575301915	奥龙特斯河畔安条克	asia	seleucids	王都
+Western Roman Empire	Q42834@2563149819	395	401	Q729978@2569535102	梅迪奥拉努姆	europe	wikidata	皇廷
+Western Roman Empire	Q42834@2563149819	409	439	Q115738657@2562431154	拉文纳	europe	wikidata	皇廷
+Visigothic Kingdom	Q126936@2579892173	426	506	Q7880@2571899061	托洛萨	europe	wikidata	都城
+Visigothic Kingdom	Q126936@2579892173	580	710	Q5836@2579137341	托莱图姆	europe	wikidata	都城
+Vandal Kingdom	Q10416611@2517866769	439	532	Q6343@2544642967	迦太基	africa	wikidata	都城
+Rashidun Caliphate	Q12490507@2578220042	633	655	Q35484@2574634067	麦地那	asia	wikidata	都城
+Rashidun Caliphate	Q12490507@2578220042	656	660	Q186234@2545064471	库法	asia	wikidata	都城
+Umayyad Caliphate	Q8575586@2576131158	661	723	Q3766@2576108520	大马士革	asia	wikidata	都城
+Umayyad Caliphate	Q8575586@2576131158	744	749	Q199547@2575300604	哈兰	asia	wikidata	都城
+Republic of Venice	Q4948@2577605136	810	1644	Q641@2574236736	威尼斯	europe	venice	都城
+Kievan Rus'	Q1108445@2574335331	882	1168	Q1899@2577487295	基辅	europe	wikidata	大公驻地
+Abbasid Caliphate	Q12536@2578224808	763	835	Q1530@2577486976	巴格达	asia	wikidata	都城
+Abbasid Caliphate	Q12536@2578224808	836	891	Q170047@2579186207	萨迈拉	asia	wikidata	都城
+Abbasid Caliphate	Q12536@2578224808	892	1257	Q1530@2577486976	巴格达	asia	wikidata	都城
+Khmer Empire	Q201705@2576105290	928	943	Q1778458@2575781704	林伽补罗	asia	kohker	都城
+Fatimid Caliphate	Q160307@2547914894	921	947	Q466054@2539119787	马赫迪耶	africa	wikidata	都城
+Fatimid Caliphate	Q160307@2547914894	949	971	Q289618@2547434845	曼苏里耶	africa	wikidata	都城
+Fatimid Caliphate	Q160307@2547914894	973	1170	Q85@2576098122	开罗	africa	wikidata	都城
+Bagratid Armenia	Q2622868@2579338370	961	1044	Q546010@2578120227	阿尼	asia	ani	都城
+Kingdom of Georgia	Q154667@2563509739	1122	1225	Q994@2578580329	第比利斯	asia	tbilisi	都城
+Kingdom of Hungary	Q171150@2576109730	1323	1381	Q548097@2561631905	维谢格拉德	europe	wikidata	王廷
+Almoravid Dynasty	Q75613@2528286555	1080	1146	Q101625@2575265245	马拉喀什	africa	wikidata	都城
+Sultanate of Rum	Q975405@2579757914	1116	1306	Q79857@2575413233	科尼亚	asia	wikidata	都城
+Kingdom of Sicily	Q188586@2576109794	1139	1193	Q2656@2578835253	巴勒莫	europe	wikidata	都城
+Kingdom of Portugal	Q45670@2576109533	1147	1254	Q45412@2571184445	科英布拉	europe	wikidata	都城
+Kingdom of Portugal	Q45670@2576109533	1256	1579	Q597@2580272836	里斯本	europe	wikidata	都城
+Kingdom of Portugal	Q45670@2576109533	1640	1644	Q597@2580272836	里斯本	europe	wikidata	都城
+Grand Duchy of Lithuania	Q49683@2578526942	1323	1449	Q216@2576542342	维尔纽斯	europe	vilnius	都城
+Mongol Empire	Q12557@2577735414	1235	1259	Q62677@2579226522	和林	asia	wikidata	汗廷
+Comtat Venaissin	Q1122980@2571917358	1274	1319	Q472574@2563677373	佩尔讷	europe	wikidata	行政中心
+Comtat Venaissin	Q1122980@2571917358	1320	1644	Q202560@2563677037	卡庞特拉	europe	wikidata	行政中心
+Kingdom of Majorca	Q836676@2576100937	1279	1343	Q6730@2570676225	佩皮尼昂	europe	wikidata	王廷
+Hanthawaddy Kingdom	Q1572529@2576102065	1369	1538	Q800122@2569301155	勃固	asia	burma	都城
+Beylik of Isfendiyar	Q2096678@2515414045	1310	1391	Q155915@2575468547	卡斯塔莫努	asia	wikidata	都城
+Beylik of Isfendiyar	Q2096678@2515414045	1402	1460	Q599416@2574000099	锡诺普	asia	wikidata	都城
+Ottoman Empire	Q12560@2576107169	1335	1360	Q40738@2578333787	布尔萨	asia	wikidata	都城
+Ottoman Empire	Q12560@2576107169	1380	1401	Q43387@2576847817	埃迪尔内	europe	wikidata	都城
+Ottoman Empire	Q12560@2576107169	1413	1452	Q43387@2576847817	埃迪尔内	europe	wikidata	都城
+Principality of Wallachia	Q389004@2576107099	1340	1385	Q652838@2564092065	阿尔杰什	europe	wikidata	王廷
+Jalayirid Sultanate	Q866716@2558711609	1360	1384	Q80053@2575701567	大不里士	asia	wikidata	王都
+Bahmani Sultanate	Q374521@2532532371	1430	1491	Q461922@2576570155	比达尔	asia	wikidata	都城
+Principality of Moldavia	Q10957559@2576103858	1388	1537	Q46400@2577976767	苏恰瓦	europe	wikidata	都城
+Principality of Moldavia	Q10957559@2576103858	1564	1594	Q46852@2577555143	雅西	europe	wikidata	都城
+Electorate of Saxony	Q156199@2567654439	1423	1546	Q6837@2577500833	维滕贝格	europe	wikidata	选侯驻地
+Electorate of Saxony	Q156199@2567654439	1547	1644	Q1731@2577107536	德累斯顿	europe	wikidata	选侯驻地
+Lan Xang	Q853477@2576101807	1560	1644	Q9326@2576108947	万象	asia	wikidata	都城
+Timurid Empire	Q484195@2578451574	1409	1446	Q45313@2577361038	赫拉特	asia	timur	王廷
+Duchy of Savoy	Q426025@2576107104	1416	1535	Q165090@2576795551	尚贝里	europe	savoy	都城
+Kingdom of Mrauk U	Q10791211@2576099101	1430	1644	Q1951490@2569479260	妙乌	asia	mrauku	都城
+Toungoo Dynasty	Q519718@2571247399	1510	1538	Q1193412@2528902288	东吁	asia	burma	都城
+Toungoo Dynasty	Q519718@2571247399	1539	1598	Q800122@2569301155	勃固	asia	burma	都城
+Toungoo Dynasty	Q519718@2571247399	1600	1612	Q2199759@2575330298	阿瓦	asia	burma	都城
+Toungoo Dynasty	Q519718@2571247399	1613	1634	Q800122@2569301155	勃固	asia	burma	都城
+Toungoo Dynasty	Q519718@2571247399	1635	1644	Q2199759@2575330298	阿瓦	asia	burma	都城
+Kingdom of Spain	Q29@2578624374	1561	1580	Q116170766@2575369128	马德里	europe	madrid	都城
+Iberian Union	Q377350@2560076824	1584	1600	Q116170766@2575369128	马德里	europe	madrid	王廷
+Iberian Union	Q377350@2560076824	1601	1605	Q31925679@2572069750	巴利亚多利德	europe	madrid	王廷
+Iberian Union	Q377350@2560076824	1606	1639	Q116170766@2575369128	马德里	europe	madrid	王廷
+Kingdom of Spain	Q29@2578624374	1640	1644	Q116170766@2575369128	马德里	europe	madrid	都城
+Golconda Sultanate	Q19805959@2553459812	1519	1590	Q4141623@2565094902	戈尔孔达	asia	golconda	都城
+Golconda Sultanate	Q19805959@2553459812	1591	1644	Q1361@2576877329	海得拉巴	asia	golconda	都城
+Mughal Empire	Q33296@2578527213	1529	1532	Q42941@2576930091	阿格拉	asia	wikidata	都城
+Mughal Empire	Q33296@2578527213	1571	1584	Q179046@2579251651	法泰赫普尔西克里	asia	wikidata	都城
+Eastern Hungarian Kingdom	Q625380@2549739319	1529	1540	Q193478@2575353555	布达	europe	wikidata	王廷
+Tsardom of Russia	Q186096@2570023789	1547	1563	Q649@2575199787	莫斯科	europe	moscow	都城
+Tsardom of Russia	Q186096@2570023789	1584	1644	Q649@2575199787	莫斯科	europe	moscow	都城
+Kingdom of Mysore	Q266923@2532537814	1572	1609	Q10086@2575881674	迈索尔	asia	wikidata	都城
+Kingdom of Mysore	Q266923@2532537814	1610	1644	Q653988@2576679638	斯里兰加帕特纳	asia	wikidata	都城
+Principality of Transylvania	Q655621@2546624251	1572	1644	Q174665@2577466620	久洛费赫瓦尔	europe	wikidata	亲王驻地
+Mataram Sultanate	Q402145@2564811685	1588	1612	Q657168@2487567410	哥打格德	asia	kotagede	都城
+Mataram Sultanate	Q402145@2564811685	1619	1644	Q12489692@2571115498	卡尔塔	asia	karta	都城
+Grand Principality of Moscow	Q170770@2576100894	1400	1546	Q649@2575199787	莫斯科	europe	moscow	都城
+Khanate of Kazan	Q186537@2576098305	1450	1551	Q900@2572396402	喀山	europe	kazan	都城
+Novgorod Republic	Q151536@2576103085	1136	1477	Q2235@2570619094	诺夫哥罗德	europe	novgorod	都城
+Republic of Ragusa	Q208169@2576109872	1358	1644	Q1722@2577727792	拉古萨	europe	ragusa	都城
+Lan Na Kingdom	Q1059707@2576101909	1355	1557	Q52028@2580316999	清迈	asia	lanna	都城
+Sultanate of Malacca	Q46652@2576103487	1410	1510	Q61089@2579710597	马六甲	asia	melaka	都城
+Songhai Empire	Q202687@2576101440	1495	1590	Q188904@2563014322	加奥	africa	songhai	都城
+Makuria	Q829356@2576100158	650	1300	Q433112@2568869278	通古尔	africa	dongola	都城
+Michoacán	Q2605410@2576102346	1454	1521	Q1574289@2574003892	钦聪灿	north-america	purepecha	都城
+Hafsid Dynasty	Q752662@2576101717	1271	1533	Q3572@2579168982	突尼斯	africa	tunis	都城
+Ryukyu Kingdom	Q28025@2578682872	1429	1644	Q608415@2520432043	首里	asia	shuri	都城
+Kingdom of Naples	Q173065@2576105066	1282	1441	Q2634@2576674394	那不勒斯	europe	naples	都城
+Wattasid Dynasty	Q970799@2576099540	1472	1548	Q80985@2575414577	非斯	africa	fez	都城
+Zayyanid Dynasty	Q307697@2537468155	1370	1516	Q185134@2578232540	特莱姆森	africa	tlemcen	都城
+Hadhramaut	Q369778@2576098487	-100	270	Q2005211@2569259382	沙卜瓦	asia	shabwa	王都
+Kingdom of Armenia	Q208404@2575586772	185	251	Q183394@2575900739	瓦加尔沙帕特	asia	vagharshapat	王廷
+Gupta Empire	Q11774@2578081923	340	370	Q389755@2576003216	华氏城	asia	gupta	王廷
+Chalukya Dynasty	Q1395011@2572766538	544	641	Q590751@2575384332	瓦塔皮	asia	vatapi	都城
+Chalukya Dynasty	Q1395011@2572766538	655	752	Q590751@2575384332	瓦塔皮	asia	vatapi	都城
+Late Pallava Empire	Q466803@2563297010	600	733	Q212332@2575900661	建志补罗	asia	kanchi	都城
+Late Pallava Empire	Q466803@2563297010	747	850	Q212332@2575900661	建志补罗	asia	kanchi	都城
+Kingdom of the Lombards	Q854415@2559666424	626	773	Q6259@2577487826	帕维亚	europe	pavia	都城
+First Bulgarian Empire	Q203817@2577426638	681	892	Q318889@2557326131	普利斯卡	europe	pliska	都城
+First Bulgarian Empire	Q203817@2577426638	893	967	Q243616@2557331033	普雷斯拉夫	europe	preslav	都城
+Srivijaya	Q234197@2577176516	683	1024	Q8131@2569616829	室利佛逝王城	asia	srivijaya	王都推定地
+Chola Empire	Q6806806@2538044418	900	1014	Q41496@2580319921	坦贾武尔	asia	thanjavur	都城
+Chola Empire	Q6806806@2538044418	1035	1200	Q1493439@2576074271	甘加孔达朱罗普拉姆	asia	gangai	都城
+Western Chalukya Empire	Q14624218@2529574543	975	1014	Q191771@2520446726	曼耶凯塔	asia	manyakh	都城
+Western Chalukya Empire	Q14624218@2529574543	1044	1156	Q712521@2549833165	迦梨耶尼	asia	manyakh	都城
+Kingdom of Khotan	Q914898@2575901018	850	1005	Q113463051@2578211578	于阗王城	asia	yotkan	王都推定地
+Kingdom of Hungary	Q171150@2576109730	1000	1037	Q171353@2580133922	埃斯泰尔戈姆	europe	esztergom	王廷驻地
+Kingdom of Poland	Q8890160@2551038050	990	1024	Q51432@2580227210	格涅兹诺	europe	gniezno	公爵驻地
+Emirate of Córdoba	Q1337854@2564808571	756	928	Q5818@2577487636	科尔多瓦	europe	cordoba	都城
+Caliphate of Córdoba	Q171740@2572785235	929	943	Q5818@2577487636	科尔多瓦	europe	cordoba	都城
+Caliphate of Córdoba	Q171740@2572785235	950	1008	Q211252@2579092140	麦地那·扎赫拉	europe	zahra	哈里发宫城
+Kingdom of Asturias	Q231392@2559665479	791	909	Q14317@2578309533	奥维耶多	europe	oviedo	都城
+Kingdom of León	Q175276@2573339278	910	986	Q15699@2554633853	莱昂	europe	leon	都城
+Kingdom of León	Q175276@2573339278	1017	1229	Q15699@2554633853	莱昂	europe	leon	都城

@@ -158,6 +158,7 @@
     let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],lakeAreas=[],dpr=1;
     let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true,projectionVersion=0;
     let loaded=[], selected=null, selectedRegion=null;
+    const selectedSeats=new Set();
     const geometryCache=new Map(),traces=new WeakMap();
     const lakeGeometries=lakeData.map(lake=>lake.geometry||lake);
     const majorRiver=/长江|黄河|扬子|Yangtze|Chang Jiang|Huang He|Yellow River/i;
@@ -357,7 +358,7 @@
       }
       if(layers.places)for(const item of frame.places||[]){
         if(/战场|事件地点/.test(item.kind||''))continue;
-        const active=selected?.item===item;
+        const active=selected?.item===item || selectedSeats.has(item);
         if(!active && z<(item.minZoom||0))continue;
         const p=project(item.lon,item.lat);if(!p.visible||p.z<.075)continue;
         const isSite=item.kind?.includes('遗址'),capital=!!item.capitalOf||/都|京师|行在/.test(item.kind);
@@ -461,9 +462,11 @@
     function zoomBy(factor,animate=true){
       if(!(factor>0))return;focus(view.lon,view.lat,view.zoom*factor,animate);
     }
-    function setSelectedRegion(region){
+    function setSelectedRegion(region,seats){
       const next=layers.regions && frame.regions?.includes(region)?region:null;
-      if(selectedRegion===next)return;
+      if(selectedRegion===next && !seats)return;
+      selectedSeats.clear();
+      if(next && seats)for(const point of seats)selectedSeats.add(point);
       selectedRegion=next;queue(false,false);
     }
     function setFrame(next){
@@ -471,11 +474,11 @@
       const keep=new Set(lakeGeometries);
       for(const r of next.regions||[])keep.add(r.geometry||r);
       for(const key of geometryCache.keys())if(!keep.has(key))geometryCache.delete(key);
-      frame=next;selected=null;selectedRegion=null;queue(false,false);
+      frame=next;selected=null;selectedRegion=null;selectedSeats.clear();queue(false,false);
     }
     function setLayers(next){
       for(const key of Object.keys(layers))if(key in next)layers[key]=!!next[key];
-      if(!layers.regions)selectedRegion=null;
+      if(!layers.regions){selectedRegion=null;selectedSeats.clear();}
       queue(true,false);
     }
     function reset(){selected=null;focus(...home);}

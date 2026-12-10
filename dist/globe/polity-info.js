@@ -12,7 +12,6 @@
     yin: ['联合国教科文组织 · 殷墟', 'https://whc.unesco.org/en/list/1114/'],
     gogy: ['联合国教科文组织 · 高句丽王城与王陵', 'https://whc.unesco.org/en/list/1135/'],
     liusong: ['山东省地方志 · 南北朝建置', 'https://shandong-chorography.org/database/a/section/3/article/15/'],
-    chu: ['淮南日报 · 楚国迁都史', 'https://hnrb.huainannet.com/attachment/202411/22/11500dec-0ab9-495c-9a02-f67fe142a80d.pdf#page=1'],
     eastern: ['南阳市 · 东汉末年的地方势力', 'https://m.nanyang.gov.cn/2020/12-24/296208.html'],
     steppe: ['内蒙古党史方志网 · 匈奴时期建置', 'https://nmgqq.com.cn/quqinggailan/jianzhiyange/neimengguzizhiqu/13617/13617.html'],
     nanyue: ['广州秦汉考古成果展 · 南越国', 'https://m.ccdi.gov.cn/content/ba/29/80927.html'],
@@ -24,6 +23,12 @@
     governors: ['《三国志》· 公孙氏、陶谦与张鲁等传', 'https://zh.wikisource.org/wiki/三國志/卷08'],
     shi: ['《三国志》· 士燮传', 'https://zh.wikisource.org/wiki/三國志/卷49#士燮'],
     giaozhi: ['《后汉书》· 南蛮西南夷列传', 'https://zh.wikisource.org/wiki/後漢書/卷86'],
+    court: ['《史记》卷一百一十 · 匈奴列传','https://zh.wikisource.org/wiki/史記/卷110'],
+    jolbon: ['北京大学考古文博学院 · 高句丽王都考古','https://archaeology.pku.edu.cn/info/1031/41775.htm'],
+    gogySeats: ['吉林大学东北民族研究中心 · 集安地区高句丽的城与都','https://dbmz.jlu.edu.cn/info/1051/1218.htm'],
+    earlyShang: ['全国哲学社会科学工作办公室 · 中国古代都城的选址与布局','https://www.nopss.gov.cn/n1/2023/0809/c448861-40053347.html'],
+    minyue: ['福州市历史文化名城管委会 · 闽越都城的考古调查','https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202102/t20210224_4032032.htm'],
+    jinCaptivity: ['洛阳市地方志 · 永嘉五年至六年','https://oss.ly.gov.cn/upload-file/files/20241218/4bf4f3e74241441c9b6f9dc5f46ace8f.pdf#page=90'],
   };
 
   // Entries describe the polity in the named interval, never a similarly named
@@ -84,7 +89,7 @@
   // had no securely attested capital at the end of 311–312.
   const capitalNames = {
     商:['殷'], 秦:['雍','咸阳'], 赵:['邯郸'], 齐:['临淄'], 魏:['大梁'],
-    燕:['蓟'], 韩:['郑'], 郑:['郑'], 楚:['郢（寿春）'], 周王畿:['成周','王城'],
+    燕:['蓟'], 韩:['郑'], 郑:['郑'], 楚:['郢（寿春）'], 周王畿:['成周','王城'], 周:['成周','王城'],
     西汉:['长安'], 新:['常安'], 更始:['长安'], 东汉:['雒阳'], 汉廷:['雒阳','长安','许'],
     曹魏:['洛阳'], 蜀汉:['成都'], 孙吴:['武昌','建业'],
     西晋:['洛阳','长安'], 东晋:['建康'], 刘宋:['建康'], 成汉:['成都'],
@@ -107,18 +112,26 @@
     汉廷:[[189,219,'刘协']],
   };
 
+  const capitalNotes = {
+    商:[[-1600,-1301,'商代前期曾数次迁都，本年都址尚难确定。','earlyShang']],
+    匈奴:[[-209,47,'单于庭随季节迁徙。','court']],
+    闽越:[[-202,-111,'史书记都于冶，具体城址有不同考证。','minyue']],
+    高句丽:[[-37,2,'卒本，在今辽宁桓仁一带，城址有不同考证。','jolbon'],
+      [3,420,'集安一带的丸都山城与平地都邑共同构成王都，逐年驻地仍有争议。','gogySeats']],
+    西晋:[[311,312,'洛阳陷落，怀帝被俘；长安朝廷尚未正式重建。','jinCaptivity']],
+    孙吴:[[266,266,'孙皓从武昌还都建业，史载农历十二月，具体公历日期未详。','wu']],
+  };
+
   function capitalAt(year, name, places) {
-    if (name === '楚' && year >= -278 && year <= -254) {
-      const [source, sourceUrl] = refs.chu;
-      return {name:'陈',modern:'河南周口淮阳',source,sourceUrl};
-    }
+    const seat = places.find(p => !p.world && p.capitalOf === name);
+    if (seat) return seat;
     const window = capitalWindows[name];
     if (window && (year < window[0] || year > window[1])) return;
     // The dated place records distinguish, for example, Han's move to Xu
     // from the same city's later use as an ordinary county of Wei.
     const names = capitalNames[name];
     if (!names) return;
-    return places.find(place => place.kind === '都城' && Number.isInteger(place.from) && names.includes(place.name));
+    return places.find(place => !place.world && !place.capitalOf && place.kind === '都城' && Number.isInteger(place.from) && names.includes(place.name));
   }
 
   // World shapes are split at the date line during import.
@@ -140,8 +153,9 @@
     if (!geometry) return [];
     const overrides = region.world ? [] : frame.regions.filter(r=>r.overlayLocal);
     const found = new Set();
+    const seats = new Set(Array.isArray(capital) ? capital.map(p=>p.name) : [capital]);
     for (const {name,lon,lat} of frame.places) {
-      if (name === capital || found.has(name)) continue;
+      if (seats.has(name) || found.has(name)) continue;
       if (covers(geometry,lon,lat) && !overrides.some(r=>covers(r.geometry,lon,lat))) {
         found.add(name);
         if (found.size === 3) break;
@@ -158,7 +172,7 @@
       const facts=window.worldPolityFactsAt?.(frame,region) || {};
       return {name,year,coverageLabel:'按图源分期重建',boundaryFrom:region.from,boundaryTo:region.to,
         boundarySource:region.source,boundarySourceUrl:region.sourceUrl,
-        places:mappedPlaces(frame,region,facts.capital),...facts};
+        places:mappedPlaces(frame,region,facts.capitalPoints),...facts};
     }
     const alternate = frame.additionalBoundarySources?.find(entry => entry.source.startsWith(name + ' · '));
     const boundary = alternate && year <= 420 ? window.periodAtlasAt(year) : frame;
@@ -182,9 +196,17 @@
     const capital = capitalAt(year, name, frame.places);
     if (capital) {
       info.capital = capital.name;
+      info.capitalPoints = [capital];
+      info.capitalKind = capital.kind;
       info.capitalModern = capital.modern;
       info.capitalSource = capital.source;
       info.capitalSourceUrl = capital.sourceUrl;
+    } else {
+      const note = capitalNotes[name]?.find(([from,to]) => from <= year && year <= to);
+      if (note) {
+        info.capitalStatus = note[2];
+        [info.capitalSource,info.capitalSourceUrl] = refs[note[3]];
+      }
     }
     const ruler = rulers[name]?.find(([from,to]) => from <= year && year <= to);
     if (ruler) {

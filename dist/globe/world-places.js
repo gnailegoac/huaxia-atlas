@@ -17,6 +17,8 @@
     cuzco1533:['美国国会图书馆藏 · 1533年库斯科','https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/21/75/83/80/2021758380/2021758380.pdf#page=30'],
     mesopotamia:['伊拉克世界遗产申报档案 · 乌鲁克、乌尔、埃里都的占用分期','https://whc.unesco.org/document/169033#page=83'],
     memphis:['埃及旅游和文物部 · 孟菲斯城址','https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/'],
+    whitewall:['伦敦大学学院 · 孟菲斯的埃及名称与行政地位','https://www.ucl.ac.uk/museums-static/digitalegypt/memphis/background.html'],
+    piramesse:['大都会艺术博物馆 · 拉美西斯时代的行政中心','https://resources.metmuseum.org/resources/metpublications/pdf/Treasures_from_Tell_Basta_The_Metropolitan_Museum_Journal_v_47_2012.pdf#page=26'],
     abydos:['埃及旅游和文物部 · 早王朝的阿拜多斯陵墓','https://egymonuments.gov.eg/en/historical-periods/early-dynastic-period'],
     harappa:['哈拉帕考古研究项目 · 拉维、科特迪吉和成熟哈拉帕分期','https://www.harappa.com/sites/default/files/pdf/Kenoyer2005_Excavations%20at%20Harappa%202000-2001%20New%20insights%20on.pdf'],
     watson:['南密西西比大学 · 沃森布雷克土丘群测年','https://aquila.usm.edu/fac_pubs/8240/'],
@@ -26,7 +28,22 @@
     samoa:['萨摩亚国家大学 · 普莱梅莱石台考古','https://www.sadil.ws/bitstream/handle/123456789/4598/Archaeology_in_Samoa_The_Pulemelei_Inves.pdf?sequence=1#page=59'],
     teouma:['怀卡托大学 · 特乌马拉皮塔墓地测年','https://researchcommons.waikato.ac.nz/entities/publication/db442635-1582-489f-ac50-b0ea95992731'],
     jamestown:['美国国家公园管理局 · 詹姆斯敦沿革','https://www.nps.gov/jame/learn/historyculture/chronology-of-jamestown-events.htm'],
-    amsterdam:['荷兰国家档案馆 · 曼哈顿的荷兰聚落','https://www.nationaalarchief.nl/en/research/400-years-dutch-american-stories/when-did-it-all-begin'],
+    ptolemy:['牛津古典学研究百科 · 托勒密埃及','https://academic.oup.com/edited-volume/61673/chapter-abstract/548206937'],
+    delhi:['印度国家古迹管理局 · 德里诸城','https://nma.gov.in/showfile.php?lang=2&level=0&lid=16&ls_id=892&nma_type=0#page=14'],
+    siri:['德里旅游局 · 西里城','https://www.delhitourism.gov.in/aboutus/siri.html'],
+    lodi:['印度人口普查局 · 德里地区历史沿革','https://censusindia.gov.in/nada/index.php/catalog/913/download/36520/DH_2011_0700_PART_B_DCHB_NCT_OF_DELHI.pdf#page=31'],
+    tughlaq:['德里旅游局 · 图格鲁克诸城与还都','https://delhitourism.gov.in/aboutus/tughlakabad.html'],
+    firozabad:['印度人口普查局 · 菲鲁扎巴德宫城','https://censusindia.gov.in/nada/index.php/catalog/28577/download/31759/48858_1951_DEL.pdf#page=16'],
+    kyiv:['《乌克兰百科全书》· 基辅公国','https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CK%5CY%5CKyivprincipality.htm'],
+    novgorod:['世界遗产档案 · 诺夫哥罗德城史','https://whc.unesco.org/document/194955#page=20'],
+    ghazni:['《伊朗百科全书》· 加兹尼历史地理','https://www.iranicaonline.org/articles/%E1%B8%A1azni-i-historical-geography/'],
+    silla:['韩国国史编纂委员会 · 三国都城与王宫','https://contents.history.go.kr/front/tz/view.do?levelId=tz_b10'],
+    seorabeol:['庆州市 · 新罗都城徐罗伐','https://gyeongju.go.kr/open_content/eng/page.do?mnu_uid=1360'],
+    uyghur:['德国考古研究院 · 斡耳朵八里城址','https://publications.dainst.org/journals/joga/article/download/4166/7914#page=3'],
+    timna:['也门世界遗产预备名单 · 盖特班诸都城','https://whc.unesco.org/en/tentativelists/6856/'],
+    quebec:['加拿大公园管理局 · 魁北克总督驻地沿革','https://parks.canada.ca/lhn-nhs/qc/saintlouisforts/culture/histoire-history/natcul1'],
+    manhattan:['纽约市地标保护委员会 · 曼哈顿考古报告','https://s-media.nyc.gov/agencies/lpc/arch_reports/2062.pdf#page=23'],
+    delaware:['特拉华州档案馆 · 新瑞典总督驻地','https://archivesfiles.delaware.gov/markers/pdfs/NC_197_B_Collected_Research_Materials.pdf#page=212'],
     kongo:['安哥拉世界遗产申报档案 · 王都改称圣萨尔瓦多','https://whc.unesco.org/document/159689#page=115'],
     batavia:['印度尼西亚世界遗产预备名单申报档案 · 巴达维亚老城','https://whc.unesco.org/en/tentativelists/6010/'],
     kumbi:['毛里塔尼亚世界遗产预备名单申报档案 · 昆比萨莱城址','https://whc.unesco.org/en/tentativelists/1546/'],
@@ -57,14 +74,18 @@
 
   region('africa',[
     [-1700000,-1500000,35.35,-2.99,'奥杜威峡谷遗址','Olduvai|Oldupai','坦桑尼亚恩戈罗恩戈罗','olduvai','遗址'],
-    [-3100,-2200,31.25,29.85,'孟菲斯城址','Memphis|Mit Rahina|孟斐斯','埃及米特拉希纳','memphis','遗址'],
+    [-3100,-2501,31.25,29.85,'孟菲斯城址','Memphis|Mit Rahina|孟斐斯','埃及米特拉希纳','memphis','遗址'],
+    [-2500,-2201,31.25,29.85,'白墙','Ineb-hedj|inb-HD|Memphis|孟菲斯|孟斐斯','埃及米特拉希纳','whitewall','行政中心',['埃及古王国','Old Kingdom of Egypt']],
+    [-2200,-2200,31.25,29.85,'孟菲斯城址','Memphis|Mit Rahina|孟斐斯','埃及米特拉希纳','memphis','遗址'],
+    [-1250,-1150,31.82,30.80,'培尔拉美西斯','Pi-Ramesses|Pi-Ramesse|Per-Ramesses','埃及坎提尔','piramesse','王都',['埃及新王国','New Kingdom of Egypt']],
     [-3050,-2900,31.91,26.18,'阿拜多斯王陵遗址','Abydos|Umm el-Qaab','埃及乌姆卡阿布','abydos','遗址'],
     [-2600,-2200,31.13,29.98,'吉萨墓地遗址','Giza|Gizeh','埃及吉萨',86,'遗址'],
     [-1500,-1100,32.65,25.72,'底比斯','Thebes|Waset','埃及卢克索',87],
     [-600,-147,10.32,36.85,'迦太基','Qart-Ḥadašt|Carthage|Carthago','突尼斯迦太基',37,'都城',['迦太基','Carthage']],
     [1,400,10.32,36.85,'卡尔塔戈','Carthago|迦太基','突尼斯迦太基',37],
     [100,350,14.29,32.64,'莱普提斯马格纳','Lepcis Magna|Leptis Magna','利比亚胡姆斯',183],
-    [-270,300,33.72,16.94,'麦罗埃','Meroë|Meroe','苏丹巴杰拉维耶附近',1336],
+    [-270,300,33.72,16.94,'麦罗埃','Meroë|Meroe','苏丹巴杰拉维耶附近',1336,'都城',['库施','Kingdom of Kush']],
+    [-304,-31,29.91,31.20,'亚历山大里亚','Alexandria|Ἀλεξάνδρεια|亚历山大港','埃及亚历山大港','ptolemy','都城',['托勒密王国','Ptolemaic Kingdom']],
     [100,650,38.72,14.13,'阿克苏姆','Aksum|Axum|阿克森','埃塞俄比亚阿克苏姆',15,'都城',['阿克苏姆王国','Kingdom of Axum']],
     [1201,1300,39.04,12.03,'拉利贝拉岩窟教堂遗址','Lalibela|Roha','埃塞俄比亚拉利贝拉',18,'遗址'],
     [1636,1644,37.47,12.61,'贡德尔','Gondar|Gonder','埃塞俄比亚贡德尔',19,'王廷',['埃塞俄比亚帝国','Ethiopian Empire']],
@@ -84,10 +105,12 @@
     [969,972,31.26,30.05,'开罗','al-Qāhira|Cairo','埃及开罗',89,'新筑宫城'],
     [973,1170,31.26,30.05,'开罗','al-Qāhira|Cairo','埃及开罗',89,'都城',['法蒂玛王朝','Fatimid Caliphate']],
     [1171,1259,31.26,30.05,'开罗','al-Qāhira|Cairo','埃及开罗',89],
-    [1260,1516,31.26,30.05,'开罗','al-Qāhira|Cairo','埃及开罗',89,'都城',['马穆鲁克苏丹国','Mamluk Sultanate','Mamluk Dynasty']],
+    [1260,1516,31.26,30.05,'开罗','al-Qāhira|Cairo','埃及开罗',89,'都城',['马穆鲁克苏丹国','Mamluk Sultanate']],
     [1517,1644,31.26,30.05,'开罗','al-Qāhira|Cairo','埃及开罗',89],
   ]);
   region('europe',[
+    [950,1131,30.52,50.45,'基辅','Kyiv|Kiev|Kyïv','乌克兰基辅','kyiv','大公驻地',['基辅罗斯',"Kievan Rus'"]],
+    [1136,1477,31.28,58.52,'诺夫哥罗德','Novgorod|Новгород','俄罗斯大诺夫哥罗德','novgorod','都城',['诺夫哥罗德共和国','Novgorod Republic']],
     [-900000,-780000,-3.52,42.35,'阿塔普埃尔卡遗址','Atapuerca|Gran Dolina','西班牙布尔戈斯附近',989,'遗址'],
     [-3100,-2500,-3.34,59.05,'斯卡拉布雷遗址','Skara Brae','英国奥克尼群岛',514,'遗址'],
     [-2500,-2000,-1.83,51.18,'巨石阵遗址','Stonehenge','英国威尔特郡埃姆斯伯里',373,'遗址'],
@@ -113,6 +136,14 @@
     [1500,1644,37.62,55.75,'莫斯科','Москва|Moskva|Moscow','俄罗斯莫斯科',545],
   ]);
   region('asia',[
+    [-500,250,45.34,15.43,'马里卜','Marib|Mārib|Ma’rib','也门马里卜古城',1700,'都城',['示巴王国','Sabaeans']],
+    [-400,-50,45.73,14.87,'提姆纳','Timna|Timnaʿ','也门拜汉河谷','timna','都城',['盖特班王国','Qataban']],
+    [977,1149,68.42,33.56,'加兹尼','Ḡaznī|Ghazni|Ghazna','阿富汗加兹尼','ghazni','都城',['加兹尼帝国','Ghaznavid Empire']],
+    [250,481,129.22,35.84,'金城','Geumseong|Kŭmsŏng|Gyeongju','韩国庆州','silla','王都',['新罗','Silla']],
+    [668,934,129.22,35.84,'徐罗伐','Seorabeol|Sŏrabŏl|Gyeongju','韩国庆州','seorabeol','王都',['统一新罗','Unified Silla']],
+    [745,839,102.66,47.43,'斡耳朵八里','Ordu-Baliq|Ordu Baliq|Karabalgasun','蒙古国鄂尔浑河谷','uyghur','汗廷',['回鹘','Uyghur Khaganate']],
+    [-263,-241,27.18,39.13,'帕加马','Pergamon|Pergamum|帕加蒙','土耳其贝尔加马',1457,'政务中心',['帕加马王国','Kingdom of Pergamon']],
+    [-240,-134,27.18,39.13,'帕加马','Pergamon|Pergamum|帕加蒙','土耳其贝尔加马',1457,'王都',['帕加马王国','Kingdom of Pergamon']],
     [-750000,-200000,110.82,-7.40,'桑义兰遗址','Sangiran','印度尼西亚爪哇岛桑义兰',593,'遗址'],
     [-9600,-8200,38.92,37.22,'哥贝克力石阵遗址','Göbekli Tepe|Gobekli','土耳其尚勒乌尔法附近',1572,'遗址'],
     [-7400,-6200,32.83,37.67,'恰塔霍裕克东丘遗址','Çatalhöyük|Catalhoyuk','土耳其科尼亚附近',1405,'遗址'],
@@ -131,8 +162,8 @@
     [-100,100,72.83,33.76,'锡尔卡普遗址','Sirkap|Taxila|塔克西拉','巴基斯坦塔克西拉',139,'遗址'],
     [450,1190,85.44,25.14,'那烂陀寺','Nālandā|Nalanda','印度比哈尔邦那烂陀',1502,'寺院'],
     [1,270,38.27,34.55,'帕尔米拉','Tadmor|Palmyra|泰德穆尔','叙利亚泰德穆尔',23],
-    [661,749,36.31,33.51,'大马士革','Dimashq|Damascus','叙利亚大马士革',20,'都城',['倭马亚王朝','Umayyad Caliphate']],
-    [750,1644,36.31,33.51,'大马士革','Dimashq|Damascus','叙利亚大马士革',20],
+    [661,743,36.31,33.51,'大马士革','Dimashq|Damascus','叙利亚大马士革',20,'都城',['倭马亚王朝','Umayyad Caliphate']],
+    [744,1644,36.31,33.51,'大马士革','Dimashq|Damascus','叙利亚大马士革',20],
     [762,835,44.36,33.34,'和平城','Madīnat al-Salām|Baghdad|巴格达','伊拉克巴格达','baghdad','都城',['阿拔斯王朝','Abbasid Caliphate']],
     [836,891,43.84,34.20,'萨迈拉','Sāmarrāʾ|Samarra','伊拉克萨迈拉',276,'都城',['阿拔斯王朝','Abbasid Caliphate']],
     [892,1257,44.38,33.34,'巴格达','Baghdād|Baghdad|和平城','伊拉克巴格达','baghdad','都城',['阿拔斯王朝','Abbasid Caliphate','Abbasid Caliphate/Buyid Dynasty']],
@@ -140,7 +171,22 @@
     [1001,1644,64.42,39.77,'布哈拉','Bukhārā|Bukhara','乌兹别克斯坦布哈拉',602],
     [1380,1644,66.98,39.65,'撒马尔罕','Samarqand|Samarkand','乌兹别克斯坦撒马尔罕',603],
     [1598,1644,51.68,32.66,'伊斯法罕','Eṣfahān|Isfahan','伊朗伊斯法罕',115,'都城',['萨法维王朝','Safavid Dynasty']],
-    [1206,1320,77.19,28.52,'德里','Dihlī|Delhi','印度德里梅赫劳利',233,'都城',['德里苏丹国','Delhi Sultanate']],
+    [1206,1210,77.19,28.52,'德里','Dihlī|Delhi','印度德里梅赫劳利',233],
+    [1211,1289,77.19,28.52,'德里','Dihlī|Delhi','印度德里梅赫劳利','delhi','都城',['德里苏丹国（奴隶王朝）','Mamluk Dynasty']],
+    [1290,1302,77.19,28.52,'德里','Dihlī|Delhi','印度德里梅赫劳利','delhi','都城',['卡尔吉王朝','Khalji Dynasty']],
+    [1303,1319,77.22,28.55,'西里','Siri|Delhi|德里','印度德里西里堡一带','siri','都城',['卡尔吉王朝','Khalji Dynasty']],
+    [1320,1320,77.19,28.52,'德里','Dihlī|Delhi','印度德里梅赫劳利',233],
+    [1324,1324,77.26,28.51,'图格鲁克堡','Tughlaqabad|Tughlakabad|Delhi','印度德里图格鲁克堡','tughlaq','都城',['图格鲁克王朝','Tughlaq Dynasty']],
+    [1332,1333,75.21,19.94,'道拉塔巴德','Daulatabad|Deogiri|Devagiri','印度马哈拉施特拉邦道拉塔巴德','tughlaq','都城',['图格鲁克王朝','Tughlaq Dynasty']],
+    [1335,1350,77.21,28.54,'贾汉帕纳','Jahanpanah|Delhi','印度德里贝甘普尔一带','tughlaq','都城',['图格鲁克王朝','Tughlaq Dynasty']],
+    [1354,1387,77.25,28.64,'菲鲁扎巴德','Firozabad|Firuzabad|Delhi','印度德里菲鲁兹沙堡','firozabad','都城',['图格鲁克王朝','Tughlaq Dynasty']],
+    [1414,1450,77.23,28.63,'德里','Dihlī|Delhi','印度德里','lodi','都城',['赛义德王朝','Sayyid Dynasty']],
+    [1451,1503,77.23,28.63,'德里','Dihlī|Delhi','印度德里','lodi','都城',['洛迪王朝','Lodi Dynasty']],
+    [1504,1525,78.02,27.18,'阿格拉','Agra|Āgra','印度北方邦阿格拉','lodi','都城',['洛迪王朝','Lodi Dynasty']],
+    [-290,-201,80.40,8.35,'阿努拉德普勒','Anurādhapura|Anuradhapura','斯里兰卡阿努拉德普勒',200,'都城',['阿努拉德普勒','Anurādhapura']],
+    [1,425,80.40,8.35,'阿努拉德普勒','Anurādhapura|Anuradhapura','斯里兰卡阿努拉德普勒',200,'都城',['阿努拉德普勒','Anurādhapura']],
+    [485,494,80.76,7.96,'锡吉里耶','Sigiriya|Sinhagiri','斯里兰卡锡吉里耶',202,'王都',['阿努拉德普勒','Anurādhapura']],
+    [500,800,80.40,8.35,'阿努拉德普勒','Anurādhapura|Anuradhapura','斯里兰卡阿努拉德普勒',200,'都城',['阿努拉德普勒','Anurādhapura']],
     [1400,1564,76.47,15.31,'毗奢耶那伽罗','Vijayanagara|Hampi|胜利城','印度卡纳塔克邦亨比',241,'都城',['毗奢耶那伽罗帝国','Vijayanagara Empire']],
     [1572,1584,77.67,27.10,'法泰赫普尔西克里','Fatehpur Sikri|胜利城','印度北方邦法泰赫普尔西克里',255,'都城',['莫卧儿帝国','Mughal Empire']],
     [1600,1644,78.02,27.18,'阿格拉','Agra|Āgra','印度北方邦阿格拉',251],
@@ -171,9 +217,13 @@
     [1050,1350,-90.06,38.65,'卡霍基亚土丘遗址','Cahokia Mounds|Monks Mound','美国伊利诺伊州科林斯维尔附近',198,'遗址'],
     [1200,1270,-108.47,37.17,'梅萨维德崖居遗址','Mesa Verde|Cliff Palace','美国科罗拉多州西南部',27,'遗址'],
     [1021,1021,-55.53,51.60,'兰塞奥兹牧草地遗址','L’Anse aux Meadows|L Anse aux Meadows','加拿大纽芬兰岛北端','norse','遗址'],
-    [1608,1644,-71.21,46.81,'魁北克','Québec|Quebec','加拿大魁北克城',300],
+    [1608,1628,-71.21,46.81,'魁北克','Québec|Quebec','加拿大魁北克城','quebec','总督驻地',['新法兰西','New France']],
+    [1629,1631,-71.21,46.81,'魁北克','Québec|Quebec','加拿大魁北克城','quebec'],
+    [1632,1644,-71.21,46.81,'魁北克','Québec|Quebec','加拿大魁北克城','quebec','总督驻地',['新法兰西','New France']],
     [1607,1644,-76.78,37.21,'詹姆斯敦','Jamestown|James Fort','美国弗吉尼亚州詹姆斯河畔','jamestown'],
-    [1630,1644,-74.01,40.70,'新阿姆斯特丹','Nieuw Amsterdam|New Amsterdam','美国纽约曼哈顿南端','amsterdam'],
+    [1626,1644,-74.01,40.70,'新阿姆斯特丹','Nieuw Amsterdam|New Amsterdam','美国纽约曼哈顿南端','manhattan','治所',['新尼德兰','New Netherland']],
+    [1638,1642,-75.54,39.74,'克里斯蒂娜堡','Fort Christina|Fort Kristina','美国特拉华州威尔明顿','delaware','总督驻地',['新瑞典','New Sweden']],
+    [1643,1644,-75.31,39.86,'新哥德堡','Nya Göteborg|New Gothenburg|Tinicum','美国宾夕法尼亚州蒂尼克姆岛','delaware','总督驻地',['新瑞典','New Sweden']],
     [100,600,-98.84,19.69,'特奥蒂瓦坎遗址','Teotihuacán|Teotihuacan','墨西哥墨西哥州',414,'遗址'],
     [-300,750,-96.77,17.04,'蒙特阿尔班遗址','Monte Albán|Monte Alban','墨西哥瓦哈卡附近',415,'遗址'],
     [-500,900,-89.62,17.22,'蒂卡尔遗址','Tikal|Mutul','危地马拉佩滕省',64,'遗址'],
@@ -233,18 +283,66 @@
       sourceUrl:'https://pleiades.stoa.org/places/'+id+'/'+nameId,
       license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'});
   }
-  const years=[...new Set(records.flatMap(p=>[p.from,p.to+1]))].filter(y=>y!==0&&y<=1644).sort((a,b)=>a-b);
-  function worldPlacesAt(year) {
+  function seatPoint(row) {
+    return {...row,kind:row.kind||'都城',aliases:row.aliases||[],world:true,rank:1,major:true,
+      nameBasis:'历史地名',capitalPolities:[row.polity]};
+  }
+  const curatedSeats=(window.CURATED_WORLD_CAPITALS||[]).map(seatPoint);
+  const importedSeats=(window.WORLD_CAPITAL_RECORDS||[]).map(seatPoint);
+  const catalog=[...records,...curatedSeats,...importedSeats];
+  const years=[...new Set(catalog.flatMap(p=>[p.from,p.to===-1?1:p.to+1]))].filter(y=>y<=1644).sort((a,b)=>a-b);
+  const polityKey=region=>(region.originalName||'').replace(/^\((.*)\)$/,'$1');
+  const inYear=(p,year)=>p.from<=year&&year<=p.to;
+  function sameSite(a,b) {
+    if(Math.abs(a.lon-b.lon)>.09 || Math.abs(a.lat-b.lat)>.09)return false;
+    const names=[a.name,...a.aliases];
+    return [b.name,...b.aliases].some(n=>names.includes(n));
+  }
+  function worldPlacesAt(year,regions=window.worldRegionsAt?.(year)) {
     if (!Number.isInteger(year)||!year||year< -1700000||year>1644) return [];
-    return records.filter(p=>p.from<=year&&year<=p.to);
+    const places=records.filter(p=>inYear(p,year));
+    const active=new Map(regions?.filter(r=>!r.groupedPolities).map(r=>[polityKey(r),r.name]));
+    const covered=new Set(places.flatMap(p=>p.capitalPolities||[]));
+    for(const layer of [curatedSeats,importedSeats]){
+      // A seat can be attested for years that lack a surviving territorial outline.
+      const seats=layer.filter(p=>inYear(p,year)&&!covered.has(p.polity));
+      for(const p of seats){
+        covered.add(p.polity);
+        const owner=active.get(p.polity)||window.worldRegionsAt?.labelFor(p.polity)||p.polity;
+        const i=places.findIndex(other=>sameSite(p,other));
+        if(i<0){places.push({...p,capitalOf:owner});continue;}
+        const old=places[i];
+        if(old.capitalPolities){
+          if(old.capitalPolities.includes(p.polity))continue;
+          // One map pin can be the seat of multiple jurisdictions.
+          places[i]={...old,capitalPolities:[...old.capitalPolities,p.polity],
+            capitalOf:[...new Set([...old.capitalOf.split('／'),owner])].join('／'),
+            seatRecords:{...old.seatRecords,[p.polity]:p}};
+        }else{
+          places[i]={...p,modern:p.modern||old.modern,capitalOf:owner,
+            aliases:[...new Set([...p.aliases,old.name,...old.aliases])]};
+        }
+      }
+    }
+    return places;
   }
   worldPlacesAt.changeYears=years;
-  worldPlacesAt.all=records;
+  worldPlacesAt.all=catalog;
   window.worldPlacesAt=worldPlacesAt;
   window.worldPolityFactsAt=(frame,region)=>{
-    const originalName=(region.originalName||'').replace(/^\((.*)\)$/,'$1');
-    const point=frame.places.find(p=>p.capitalPolities?.includes(originalName));
-    return point ? {capital:point.name,capitalKind:point.kind,capitalModern:point.modern,
+    if(region.groupedPolities)return {capitalStatus:'多个政权合绘，各有政治中心'};
+    const originalName=polityKey(region);
+    if(originalName==='Holy Roman Empire'&&frame.year>=962&&frame.year<=1250)return {
+      capitalStatus:'宫廷巡行，无固定都城',capitalSource:'Len Scales · 中世纪神圣罗马帝国',
+      capitalSourceUrl:'https://durham-repository.worktribe.com/OutputFile/2287709#page=4'};
+    const capitalPoints=frame.places.filter(p=>p.capitalPolities?.includes(originalName));
+    const seats=capitalPoints.map(p=>p.seatRecords?.[originalName]||p);
+    const point=seats[0];
+    if(!point && originalName==='Ethiopian Empire' && frame.year>=1450 && frame.year<1636)return {
+      capitalStatus:'这一时期王廷常迁，本年驻地待考',capitalSource:'《非洲历史学刊》· 埃塞俄比亚的巡行王廷',
+      capitalSourceUrl:'https://doi.org/10.1017/S0021853700009488'};
+    return point ? {capital:seats.map(p=>p.name).join('、'),capitalPoints,seats,
+      capitalKind:point.kind,capitalModern:point.modern,
       capitalSource:point.source,capitalSourceUrl:point.sourceUrl} : {};
   };
 })();

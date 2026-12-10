@@ -357,6 +357,8 @@ def build(archive, land):
             extra["localName"]=local_name
         if name in NOTES:
             extra["scopeNote"]=NOTES[name]
+        if NOTES.get(name)==GROUP_NOTE or suffix=="khanates":
+            extra["groupedPolities"]=True
         if suffix:
             extra["idSuffix"]=suffix
         entity_table.append([name,label,q,extra] if extra else [name,label,q])
@@ -425,6 +427,8 @@ def build(archive, land):
     return (centuries.get(Math.floor(year/100)) || empty).filter(r=>r.from<=year && year<=r.to);
   }
   worldRegionsAt.changeYears = [...changes].filter(y=>y!==0).sort((a,b)=>a-b);
+  const polityLabels=new Map(entities.filter(row=>!row[3]?.idSuffix).map(([key,label])=>[key,label]));
+  worldRegionsAt.labelFor = key => polityLabels.get(key);
   window.worldRegionsAt = worldRegionsAt;
 })();
 """

@@ -3,6 +3,19 @@
 (() => {
   'use strict';
   const sources = {
+    gaegyeong: ['韩国国史编纂委员会 · 开京','https://contents.history.go.kr/front/tg/print.do?levelId=tg_002_1070&treeId=0200'],
+    joseonSeats: ['韩国宪法法院 · 朝鲜初期都城沿革','https://isearch.ccourt.go.kr/st_xml/sdata3/ccourt/xmlData_new/xmlFile/0/010400/1/pdf/e2004m554_2.pdf#page=23'],
+    tibet: ['拉萨市城关区政府 · 逻些建都','https://www.cgq.gov.cn/cgqrmzf/zjcg/zjcg.shtml'],
+    fuqi: ['《共和年鉴》· 伏俟城','https://www.gonghe.gov.cn/zjgh/ghnj/content_1013653521'],
+    balasagun: ['全国哲学社会科学工作办公室 · 西辽都城','https://www.nopss.gov.cn/n/2013/0423/c362474-21247582.html'],
+    andong: ['吉林省地方志 · 安东都护府治所','https://dfz.jl.gov.cn/zsjl/201709/t20170904_5216397.html'],
+    xincheng: ['抚顺市政府 · 安东都护府迁新城','https://fushun.gov.cn/005/005002/moreinfo_zjfs.html'],
+    beiting: ['新疆维吾尔自治区政府 · 北庭故城','https://www.xinjiang.gov.cn/xinjiang/dzdt/202406/3666d2e4c6b64ce7bdff14ba7355eba5.shtml'],
+    kuca: ['新疆维吾尔自治区农业农村厅 · 龟兹与安西都护府','https://nynct.xinjiang.gov.cn/xjnynct/c113754/202406/668fcc922a3340df889d740157477119.shtml'],
+    ordu: ['德国考古研究院 · 回鹘都城 Ordu-Baliq','https://publications.dainst.org/journals/joga/article/download/4166/7914#page=3'],
+    shazhou: ['甘肃省一带一路网 · 敦煌归义军','https://ydyl.gansu.gov.cn/gsydyl/gjjl/whsl/202408/t20240808_21843.html'],
+    circuits: ['钱穆《国史大纲》· 唐代方镇治所','https://www.zzrvtc.edu.cn/_upload/article/files/cd/bd/284ff6204f078234ff90cc3ddd25/9eb8ba2e-b4d4-46a1-9897-09fe0e533fb0.pdf#page=277'],
+    xiazhou: ['《靖边县志》· 夏州建置与统万城','https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/yls_16204/201405/P020240923614896477450.pdf#page=20'],
     nanjing: ['南京市政府 · 历史沿革', 'https://www.nanjing.gov.cn/zjnj/lsyg/202609/t20260930_5920372.html'],
     jiangning: ['复旦大学／哈佛大学 CHGIS · 上元县沿革', 'https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40548'],
     hongguang: ['南京市地方志 · 南明弘光政权', 'https://dfz.nanjing.gov.cn/ztzl/gcjy/202602/t20260206_5788698.html'],
@@ -26,6 +39,7 @@
     quanzhou: ['泉州市政府 · 建置沿革', 'https://www.quanzhou.gov.cn/zfb/zjqz/jzyg/200808/t20080827_91181.htm'],
     liao: ['巴林左旗政府 · 辽上京沿革', 'https://www.blzq.gov.cn/zjzq/blzqgk/202605/t20260529_2772088.html'],
     jin: ['故宫博物院 · 金上京会宁府遗址', 'https://www.dpm.org.cn/Uploads/pdf/6182/T00048_00.pdf#page=1'],
+    earlyJin: ['故宫博物院 · 金太宗时的皇帝寨与上京','https://www.dpm.org.cn/Uploads/pdf/6182/T00050_00.pdf#page=1'],
     xixia: ['宁夏文旅厅 · 《西夏陵保护规划》', 'https://whhlyt.nx.gov.cn/zwgk/fdzdgknr/tzgg/202405/P020250609549636060930.pdf#page=20'],
     dali: ['云南省民族宗教委 · 段思平', 'https://mzzj.yn.gov.cn/html/2002/yunnanlishiminzurenwu_0101/8266.html'],
     nanzhao: ['天门市政府 · 南诏太和城与羊苴咩城', 'https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1932107.shtml'],
@@ -113,7 +127,7 @@
     [920,936,'金陵府','nanjing'], [937,974,'江宁府','nanjing','南唐'],
     [976,1017,'昇州','jiangning'], [1018,1126,'江宁府','jiangning'],
     [1138,1274,'建康府','nanjing',null,'陪都'], [1329,1355,'集庆路','nanjing'],
-    [1356,1363,'应天府','nanjing'], [1364,1367,'应天府','nanjing','吴（朱元璋）'],
+    [1356,1363,'应天府','nanjing','朱元璋部','治所'], [1364,1367,'应天府','nanjing','吴（朱元璋）'],
     [1368,1420,'应天府','nanjing','明'],
     [1421,1643,'南京','nanjing',null,'留都'], [1644,1644,'南京','hongguang','南明'],
   ]);
@@ -160,7 +174,7 @@
     [1644,1644,'长安府','dashun','大顺'],
   ]);
   city('河南开封',114.35,34.80,[
-    [534,575,'浚仪','kaifeng'], [758,906,'汴州','kaifeng'],
+    [534,575,'浚仪','kaifeng'], [758,884,'汴州','kaifeng'], [885,906,'汴州','circuits','宣武藩镇','治所'],
     [907,908,'开封府','kaifeng','后梁'], [909,912,'开封府','kaifeng'],
     [913,922,'开封府','kaifeng','后梁'], [923,936,'汴州','kaifeng'],
     [937,937,'汴州','taiyuan','后晋','行在'],
@@ -190,7 +204,8 @@
   city('江苏扬州',119.43,32.40,[
     [607,615,'江都郡','yangzhou'], [616,617,'江都','suiTravel','隋','行在'],
     [626,741,'扬州','yangzhou'], [742,757,'广陵郡','yangzhou'],
-    [758,906,'扬州','yangzhou'], [907,936,'扬州','ten','南吴'], [937,1126,'扬州','yangzhou'],
+    [758,891,'扬州','yangzhou'], [892,906,'扬州','circuits','淮南藩镇','治所'],
+    [907,936,'扬州','ten','南吴'], [937,1126,'扬州','yangzhou'],
     [1127,1128,'扬州','yangzhouCourt','南宋','行在'], [1129,1276,'扬州','yangzhou'],
     [1277,1356,'扬州路','yangzhou'],
   ]);
@@ -202,26 +217,31 @@
   city('广东江门新会崖门水域',113.05,22.25,[[1278,1278,'崖山','lingnanCourt','南宋','行在']]);
   city('福建泉州',118.59,24.91,[
     [711,741,'泉州','quanzhou'], [742,757,'清源郡','quanzhou'], [758,943,'泉州','quanzhou'],
-    [978,1277,'泉州','quanzhou'], [1278,1297,'泉州路','quanzhou'],
+    [949,977,'泉州','quanzhou','清源军','治所'], [978,1277,'泉州','quanzhou'], [1278,1297,'泉州路','quanzhou'],
     [1300,1368,'泉州路','quanzhou'], [1369,1644,'泉州府','quanzhou'],
   ]);
   city('福建福州',119.30,26.09,[
     [909,932,'福州','ten','闽'], [933,942,'长乐府','tenNames','闽'],
   ]);
   city('湖南长沙',112.98,28.19,[
+    [896,906,'潭州','circuits','武安藩镇','治所'],
     [907,926,'潭州','tenNames','马楚'], [927,950,'长沙府','changsha','马楚'],
   ]);
   city('山西太原晋阳古城',112.48,37.71,[
+    [885,906,'太原府','circuits','河东藩镇','治所'], [907,922,'晋阳','taiyuan','晋','王府驻地'],
     [936,936,'晋阳','taiyuan','后晋'], [951,978,'晋阳','ten','北汉'],
   ]);
   city('四川成都',104.06,30.66,[
+    [891,906,'成都府','circuits','西川藩镇','治所'],
     [907,924,'成都','ten','前蜀'], [934,964,'成都','ten','后蜀'],
     [1644,1644,'西京','daxi','大西'],
   ]);
   city('内蒙古巴林左旗辽上京遗址',119.40,43.98,[
     [918,937,'皇都','liao','契丹'], [938,1119,'上京临潢府','liao','契丹／辽'],
   ]);
-  city('黑龙江哈尔滨阿城',126.93,45.49,[[1138,1152,'上京会宁府','jin','金']]);
+  city('黑龙江哈尔滨阿城',126.93,45.49,[
+    [1124,1137,'皇帝寨','earlyJin','金'], [1138,1152,'上京会宁府','jin','金'],
+  ]);
   city('宁夏银川',106.27,38.47,[
     [1038,1192,'兴庆府','xixia','西夏'], [1206,1226,'中兴府','xixia','西夏'],
   ]);
@@ -246,8 +266,30 @@
   city('朝鲜平壤一带',125.75,39.04,[[427,667,'平壤','gogy','高句丽']]);
   city('黑龙江宁安渤海镇',129.18,44.11,[[794,925,'上京龙泉府','balhae','渤海']]);
   city('吉林珲春八连城遗址',130.29,42.87,[[786,793,'东京龙原府','balhae','渤海']]);
+  city('西藏拉萨',91.12,29.66,[[633,841,'逻些','tibet','吐蕃']]);
+  city('青海共和石乃亥铁卜加古城',99.58,37.03,[[540,662,'伏俟城','fuqi','吐谷浑']]);
+  city('吉尔吉斯斯坦托克马克布拉纳遗址',75.30,42.75,[[1141,1210,'虎思斡耳朵','balasagun','西辽']]);
+  city('朝鲜平壤一带',125.75,39.04,[[668,675,'平壤','andong','安东都护府','治所']]);
+  city('辽宁辽阳老城',123.18,41.27,[[676,676,'襄平','andong','安东都护府','治所']]);
+  city('辽宁抚顺高尔山',123.91,41.89,[[677,697,'新城','xincheng','安东都护府','治所']]);
+  city('新疆吐鲁番交河故城',89.06,42.95,[[640,647,'交河','kuca','安西都护府（西州）','治所']]);
+  city('新疆库车龟兹故城一带',82.95,41.72,[[692,789,'龟兹','kuca','安西都护府','治所']]);
+  city('新疆吉木萨尔北庭故城',89.21,44.10,[
+    [702,789,'庭州','beiting','北庭都护府','治所'],
+    [960,1126,'北庭','beiting','高昌回鹘','夏都'],
+  ]);
+  city('蒙古国鄂尔浑河谷哈剌巴剌哈孙遗址',102.66,47.43,[[755,839,'斡耳朵八里','ordu','回鹘']]);
+  city('甘肃敦煌',94.66,40.14,[
+    [851,909,'沙州','shazhou','归义军','治所'], [914,959,'沙州','shazhou','归义军','治所'],
+  ]);
+  city('陕西靖边统万城遗址',108.85,37.99,[[881,981,'夏州','xiazhou','定难军','治所']]);
+  city('朝鲜开城满月台',126.55,37.98,[
+    [919,1231,'开京','gaegyeong','高丽'], [1270,1391,'开京','gaegyeong','高丽'],
+    [1392,1393,'开京','gaegyeong','朝鲜'], [1399,1404,'开京','joseonSeats','朝鲜'],
+  ]);
   city('韩国江华岛',126.48,37.75,[[1232,1269,'江都','ganghwa','高丽']]);
   city('韩国首尔',126.98,37.57,[
+    [1394,1394,'汉阳','seoul','朝鲜'], [1395,1398,'汉城','joseonSeats','朝鲜'],
     [1405,1591,'汉城','seoul','朝鲜'], [1592,1592,'汉城','imjin',null,'日军占领'],
     [1593,1644,'汉城','seoul','朝鲜'],
   ]);
@@ -360,9 +402,10 @@
       info.summary = description[2];
       [info.factsSource,info.factsSourceUrl] = sources[description[3]];
     }
-    const capital = frame.places.find(p => p.capitalOf && p.capitalOf.split('／').includes(name));
+    const capital = frame.places.find(p => !p.world && p.capitalOf && p.capitalOf.split('／').includes(name));
     if (capital) {
       info.capital = capital.name;
+      info.capitalPoints = [capital];
       info.capitalKind = capital.kind;
       info.capitalModern = capital.modern;
       info.capitalSource = capital.source;

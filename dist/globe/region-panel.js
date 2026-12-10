@@ -83,6 +83,7 @@
     }
     function render(message) {
       const info = selected && window.polityInfoAt(frame,selected);
+      highlight(selected,info?.capitalPoints);
       list.hidden = !!info; details.hidden = !info; back.hidden = !info; count.hidden = !!info;
       heading.textContent = info ? '政权资料' : area==='world' ? '本年疆域' : '附近疆域';
       root.classList.toggle('hasSelection',!!info);
@@ -123,10 +124,13 @@
       function fact(label,value) {
         if (value) facts.append(make('dt','',label),make('dd','',value));
       }
-      const seatLabel=selected.world?info.capitalKind||'都城':info.capitalKind?.includes('行在')?'行在':'都城';
-      fact(seatLabel,info.capital); fact('君主',info.ruler);
+      if(info.seats?.length){
+        for(const seat of info.seats)fact(seat.kind,seat.name);
+      }else{
+        fact(info.capitalKind||'都城',info.capital||info.capitalStatus||'本年资料暂缺');
+      }
+      fact('君主',info.ruler);
       if (info.places?.length) fact('图内地名',info.places.join('、'));
-      if (!facts.childElementCount && !info.summary) fact('疆域资料', info.coverageLabel);
       if (facts.childElementCount) details.append(facts);
       if (info.summary) details.append(make('p','regionSummary',info.summary));
       const evidence = make('details','regionEvidence');
@@ -142,13 +146,14 @@
       if (selected.chronologySourceUrl) sources.append(sourceLink('年代与归属校核',selected.chronologySourceUrl));
       if (selected.supplement) sources.append(sourceLink('跨区域疆域补图',selected.supplement.sourceUrl));
       const links = new Set();
-      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],[info.rulerSource,info.rulerSourceUrl]]) {
+      const capitalLinks=(info.seats||info.capitalPoints||[]).map(p=>[p.source,p.sourceUrl]);
+      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],...capitalLinks,[info.rulerSource,info.rulerSourceUrl]]) {
         if (text && url && !links.has(url)) { sources.append(sourceLink(text,url)); links.add(url); }
       }
       evidence.append(sources); details.append(evidence);
     }
     function select(region) {
-      selected = region; highlight(region); render();
+      selected = region; render();
       if (region) openCompact(true);
       root.scrollTop = 0;
     }
@@ -185,7 +190,7 @@
           f.year > Math.min(frame.year,next.year) && f.year < Math.max(frame.year,next.year) &&
           !f.regions.some(region => region.name === previous.name)));
         const match = continued ? named : null;
-        frame = next; selected = match || null; highlight(selected);
+        frame = next; selected = match || null;
         const message = previous && !named ? yearText(next.year)+'的图中未单列'+previous.name+'。' : '';
         render(message);
       }

@@ -18,7 +18,7 @@ const dataSource=(href,label)=>{const a=document.createElement('a');a.textConten
 const addLine=(parent,tag,content)=>{const n=document.createElement(tag);n.textContent=content;parent.append(n);return n;};
 let frame,globe,previousView,activeView='world',picked=null;
 const regionPanel=window.createRegionPanel({
-  highlight:region=>globe.setSelectedRegion(region),
+  highlight:(region,seats)=>globe.setSelectedRegion(region,seats),
   enableRegions:()=>document.querySelector('[data-layer="regions"]').click(),
   locate:region=>{
     if(!region.label)return;
@@ -57,8 +57,13 @@ function showPick(p){
   if(!name){hideHit();return;}
   const type=kind==='place'?item.kind:kind==='region'?'政权疆域':kind==='river'?'河流':kind==='lake'?'湖泊':kind==='surface'?'自然地理':(item.kind||'地貌');
   const owners=kind==='place' && item.capitalOf ? item.capitalOf.split('／') : [];
-  const owner=owners.find(name=>frame.regions.some(r=>r.name===name))||owners[0];
-  $('hitType').textContent=owner ? owner+' · '+type : type||'地名';
+  const activeOwners=frame.regions.filter(r=>owners.includes(r.name));
+  const roleLabels=activeOwners.map(r=>{
+    const polity=r.originalName?.replace(/^\((.*)\)$/,'$1');
+    return r.name+' · '+(item.seatRecords?.[polity]?.kind||type);
+  });
+  $('hitType').textContent=roleLabels.length?[...new Set(roleLabels)].join('／'):
+    owners.length?owners[0]+' · '+type:type||'地名';
   $('hitName').textContent=name;
   let description=coord;
   if(kind==='place'){
@@ -283,10 +288,18 @@ const fold=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 function placeList(){
   const out=$('results'), q=fold($('searchInput').value);
   const choices=[], seen=new Set();
+  const datedResults=new Map();
   function add(p,y,region=false){
     const names=[p.name,p.modern,p.originalName,...[p.aliases||[]].flat()];
     if(q&&!names.some(text=>fold(text).includes(q)))return;
     if(!q && !nearArea(area,...(region?p.label:[p.lon,p.lat])))return;
+    if(p.polity && y!==frame.year){
+      if(!datedResults.has(y))datedResults.set(y,window.worldPlacesAt(y));
+      const seat=datedResults.get(y).find(point=>point.capitalPolities?.includes(p.polity)
+        && Math.abs(point.lon-p.lon)<.09 && Math.abs(point.lat-p.lat)<.09);
+      if(!seat)return;
+      p=seat;
+    }
     const key=region?'region|'+(p.id||p.name):[p.name,p.lon,p.lat,p.kind].join('|');
     if(seen.has(key))return;
     seen.add(key);

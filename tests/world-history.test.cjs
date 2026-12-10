@@ -53,3 +53,56 @@ test('Pacific presets include both longitudes across the date line',()=>{
   assert.ok(nearArea('oceania',-175.04,-21.18));
   assert.ok(!nearArea('oceania',30,8));
 });
+
+function capitalProfile(year,originalName){
+  const frame=atYear(year);
+  const region=frame.regions.find(r=>r.originalName===originalName);
+  assert.ok(region,originalName+' in '+year);
+  return {frame,info:window.polityInfoAt(frame,region)};
+}
+
+test('capital information and selectable map points use the same polity and year',()=>{
+  for(const [year,polity,city] of [
+    [250,'Sasanian Empire','泰西封'],[750,'Uyghur Khaganate','斡耳朵八里'],
+    [1260,'Mamluk Dynasty','德里'],[1260,'Mamluk Sultanate','开罗'],
+    [1503,'Lodi Dynasty','德里'],[1504,'Lodi Dynasty','阿格拉'],
+    [1628,'Mughal Empire','阿格拉'],[1644,'Mughal Empire','阿克巴拉巴德'],
+    [1644,'New Sweden','新哥德堡'],
+  ]){
+    const {frame,info}=capitalProfile(year,polity);
+    assert.equal(info.capital,city);
+    assert.ok(info.capitalSourceUrl?.startsWith('https://'));
+    const [point]=info.capitalPoints;
+    assert.ok(frame.places.includes(point));
+    assert.equal(frame.places.filter(p=>p.name===city&&p.lon===point.lon&&p.lat===point.lat).length,1);
+    assert.ok(!info.places.includes(city));
+  }
+});
+
+test('occupation, mobile courts and grouped territories do not acquire a nearby city',()=>{
+  const occupied=capitalProfile(1629,'New France');
+  assert.ok(occupied.frame.places.some(p=>p.name==='魁北克'));
+  assert.equal(occupied.info.capital,undefined);
+  assert.equal(capitalProfile(1632,'New France').info.capital,'魁北克');
+  assert.match(capitalProfile(1000,'Holy Roman Empire').info.capitalStatus,/无固定都城/);
+  const group=capitalProfile(250,'Mayan City-States').info;
+  assert.match(group.capitalStatus,/多个政权/);
+  assert.equal(group.capital,undefined);
+  // The city chronology can start before a corresponding polygon is available.
+  const early=atYear(1370);
+  assert.ok(!early.regions.some(r=>r.originalName==='Timurid Empire'));
+  assert.ok(early.places.some(p=>p.name==='撒马尔罕'&&p.capitalPolities?.includes('Timurid Empire')));
+});
+
+test('two jurisdictions can share a map point and keep their own court attribution',()=>{
+  const kingdom=capitalProfile(1644,'Kingdom of Spain');
+  const empire=kingdom.frame.regions.find(r=>r.originalName==='Spanish Empire');
+  const overseas=window.polityInfoAt(kingdom.frame,empire);
+  assert.equal(kingdom.info.capital,'马德里');
+  assert.equal(overseas.capital,kingdom.info.capital);
+  assert.equal(overseas.capitalPoints[0],kingdom.info.capitalPoints[0]);
+  const england=capitalProfile(1644,'Kingdom of England').info;
+  assert.ok(england.seats.some(s=>s.name==='牛津'&&s.kind.includes('王廷')));
+  assert.ok(england.seats.some(s=>s.kind.includes('议会')));
+  assert.equal(new Set(england.capitalPoints).size,2);
+});

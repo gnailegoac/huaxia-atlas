@@ -66,3 +66,35 @@ test('mapped places exclude polygon holes and capitals and do not transfer owner
   assert.equal(window.polityInfoAt(frame,null),null);
   assert.equal(window.polityInfoAt(frame,{...region}),null);
 });
+
+test('dated seats have a source and use the same point shown on the globe', () => {
+  for (const [year,name,capital,kind] of [
+    [-1000,'周','镐京','都城'], [-384,'秦','雍','都城'], [-383,'秦','栎阳','都城'],
+    [-351,'秦','栎阳','都城'], [-350,'秦','咸阳','都城'], [-260,'楚','陈','都城'],
+    [-195,'南越','番禺','都城'], [200,'刘表','襄阳','治所'], [208,'辽东公孙氏','襄平','治所'],
+    [236,'辽东公孙氏','襄平','治所'], [237,'燕（公孙渊）','襄平','都城'],
+    [405,'西凉','酒泉','都城'], [696,'安西都护府','龟兹','治所'],
+    [1231,'高丽','开京','都城'], [1232,'高丽','江都','都城'], [1270,'高丽','开京','都城'],
+    [1394,'朝鲜','汉阳','都城'], [1399,'朝鲜','开京','都城'], [1405,'朝鲜','汉城','都城'],
+  ]) {
+    const frame = window.GLOBE_HISTORY.atYear(year);
+    const info = window.polityInfoAt(frame,frame.regions.find(r => r.name === name));
+    assert.equal(info.capital,capital,year+' '+name);
+    assert.equal(info.capitalKind,kind);
+    assert.ok(frame.places.includes(info.capitalPoints[0]));
+    assert.equal(info.capitalPoints[0].name,capital);
+    assert.match(info.capitalSourceUrl,/^https:/);
+  }
+  assert.match(profile(250,'高句丽').capitalStatus,/争议/);
+  assert.match(profile(-100,'匈奴').capitalStatus,/迁徙/);
+});
+
+test('regional capitals cannot inherit a world city with the same owner or place name', () => {
+  for (const [year,name,capital] of [[250,'曹魏','洛阳'],[1500,'明','北京']]) {
+    const region = {name};
+    const frame = {year,regions:[region],places:[
+      {world:true,kind:'都城',name:capital,capitalOf:name,from:year,to:year},
+    ]};
+    assert.equal(window.polityInfoAt(frame,region).capital,undefined);
+  }
+});
