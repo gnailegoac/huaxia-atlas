@@ -65,7 +65,36 @@ def inside(x, y, ring):
     return hit
 
 
+def apply_chinese_names(rows):
+    # Key the Chinese form to the dated name, not to the site or its modern town.
+    path = ROOT/'tools/pleiades-zh-names.tsv'
+    with path.open(encoding='utf8', newline='') as f:
+        translations = {}
+        for item in csv.DictReader(f, delimiter='\t'):
+            key = (item['place_id'], item['name_id'])
+            if key in translations:
+                raise ValueError(f'Duplicate Pleiades name: {key}')
+            translations[key] = (item['original'], item['zh'])
+    used = set()
+    for row in rows:
+        key = (row[7], row[8])
+        if key not in translations:
+            if row[6]=='europe' or (-30<=row[4]<=63 and 34<=row[5]<=74):
+                raise ValueError(f'Missing European display name: {key} {row[2]}')
+            continue
+        original, chinese = translations[key]
+        if original!=row[2] or not re.search(r'[\u3400-\u9fff]', chinese):
+            raise ValueError(f'Invalid Chinese mapping for {key}: {original}, {chinese}')
+        row[2] = chinese
+        row[9] = list(dict.fromkeys([original, *row[9]]))
+        used.add(key)
+    if used!=translations.keys():
+        raise ValueError(f'Unknown historical names: {translations.keys()-used}')
+
+
 def build(directory, output):
+    with (ROOT/'tools/pleiades-modern-zh.tsv').open(encoding='utf8', newline='') as table:
+        modern_zh = {entry['original']: entry['zh'] for entry in csv.DictReader(table, delimiter='\t')}
     places = {p['id']:p for p in load_table(directory,'places') if p['location_precision']=='precise'}
     kinds = defaultdict(set)
     for t in load_table(directory, 'places_place_types'):
@@ -123,7 +152,9 @@ def build(directory, output):
         modern_names = sorted({n['romanized'].split(',')[0].strip() for n in p['names']
                                if n.get('nameType')=='associated_modern' and n.get('romanized')
                                and n.get('associationCertainty')=='certain'})
-        modern = ' · '.join(filter(None,[country, ' / '.join(modern_names)]))
+        modern_labels = dict.fromkeys(modern_zh.get(n, n) for n in modern_names)
+        modern = ' · '.join(filter(None,[country, ' / '.join(modern_labels)]))
+        modern_aliases = {n for n in modern_names if n in modern_zh}
         valid = {row['id']:row for row in candidates[k]}
         intervals=[]
         for n in p['names']:
@@ -136,6 +167,10 @@ def build(directory, output):
                 a,b=vocabulary[attestation['timePeriod']]
                 if n.get('start') is not None: a=max(a,n['start'])
                 if n.get('end') is not None: b=min(b,n['end'])
+                # The name of the Roman colony cannot predate its foundation.
+                # https://www.narbonne.fr/musee-narbo-via
+                if (k, n['id']) == ('246347', 'col-narbo-martius'):
+                    a = max(a, -118)
                 if a<=min(b,1644):
                     intervals.append((a,min(b,1644),row['romanized_form_1'],row['attested_form'],n['id']))
         dates = sorted({d for a,b,*_ in intervals for d in (a,b+1)})
@@ -144,7 +179,7 @@ def build(directory, output):
             active = sorted((i for i in intervals if i[0]<=a<=i[1]),key=lambda i:(i[0],i[2],i[4]))
             if not active: continue
             first = active[0]
-            aliases = sorted({s for v in active for s in v[2:4] if s !=first[2]})
+            aliases = sorted({s for v in active for s in v[2:4] if s !=first[2]} | modern_aliases)
             place=[a,end-1,first[2],modern,x,y,zone,k,first[4],aliases]
             if rows and rows[-1][1]+1==a and rows[-1][2:]==place[2:]: rows[-1][1]=end-1
             else: rows.append(place)
@@ -152,6 +187,7 @@ def build(directory, output):
 
     with ThreadPoolExecutor(max_workers=14) as pool:
         rows=[row for batch in pool.map(process,chosen) for row in batch]
+    apply_chinese_names(rows)
     lines=['// Derived from Pleiades contributors, CC BY 3.0. Each row cites its name record.',
            '// Pinned source and sampling procedure: tools/build_world_places.py.',
            'window.PLEIADES_PLACE_ROWS = [']

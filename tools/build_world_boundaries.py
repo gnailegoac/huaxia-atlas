@@ -233,6 +233,8 @@ def build(archive, land):
         compiled = draw_shape(geom)
         if not compiled:
             return
+        if not chinese:
+            raise ValueError(f"Missing Chinese polity label for {name!r} in tools/world-polity-names.tsv")
         parts, anchor = compiled
         source_key=(name,suffix)
         if source_key not in groups:
@@ -269,7 +271,7 @@ def build(archive, land):
             for a,b,seam in intervals:
                 g=original
                 current=name
-                label=labels.get(name,name)
+                label=labels.get(name)
                 suffix=""
                 local_name=None
                 area=prop["Area"]

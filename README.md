@@ -27,7 +27,7 @@
 ## 资料与授权
 
 - 全球政权分期使用 Seshat 的 Cliopatria，并对接中华专题图。世界各地的可考年份与制图精度不同。早期时段及部分美洲、非洲和大洋洲地区以遗址、聚落或政权核心为主；岛屿上的王廷不能确定其跨海影响力的边界。每个政权可展开「资料依据」查看图源的适用年段。[Cliopatria 数据与授权](https://github.com/Seshat-Global-History-Databank/cliopatria) · [数据论文](https://doi.org/10.1038/s41597-025-04516-9)
-- 古典世界部分地名来自 Pleiades，按名称记载的日期筛选并链接至对应记录。其他地区依据考古资料、遗产档案与地区史料补录，遗址使用现代考古名称并标明类型。[Pleiades](https://pleiades.stoa.org/) · [署名与修改说明](dist/assets/licenses/Pleiades-attribution.txt) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 古典世界部分地名来自 Pleiades，按名称记载的日期筛选并链接至对应记录。欧洲古城依当时的名称译写为中文，也可用原文拼写搜索；点选城址可查看今址。其他地区依据考古资料、遗产档案与地区史料补录，遗址使用现代考古名称并标明类型。[Pleiades](https://pleiades.stoa.org/) · [署名与修改说明](dist/assets/licenses/Pleiades-attribution.txt) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - 全球地表读数取 NOAA ETOPO1 冰面模型的 30 角分抽样，包含海底深度。世界河流、湖泊与地貌采用 Natural Earth 公有领域资料。[NOAA ETOPO1 数据](https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.html) · [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
 
 - 历代都城、行在和地名分别按有据可查的年份收录。明代府城另据《明史·地理志》核对，地图以城址标注府名，点开可查看今址与出处。例如今宁波在 1381 年由明州府改名宁波府。[《明史》卷四十四](https://www.hanyuguoxue.com/book/mingshi/44)

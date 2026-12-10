@@ -65,6 +65,10 @@ RIVER_NAMES = {
     "Thames":"泰晤士河","Seine":"塞纳河","Loire":"卢瓦尔河","Elbe":"易北河","Oder":"奥得河",
     "Dnipro":"第聂伯河","Dnepre":"第聂伯河","Don":"顿河","Po":"波河","Vistula":"维斯瓦河",
     "Tajo":"塔霍河","Ebro":"埃布罗河","Rhone":"罗讷河","Rhône":"罗讷河","Neva":"涅瓦河","Ural":"乌拉尔河",
+    "Severnaya Dvina":"北德维纳河","Sukhona":"苏霍纳河","Pechora":"伯朝拉河",
+    "IJssel":"艾瑟尔河","Nederrijn":"下莱茵河","Lek":"莱克河","Waal":"瓦尔河",
+    "Bratul Chillia":"基利亚汊河","Bratul Sulina":"苏利纳汊河","Bratul Sfintu Gheorghe":"圣格奥尔基汊河",
+    "Borcea":"博尔恰汊河","Gharraf Canal":"加拉夫运河",
     "Lena":"勒拿河","Yenisey":"叶尼塞河","Ob":"鄂毕河","Irtysh":"额尔齐斯河","Ertis":"额尔齐斯河",
     "Ertix":"额尔齐斯河","Angara":"安加拉河","Selenga":"色楞格河","Aldan":"阿尔丹河","Kolyma":"科雷马河",
     "Euphrates":"幼发拉底河","Al Furat":"幼发拉底河","Firat":"幼发拉底河","Tigris":"底格里斯河",
@@ -125,17 +129,21 @@ def rivers(features):
         if rank > 4 and raw not in RIVER_NAMES:
             continue
         name = RIVER_NAMES.get(raw, raw)
+        aliases = {"aliases":[raw]} if raw != name else {}
         main = name in MAJOR_RIVERS
         zoom = 0 if main else 1.65 if rank <= 3 else 2.8
         g = shape(f["geometry"]).simplify(.018)
         if g.is_empty or g.geom_type not in ("LineString", "MultiLineString"):
             continue
-        out.append(feature(g, name=name, minZoom=zoom, hierarchy=1 if main else 2, rank=rank))
+        out.append(feature(g, name=name, minZoom=zoom, hierarchy=1 if main else 2, rank=rank, **aliases))
         # Label the main segment once, at an actual point on its course.
+        # Waal in the Netherlands and Vaal in South Africa share a Chinese name.
+        label_key = raw if raw in ("Waal", "Vaal") else name
         line = max(getattr(g, "geoms", [g]), key=lambda line:line.length)
-        if line.length > longest[name]:
-            labels[name] = label(name, line.interpolate(.5, normalized=True), "河流", max(1.45,zoom), 87 if main else 57)
-            longest[name] = line.length
+        if line.length > longest[label_key]:
+            labels[label_key] = label(name, line.interpolate(.5, normalized=True), "河流", max(1.45,zoom), 87 if main else 57)
+            labels[label_key].update(aliases)
+            longest[label_key] = line.length
     return out, list(labels.values())
 
 

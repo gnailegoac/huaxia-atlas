@@ -61,3 +61,34 @@ test('Pleiades periods cite the name itself and select at most one historical fo
     }
   }
 });
+
+test('European map labels and modern locations display in Chinese', () => {
+  const europe = placesAt.all.filter(p => p.zone === 'europe'
+    || (p.lon >= -30 && p.lon <= 63 && p.lat >= 34 && p.lat <= 74));
+  assert.ok(europe.length > 700);
+  for (const place of europe) {
+    for (const label of [place.name, place.modern].filter(Boolean)) {
+      assert.match(label, /\p{Script=Han}/u, place.sourceUrl);
+      assert.doesNotMatch(label, /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u, label);
+    }
+  }
+});
+
+test('translated names follow dated sources and keep historical and modern spellings searchable', () => {
+  const earlier = lookup(300, 'Atuatuca Tungrorum');
+  const later = lookup(301, 'Atuaca');
+  assert.equal(earlier.name, '通格里人的阿图阿图卡');
+  assert.equal(later.name, '阿图阿卡');
+  assert.equal(lookup(301, later.name), later);
+  assert.equal(earlier.lon, later.lon);
+  assert.equal(earlier.lat, later.lat);
+  assert.match(earlier.sourceUrl, /\/108765\/atuatuca-tungrorum$/u);
+  assert.match(later.sourceUrl, /\/108765\/atuaca$/u);
+  const modern = lookup(250, 'Urspring');
+  assert.equal(modern, lookup(250, 'Ad Lunam'));
+  assert.equal(modern.modern, '德国 · 乌尔施普灵');
+  assert.equal(lookup(250, 'Parutyne'), lookup(250, 'Parutino'));
+  assert.equal(lookup(250, 'Parutyne').modern, '乌克兰 · 帕鲁季涅');
+  assert.equal(lookup(-119, 'Col. Narbo Martius'), undefined);
+  assert.equal(lookup(-118, 'Col. Narbo Martius').name, '纳尔博马尔提乌斯殖民城');
+});

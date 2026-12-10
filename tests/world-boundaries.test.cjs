@@ -34,10 +34,22 @@ test('world intervals preserve the annual range, stable identities and source at
     for (const r of rs) {
       assert.ok(r.from<=y && y<=r.to && r.world && r.areaKm2>=0);
       assert.ok(r.name && r.sourceUrl.startsWith('https://') && r.licenseUrl);
+      assert.match(r.name,/^[\p{Script=Han}\p{P}\p{N}\s]+$/u,r.originalName);
     }
   }
   assert.strictEqual(at(1639).find(r=>r.originalName==='Mughal Empire')?.geometry,
                      at(1639).find(r=>r.originalName==='Mughal Empire')?.geometry);
+});
+
+test('European polity labels keep the source identity and name the historical territory',()=>{
+  for(const [year,sourceName,chineseName] of [
+    [-100,'Kingdom of Numidia','努米底亚王国'],[750,'Dabuyid Dynasty','达布亚王朝'],
+    [1300,'Kingdom of Sweden','瑞典王国'],[1500,'Livonian Conference','利沃尼亚邦联'],
+    [1600,'Don Cossacks','顿河哥萨克'],
+  ]){
+    assert.equal(at(year).find(r=>r.originalName===sourceName)?.name,chineseName);
+    assert.equal(at.labelFor(sourceName),chineseName);
+  }
 });
 
 test('dated polygons cover regional examples around the world', () => {

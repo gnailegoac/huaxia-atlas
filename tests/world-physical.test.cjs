@@ -39,3 +39,22 @@ test('modern relief uses the regional grid when available and the global NOAA sa
   assert.equal(sample(0,91), null);
   assert.equal(sample(NaN,40), null);
 });
+
+test('European physical labels and their selectable rivers use Chinese names', () => {
+  const nearby = window.GLOBE_TERRAIN.filter(p => p.lon>=-30 && p.lon<=63 && p.lat>=34 && p.lat<=74);
+  assert.ok(nearby.length>75);
+  for(const p of nearby){
+    assert.match(p.name,/\p{Script=Han}/u);
+    assert.doesNotMatch(p.name,/[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u);
+  }
+  for(const [original,chinese] of [
+    ['Nederrijn','下莱茵河'],['IJssel','艾瑟尔河'],['Waal','瓦尔河'],['Severnaya Dvina','北德维纳河'],
+    ['Bratul Sulina','苏利纳汊河'],['Borcea','博尔恰汊河'],
+  ]){
+    const label=nearby.find(p=>p.aliases?.includes(original));
+    const river=window.GLOBE_RIVERS.features.find(f=>f.properties.aliases?.includes(original));
+    assert.equal(label?.name,chinese,original);
+    assert.equal(river?.properties.name,chinese,original);
+  }
+  assert.ok(window.GLOBE_TERRAIN.some(p=>p.name==='瓦尔河'&&p.aliases?.includes('Vaal')&&p.lat<0));
+});

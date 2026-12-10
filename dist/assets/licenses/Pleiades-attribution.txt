@@ -17,6 +17,9 @@ https://creativecommons.org/licenses/by/3.0/
 The atlas selected precisely located ancient settlements with attested names,
 sampled them geographically, and merged adjacent identical attestations.
 Alternatives present in the same documented periods are searchable.
+For Europe and the surrounding Mediterranean, the atlas supplies Chinese
+renderings of the dated names. The original spellings remain searchable.
+Modern location names are translated separately.
 Date ranges are corpus periods of attestation, not annual surveys of occupancy.
 Coordinates were rounded. Modern country context, when present, derives from
 the public-domain Natural Earth 1:110m country boundaries, release 5.1.2.
