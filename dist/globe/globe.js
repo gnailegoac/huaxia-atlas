@@ -223,17 +223,34 @@
       const p=new Path2D();for(const poly of polygons)for(const ring of poly)ringPath(p,ring);return p;
     }
     const accents={'曹魏':'#edb078','蜀汉':'#8ccef2','孙吴':'#d59ac5','秦':'#fac286','赵':'#88afec','楚':'#68cdbc','燕':'#e2aac8','韩':'#d6a6ea','魏':'#f09d8c','齐':'#d5d77d'};
-    function drawRegions(){
+    function drawRegionFills(){
       areas=[]; if(!layers.regions)return;
-      ctx.lineCap=ctx.lineJoin='round';
       for(const item of frame.regions||[]){
         const path=regionPath(item),hot=selected?.item===item;
         ctx.fillStyle=rgb(accents[item.name]||item.color,hot?.27:.16);
         ctx.fill(path,'evenodd');areas.push({item,path,type:'region',name:item.name});
       }
+    }
+    function drawBoundaries(){
+      if(!areas.length)return;
+      const boundaries=new Path2D();
+      let selectedPath;
       for(const {item,path} of areas){
-        ctx.lineWidth=view.zoom<1.6?1.95:2.45;ctx.strokeStyle='rgba(35,32,29,.58)';ctx.stroke(path);
-        ctx.lineWidth=view.zoom<1.6?.92:1.2;ctx.strokeStyle=selected?.item===item?'#fff8dc':'rgba(255,237,199,.95)';ctx.stroke(path);
+        boundaries.addPath(path);
+        if(selected?.item===item)selectedPath=path;
+      }
+      const width=clamp(1.21+view.zoom*.16,1.35,1.9);
+      // Stroke shared edges together so adjoining territories have one consistent outline.
+      ctx.strokeStyle='rgba(255,241,222,.80)';
+      ctx.lineWidth=width+1.25;
+      ctx.stroke(boundaries);
+      ctx.strokeStyle='#672f50';
+      ctx.lineWidth=width;
+      ctx.stroke(boundaries);
+      if(selectedPath){
+        ctx.strokeStyle='#50223f';
+        ctx.lineWidth=width+.55;
+        ctx.stroke(selectedPath);
       }
     }
     function riverName(feat){const p=feat.properties||{};return p.name_zh||p.nameZh||p.name||'';}
@@ -241,8 +258,8 @@
       channels=[];if(!layers.rivers)return;
       for(const lake of lakeData){
         if(view.zoom<Number(lake.properties?.minZoom??1.55))continue;
-        const path=regionPath(lake);ctx.fillStyle='rgba(47,111,136,.77)';ctx.fill(path,'evenodd');
-        ctx.strokeStyle='rgba(139,208,216,.83)';ctx.lineWidth=.62;ctx.stroke(path);
+        const path=regionPath(lake);ctx.fillStyle='rgba(68,108,124,.58)';ctx.fill(path,'evenodd');
+        ctx.strokeStyle='rgba(64,99,111,.65)';ctx.lineWidth=.6;ctx.stroke(path);
       }
       for(const feat of riverData){
         const pr=feat.properties||{},name=riverName(feat),origin=name+' '+(pr.name_en||'');
@@ -255,9 +272,10 @@
           lines=(g.type==='LineString'?[g.coordinates]:g.coordinates).map(mapped);traces.set(feat,lines);}
         const path=new Path2D();
         for(const line of lines)linePath(path,line);
-        const width=(key?1.24:second?.95:.70)*clamp(.65+view.zoom*.23,.85,1.85);
-        ctx.lineWidth=width+1.40;ctx.strokeStyle=key?'rgba(17,57,74,.90)':'rgba(20,73,90,.68)';ctx.stroke(path);
-        ctx.lineWidth=width;ctx.strokeStyle=key?'#85d9ef':second?'#89cbdc':'#8cbdc7';ctx.stroke(path);
+        const width=key?1.05:second?.79:.62;
+        ctx.lineWidth=width*clamp(.72+view.zoom*.13,.82,1.38);
+        ctx.strokeStyle=key?'rgba(63,104,123,.84)':second?'rgba(70,110,126,.72)':'rgba(76,112,126,.62)';
+        ctx.stroke(path);
         channels.push({path,item:feat,type:'river',name});
       }
     }
@@ -282,7 +300,7 @@
         if(z+.001<min)continue;
         const p=project(item.lon,item.lat);
         candidates.push({item,name:item.name,type:isWater?'river':'terrain',p,priority:isWater?50:40,size:clamp((compact?10.5:11.5)+z*.30,11,15),weight:550,
-          importance:Number(item.priority||0),ink:isWater?'#d0f6ff':'#ffead2',halo:isWater?'rgba(15,68,84,.95)':'rgba(53,49,36,.86)'});
+          importance:Number(item.priority||0),ink:isWater?'#365868':'#ffead2',halo:isWater?'rgba(242,238,220,.78)':'rgba(53,49,36,.86)'});
       }
       if(layers.places)for(const item of frame.places||[]){
         if(/战场|事件地点/.test(item.kind||''))continue;
@@ -328,7 +346,11 @@
       cam=camera(view.lon,view.lat);
       if(redrawBase){renderer.draw(view,cam,busy);redrawBase=false;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,view.width,view.height);
-      drawRegions();drawRivers();drawLabels();
+      ctx.lineCap=ctx.lineJoin='round';
+      drawRegionFills();
+      drawRivers();
+      drawBoundaries();
+      drawLabels();
       canvas.dataset.ready=String(view.ready);overlay.dataset.ready=String(view.ready);
       if(queuedMove){queuedMove=false;onMove(getView());}
     }
