@@ -615,11 +615,12 @@
     const detailSpec={bounds,projection:detail?.projection||'equirectangular'};
     function detailInView(){
       if(!detail||view.zoom<1.7)return false;
-      // Sample the actual projected screen. A spherical bounding circle also
-      // includes corners behind the horizon and can reach China from Europe.
+      // Sample the primary map area. On wide monitors the peripheral strip
+      // beyond the focused region should not initiate a regional download.
+      const width=Math.min(view.width,view.height*1.6);
       let samplesInside=0;
       for(let row=0;row<5;row++)for(let col=0;col<7;col++){
-        const p=unproject(view.width*(col+.5)/7,view.height*(row+.5)/5);
+        const p=unproject(view.cx+width*((col+.5)/7-.5),view.height*(row+.5)/5);
         if(p&&p.lon>bounds[0]&&p.lon<bounds[2]&&p.lat>bounds[1]&&p.lat<bounds[3]){
           if(++samplesInside>=2)return true;
         }
