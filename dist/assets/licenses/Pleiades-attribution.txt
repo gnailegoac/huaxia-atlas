@@ -1,0 +1,25 @@
+Pleiades: A Gazetteer of Past Places
+
+Place names, their attestations, and the representative coordinates in
+globe/pleiades-places.js are derived from Pleiades, © the Ancient World Mapping
+Center (University of North Carolina at Chapel Hill), the Institute for the
+Study of the Ancient World (New York University), and individual contributors.
+Each derived record links to the original name resource; the corresponding
+place page lists its contributors, bibliography and chronological evidence.
+
+Source release:
+https://github.com/isawnyu/pleiades.datasets/tree/859d0d5ed785e688c3accd9a34739180968bf917
+Terms and attribution:
+https://pleiades.stoa.org/help/using-pleiades-data
+Creative Commons Attribution 3.0 Unported:
+https://creativecommons.org/licenses/by/3.0/
+
+The atlas selected precisely located ancient settlements with attested names,
+sampled them geographically, and merged adjacent identical attestations.
+Alternatives present in the same documented periods are searchable.
+Date ranges are corpus periods of attestation, not annual surveys of occupancy.
+Coordinates were rounded. Modern country context, when present, derives from
+the public-domain Natural Earth 1:110m country boundaries, release 5.1.2.
+The navigation zones are geographical aids. They do not imply ancient borders.
+
+Reproducible build: tools/build_world_places.py

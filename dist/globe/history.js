@@ -88,7 +88,7 @@
     };
   }
 
-  function atYear(year) {
+  function regionFrameAt(year) {
     if (!Number.isInteger(year) || year === 0 || year < firstYear || year > lastYear) {
       throw new RangeError('Year outside the historical atlas');
     }
@@ -119,6 +119,28 @@
   for (const date of window.laterAtlasAt.changeYears) changes.add(date);
   for (const date of window.annualControlAt.changeYears) changes.add(date);
   for (const point of window.ATLAS_DATED_PLACES) changes.add(point.from);
-  const frames = [...changes].filter(y => y && y >= firstYear && y <= lastYear).sort((a,b)=>a-b).map(atYear);
+  // The regional index powers name searches across dates. Global treaties, city
+  // records and shapefiles have independent ranges and are looked up on demand.
+  const frames = [...changes].filter(y => y && y >= firstYear && y <= lastYear).sort((a,b)=>a-b).map(regionFrameAt);
+  function atYear(year) {
+    const frame = regionFrameAt(year);
+    const global = window.worldRegionsAt?.(year) || [];
+    const local = frame.regions.slice();
+    const outside = [], detailed = [];
+    for (const region of global) {
+      const i = region.localName ? local.findIndex(r => r.name === region.localName) : -1;
+      if (i < 0) { (region.overlayLocal?detailed:outside).push(region); continue; }
+      const original = local[i];
+      const parts = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      local[i] = {...original, supplement:region,
+        from:Math.max(original.from??frame.boundaryFrom??year,region.from),
+        to:Math.min(original.to??frame.boundaryTo??year,region.to), geometry:{
+        type:'MultiPolygon', coordinates:[...parts(original.geometry),...parts(region.geometry)]
+      }};
+    }
+    return {...frame, regions:[...outside,...local,...detailed],
+      places:[...frame.places,...(window.worldPlacesAt?.(year) || [])],
+      worldCount:global.length, localCount:local.length};
+  }
   window.GLOBE_HISTORY = {eras, frames, atYear, firstYear, lastYear};
 })();

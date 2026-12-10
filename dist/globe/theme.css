@@ -86,6 +86,17 @@ main::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:non
 .regionFigure svg {width:84%;height:84%;}
 .views,.zoomControl {border-radius:9px;}
 .views {gap:2px;}
+.areaChoice {display:inline-flex;align-items:center;gap:5px;padding:0 6px;color:var(--brass);border-left:1px solid #596251;}
+.areaChoice svg {width:15px;height:15px;flex:none;}
+.areaChoice select,.milestoneScope select {
+  color:#e3e4d4;background:#25362d;border:1px solid #526253;border-radius:5px;
+  padding:5px 3px;font:inherit;font-size:12px;cursor:pointer;color-scheme:dark;
+}
+.areaChoice select {max-width:132px;background:transparent;border:0;}
+.areaChoice option {background:#25362d;color:#e3e4d4;}
+.moreRows {display:block;width:100%;padding:10px 4px;color:var(--brass);font:inherit;font-size:12px;}
+.milestoneScope {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;}
+.milestoneScope h3 {margin:0;}
 .views button,.zoomControl button {color:#c6cdbf;border-radius:6px;}
 .views button[aria-pressed=true],#timeForm button {
   color:#263128;background:var(--brass-surface);border-color:#d7c9a6;

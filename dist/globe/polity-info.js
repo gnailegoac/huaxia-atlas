@@ -121,7 +121,7 @@
     return places.find(place => place.kind === '都城' && Number.isInteger(place.from) && names.includes(place.name));
   }
 
-  // Historic region shapes are local to East Asia and do not cross the antimeridian.
+  // World shapes are split at the date line during import.
   function insideRing(lon, lat, ring) {
     let inside = false;
     for (let i=0, j=ring.length-1; i<ring.length; j=i++) {
@@ -131,14 +131,18 @@
     return inside;
   }
 
+  function covers(geometry,lon,lat) {
+    const parts = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    return parts.some(([edge,...holes]) => insideRing(lon,lat,edge) && !holes.some(hole => insideRing(lon,lat,hole)));
+  }
   function mappedPlaces(frame, region, capital) {
     const geometry = region.geometry;
     if (!geometry) return [];
-    const parts = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    const overrides = region.world ? [] : frame.regions.filter(r=>r.overlayLocal);
     const found = new Set();
     for (const {name,lon,lat} of frame.places) {
       if (name === capital || found.has(name)) continue;
-      if (parts.some(([edge,...holes]) => insideRing(lon,lat,edge) && !holes.some(hole => insideRing(lon,lat,hole)))) {
+      if (covers(geometry,lon,lat) && !overrides.some(r=>covers(r.geometry,lon,lat))) {
         found.add(name);
         if (found.size === 3) break;
       }
@@ -150,6 +154,12 @@
     if (!frame || !region || !frame.regions.includes(region)) return null;
     const {year,eraName,coverageLabel} = frame;
     const {name} = region;
+    if (region.world) {
+      const facts=window.worldPolityFactsAt?.(frame,region) || {};
+      return {name,year,coverageLabel:'按图源分期重建',boundaryFrom:region.from,boundaryTo:region.to,
+        boundarySource:region.source,boundarySourceUrl:region.sourceUrl,
+        places:mappedPlaces(frame,region,facts.capital),...facts};
+    }
     const alternate = frame.additionalBoundarySources?.find(entry => entry.source.startsWith(name + ' · '));
     const boundary = alternate && year <= 420 ? window.periodAtlasAt(year) : frame;
     const info = {

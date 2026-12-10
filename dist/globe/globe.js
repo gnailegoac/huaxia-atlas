@@ -148,16 +148,18 @@
 
   function createAtlasGlobe(options) {
     const {canvas,overlay,onMove=noop,onPick=noop}=options;
-    const view={lon:102,lat:33,zoom:1,width:1,height:1,cx:.5,cy:.5,radius:.46,ready:false,detailReady:false};
+    const home=options.home||[50,29,1];
+    const view={lon:home[0],lat:home[1],zoom:home[2],width:1,height:1,cx:.5,cy:.5,radius:.46,ready:false,detailReady:false};
     const layers={regions:true,places:true,rivers:true,terrain:true};
     const frames=options.frames||[],terrain=options.terrainLabels||[];
     const riverData=options.rivers?.features || options.rivers || [];
     const lakeData=options.lakes?.features || options.lakes || [];
     let renderer=glRenderer(canvas) || cpuRenderer(canvas), ctx=overlay.getContext('2d'), cam=camera(view.lon,view.lat);
-    let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],dpr=1;
-    let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true;
+    let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],lakeAreas=[],dpr=1;
+    let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true,projectionVersion=0;
     let loaded=[], selected=null, selectedRegion=null;
-    const geometryCache=new WeakMap(),traces=new WeakMap();
+    const geometryCache=new Map(),traces=new WeakMap();
+    const lakeGeometries=lakeData.map(lake=>lake.geometry||lake);
     const majorRiver=/长江|黄河|扬子|Yangtze|Chang Jiang|Huang He|Yellow River/i;
     const secondaryRiver=/渭河|汉江|淮河|珠江|海河|松花江|雅鲁藏布|澜沧江|金沙江|嘉陵江|岷江|辽河|Weihe|Hanshui|Xi Jiang|Hai He|Songhua|Yarlung|Lancang|Min Jiang|Huai|Jialing/i;
     const getView=()=>({...view,layers:{...layers}});
@@ -181,26 +183,27 @@
       const difference=Math.atan2(Math.sin(to.angle-from.angle),Math.cos(to.angle-from.angle));
       path.arc(view.cx,view.cy,view.radius,from.angle,from.angle+difference,difference<0);
     }
-    function ringPath(path,ring){
+    function ringPath(fill,edge,ring){
       const points=ring.map(proj),hidden=points.findIndex(p=>p.z<0);
-      if(!points.length)return;
+      if(!points.length)return false;
       if(hidden<0){
-        path.moveTo(points[0].x,points[0].y);
+        const path=new Path2D();path.moveTo(points[0].x,points[0].y);
         for(let i=1;i<points.length;i++)path.lineTo(points[i].x,points[i].y);
-        path.closePath();return;
+        path.closePath();fill.addPath(path);edge.addPath(path);return true;
       }
       let a=points[hidden],first,exitPoint;
       for(let i=1;i<=points.length;i++){
         const b=points[(i+hidden)%points.length];
         if(a.z<0&&b.z>=0){
           const gate=crossing(a,b);
-          if(!first){first=gate;path.moveTo(gate.x,gate.y);}else if(exitPoint)rim(path,exitPoint,gate);
-          path.lineTo(b.x,b.y);
-        }else if(a.z>=0&&b.z>=0){path.lineTo(b.x,b.y);}
-        else if(a.z>=0&&b.z<0){exitPoint=crossing(a,b);path.lineTo(exitPoint.x,exitPoint.y);}
+          if(!first){first=gate;fill.moveTo(gate.x,gate.y);}else if(exitPoint)rim(fill,exitPoint,gate);
+          edge.moveTo(gate.x,gate.y);edge.lineTo(b.x,b.y);fill.lineTo(b.x,b.y);
+        }else if(a.z>=0&&b.z>=0){edge.lineTo(b.x,b.y);fill.lineTo(b.x,b.y);}
+        else if(a.z>=0&&b.z<0){exitPoint=crossing(a,b);edge.lineTo(exitPoint.x,exitPoint.y);fill.lineTo(exitPoint.x,exitPoint.y);}
         a=b;
       }
-      if(first&&exitPoint){rim(path,exitPoint,first);path.closePath();}
+      if(first&&exitPoint){rim(fill,exitPoint,first);fill.closePath();}
+      return !!first;
     }
     function linePath(path,line) {
       let a;
@@ -213,36 +216,71 @@
         a=b;
       }
     }
-    function mapped(coords){return coords.map(p=>geographic(p[0],p[1]));}
-    function regionPath(region){
-      let polygons=geometryCache.get(region);
-      if(!polygons){
-        const g=polyGeometry(region), arr=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];
-        polygons=arr.map(poly=>poly.map(mapped));geometryCache.set(region,polygons);
+    function mapped(coords){
+      const result=[];
+      for(let i=0;i<coords.length;i++){
+        const [lon,lat]=coords[i];
+        if(i){
+          const [west,south]=coords[i-1],dx=wrap(lon-west),dy=lat-south;
+          const steps=Math.ceil(Math.max(Math.abs(dx)*Math.cos((lat+south)*.5*RAD),Math.abs(dy))/4);
+          for(let j=1;j<steps;j++)result.push(geographic(west+dx*j/steps,south+dy*j/steps));
+        }
+        result.push(geographic(lon,lat));
       }
-      const p=new Path2D();for(const poly of polygons)for(const ring of poly)ringPath(p,ring);return p;
+      return result;
+    }
+    function regionPath(region){
+      const key=region.geometry||region;
+      let cached=geometryCache.get(key);
+      if(!cached){
+        const g=polyGeometry(region),parts=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];
+        const polygons=parts.map(part=>{
+          const rings=part.map(mapped),min=[1,1,1],max=[-1,-1,-1];
+          for(const ring of rings)for(const p of ring)for(let i=0;i<3;i++){
+            min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i]);
+          }
+          return {rings,center:min.map((v,i)=>(v+max[i])/2),half:min.map((v,i)=>(max[i]-v)/2)};
+        });
+        cached={polygons};geometryCache.set(key,cached);
+      }
+      if(cached.version===projectionVersion)return cached.projected;
+      const fill=new Path2D(),edge=new Path2D();
+      let visible=false;
+      for(const {rings,center,half} of cached.polygons){
+        // Bounds in earth-centred Cartesian coordinates also cover date-line islands.
+        const extent=axis=>half[0]*Math.abs(axis[0])+half[1]*Math.abs(axis[1])+half[2]*Math.abs(axis[2]);
+        const depth=dot(center,cam.f),spread=extent(cam.f);
+        if(depth+spread<0)continue;
+        if(depth-spread>=0 && (Math.abs(dot(center,cam.e))-extent(cam.e)>view.width/(2*view.radius) ||
+           Math.abs(dot(center,cam.n))-extent(cam.n)>view.height/(2*view.radius)))continue;
+        for(const ring of rings)if(ringPath(fill,edge,ring))visible=true;
+      }
+      cached.version=projectionVersion;
+      cached.projected=visible?{fill,edge}:null;
+      return cached.projected;
     }
     const accents={'曹魏':'#edb078','蜀汉':'#8ccef2','孙吴':'#d59ac5','秦':'#fac286','赵':'#88afec','楚':'#68cdbc','燕':'#e2aac8','韩':'#d6a6ea','魏':'#f09d8c','齐':'#d5d77d'};
     function drawRegionFills(){
       areas=[]; if(!layers.regions)return;
       for(const item of frame.regions||[]){
-        const path=regionPath(item);
+        const paths=regionPath(item);if(!paths)continue;
+        const path=paths.fill;
         ctx.fillStyle=rgb(accents[item.name]||item.color,.16);
         ctx.fill(path,'evenodd');
         if(item===selectedRegion){
           ctx.fillStyle='rgba(17,72,65,.23)';
           ctx.fill(path,'evenodd');
         }
-        areas.push({item,path,type:'region',name:item.name});
+        areas.push({item,path,edge:paths.edge,type:'region',name:item.name});
       }
     }
     function drawBoundaries(){
       if(!areas.length)return;
       const boundaries=new Path2D();
       let selectedPath;
-      for(const {item,path} of areas){
-        boundaries.addPath(path);
-        if(item===selectedRegion)selectedPath=path;
+      for(const {item,edge} of areas){
+        boundaries.addPath(edge);
+        if(item===selectedRegion)selectedPath=edge;
       }
       const width=clamp(1.21+view.zoom*.16,1.35,1.9);
       // Stroke shared edges together so adjoining territories have one consistent outline.
@@ -263,11 +301,13 @@
     }
     function riverName(feat){const p=feat.properties||{};return p.name_zh||p.nameZh||p.name||'';}
     function drawRivers(){
-      channels=[];if(!layers.rivers)return;
+      channels=[];lakeAreas=[];if(!layers.rivers)return;
       for(const lake of lakeData){
         if(view.zoom<Number(lake.properties?.minZoom??1.55))continue;
-        const path=regionPath(lake);ctx.fillStyle='rgba(68,108,124,.58)';ctx.fill(path,'evenodd');
-        ctx.strokeStyle='rgba(64,99,111,.65)';ctx.lineWidth=.6;ctx.stroke(path);
+        const paths=regionPath(lake);if(!paths)continue;
+        ctx.fillStyle='rgba(68,108,124,.58)';ctx.fill(paths.fill,'evenodd');
+        ctx.strokeStyle='rgba(64,99,111,.65)';ctx.lineWidth=.6;ctx.stroke(paths.edge);
+        lakeAreas.push({path:paths.fill,item:lake,type:'lake',name:lake.properties?.name});
       }
       for(const feat of riverData){
         const pr=feat.properties||{},name=riverName(feat),origin=name+' '+(pr.name_en||'');
@@ -300,25 +340,28 @@
       if(layers.regions)for(const r of regions){
         if(!r.label)continue;const p=project(...r.label);
         const active=r===selectedRegion;
-        candidates.push({item:r,name:r.name,type:'region',p,active,priority:active?95:70,size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'});
+        candidates.push({item:r,name:r.name,type:'region',p,active,priority:active?95:70,importance:r.world?Math.log1p(r.areaKm2||0):20,size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'});
       }
       if(layers.rivers||layers.terrain)for(const item of terrain){
-        const isWater=/河流|水系|河道/.test(item.kind||item.type||'');
+        const isWater=/河流|水系|河道|湖泊/.test(item.kind||item.type||'');
         if(isWater?!layers.rivers:!layers.terrain)continue;
         const min=Math.max(Number(item.minZoom??(isWater?1.4:2.2)),isWater?1.35:item.name==='青藏高原'?0:1.55);
         if(z+.001<min)continue;
         const p=project(item.lon,item.lat);
-        candidates.push({item,name:item.name,type:isWater?'river':'terrain',p,priority:isWater?50:40,size:clamp((compact?10.5:11.5)+z*.30,11,15),weight:550,
+        candidates.push({item,name:item.name,type:item.kind==='湖泊'?'lake':isWater?'river':'terrain',p,priority:isWater?50:40,size:clamp((compact?10.5:11.5)+z*.30,11,15),weight:550,
           importance:Number(item.priority||0),ink:isWater?'#365868':'#ffead2',halo:isWater?'rgba(242,238,220,.78)':'rgba(53,49,36,.86)'});
       }
       if(layers.places)for(const item of frame.places||[]){
         if(/战场|事件地点/.test(item.kind||''))continue;
+        const active=selected?.item===item;
+        if(!active && z<(item.minZoom||0))continue;
         const p=project(item.lon,item.lat);if(!p.visible||p.z<.075)continue;
-        const isSite=item.kind==='遗址',capital=/都|京师/.test(item.kind),active=selected?.item===item;
+        const isSite=item.kind?.includes('遗址'),capital=!!item.capitalOf||/都|京师|行在/.test(item.kind);
         const radius=active?4.1:capital?3.2:2.5;
         symbols.push({p,item,radius,isSite,active});
-        const key={item,name:item.name,type:'place',p,priority:active?110:!regions.length?80:65,size:clamp((compact?10.5:11.2)+z*.35,11,15),weight:550,ink:'#fffdfa',halo:'rgba(35,43,38,.95)'};
-        if(z>=1.70||!regions.length||active)candidates.push(key);
+        const major=capital||item.major||item.rank===1;
+        const key={item,name:item.name,type:'place',p,priority:active?110:!regions.length?80:major?67:65,importance:5-(item.rank||3),size:clamp((compact?10.5:11.2)+z*.35,11,15),weight:550,ink:'#fffdfa',halo:'rgba(35,43,38,.95)'};
+        if(z>=1.70||!regions.length||active||(item.world&&major))candidates.push(key);
       }
       for(const mark of symbols){
         const {p,radius:r,isSite,active,item}=mark;ctx.beginPath();
@@ -378,6 +421,7 @@
       if(!pending&&!canceled)pending=requestAnimationFrame(display);
     }
     function apply(lon,lat,zoom){
+      projectionVersion++;
       view.lon=wrap(lon);view.lat=clamp(lat,-89.6,89.6);view.zoom=clamp(zoom,.76,15);
       view.radius=Math.min(view.width,view.height)*.465*view.zoom;cam=camera(view.lon,view.lat);queue(true,true);
     }
@@ -413,28 +457,47 @@
       if(selectedRegion===next)return;
       selectedRegion=next;queue(false,false);
     }
-    function setFrame(next){if(!next)return;frame=next;selected=null;selectedRegion=null;queue(false,false);}
+    function setFrame(next){
+      if(!next)return;
+      const keep=new Set(lakeGeometries);
+      for(const r of next.regions||[])keep.add(r.geometry||r);
+      for(const key of geometryCache.keys())if(!keep.has(key))geometryCache.delete(key);
+      frame=next;selected=null;selectedRegion=null;queue(false,false);
+    }
     function setLayers(next){
       for(const key of Object.keys(layers))if(key in next)layers[key]=!!next[key];
       if(!layers.regions)selectedRegion=null;
       queue(true,false);
     }
-    function reset(){selected=null;focus(102,33,1);}
+    function reset(){selected=null;focus(...home);}
     function at(evt){
       const r=canvas.getBoundingClientRect();return {x:(evt.clientX-r.left)*view.width/r.width,y:(evt.clientY-r.top)*view.height/r.height};
     }
     function pick(x,y){
       if(pending){cancelAnimationFrame(pending);display();}
       const ll=unproject(x,y);if(!ll)return null;
-      const active={place:layers.places,region:layers.regions,river:layers.rivers,terrain:layers.terrain};
+      const active={place:layers.places,region:layers.regions,river:layers.rivers,lake:layers.rivers,terrain:layers.terrain};
       const hit=[...hits].reverse().find(h=>active[h.type]&&x>=h.box.x&&x<=h.box.x+h.box.w&&y>=h.box.y&&y<=h.box.y+h.box.h);
-      if(hit){const {box,...answer}=hit;const {lon,lat}=answer.item;return {...answer,...(Number.isFinite(lon)&&Number.isFinite(lat)?{lon,lat}:ll)};}
+      if(hit?.type==='region')return {type:'region',item:hit.item,name:hit.name,x,y,...ll};
       ctx.save();ctx.setTransform(1,0,0,1,0,0);
-      let found;ctx.lineWidth=Math.max(4,Math.min(8,view.zoom+3));
-      if(layers.rivers)for(const f of channels){if(ctx.isPointInStroke(f.path,x,y)){found=f;break;}}
-      if(layers.regions&&!found)for(let i=areas.length-1;i>=0;i--){if(ctx.isPointInPath(areas[i].path,x,y,'evenodd')){found=areas[i];break;}}
+      // A place or a river can be picked ahead of the underlying territory.
+      // Keep the location's own polity available when deciding whether to
+      // dismiss the open territory card. Place labels may sit off their marker.
+      const px=hit?.x??x,py=hit?.y??y;
+      let region;
+      if(layers.regions)for(let i=areas.length-1;i>=0;i--){
+        if(ctx.isPointInPath(areas[i].path,px,py,'evenodd')){region=areas[i].item;break;}
+      }
+      let found=hit;
+      ctx.lineWidth=Math.max(4,Math.min(8,view.zoom+3));
+      if(!found&&layers.rivers)for(const f of channels){if(ctx.isPointInStroke(f.path,x,y)){found=f;break;}}
+      if(!found&&layers.rivers)for(const f of lakeAreas){if(ctx.isPointInPath(f.path,x,y,'evenodd')){found=f;break;}}
       ctx.restore();
-      return found?{type:found.type,item:found.item,name:found.name,x,y,...ll}:{type:'surface',x,y,...ll};
+      if(found){
+        const {item,type,name}=found;
+        return {item,type,name,region,x,y,...ll,...(Number.isFinite(item.lon)&&Number.isFinite(item.lat)?{lon:item.lon,lat:item.lat}:{})};
+      }
+      return region?{type:'region',item:region,name:region.name,x,y,...ll}:{type:'surface',x,y,...ll};
     }
     const eventKey=new AbortController(),on=(el,name,fn,opts={})=>el.addEventListener(name,fn,{...opts,signal:eventKey.signal});
     const pointers=new Map();let dragged=false,wheelStop=0;
@@ -467,6 +530,7 @@
         const hit=pick(p.x,p.y);
         selected=hit;
         if(hit?.type==='region')setSelectedRegion(hit.item);
+        else if(hit?.region!==selectedRegion)setSelectedRegion(null);
         onPick(hit);
       }
       if(!pointers.size){busy=false;canvas.style.cursor='grab';}queue(false,true);

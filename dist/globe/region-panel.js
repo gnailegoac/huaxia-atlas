@@ -2,6 +2,25 @@
   'use strict';
   const svgNS = 'http://www.w3.org/2000/svg';
   const outlines = new WeakMap();
+  const surfaceAreas = new WeakMap();
+  function areaOf(region) {
+    if(Number.isFinite(region.areaKm2))return region.areaKm2;
+    const g=region.geometry;
+    if(surfaceAreas.has(g))return surfaceAreas.get(g);
+    const rad=Math.PI/180;
+    const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+    let area=0;
+    for(const rings of polygons)for(const [index,ring] of rings.entries()){
+      let sum=0;
+      for(let i=1;i<ring.length;i++){
+        const [ax,ay]=ring[i-1],[bx,by]=ring[i];
+        const dx=((bx-ax+540)%360-180)*rad;
+        sum+=dx*(Math.sin(ay*rad)+Math.sin(by*rad));
+      }
+      area+=(index===0?1:-1)*Math.abs(sum)*6371**2/2;
+    }
+    surfaceAreas.set(g,area);return area;
+  }
   const yearText = year => (year < 0 ? '公元前 ' : '公元 ') + Math.abs(year) + ' 年';
   function make(tag, className, content) {
     const el = document.createElement(tag);
@@ -20,13 +39,23 @@
       west = Math.min(west,x); east = Math.max(east,x);
       south = Math.min(south,y); north = Math.max(north,y);
     }
+    let seam=-180;
+    if(east-west>180){
+      const longs=polygons.flatMap(polygon=>polygon[0].map(p=>p[0])).sort((a,b)=>a-b);
+      let gap=west+360-east;
+      for(let i=1;i<longs.length;i++)if(longs[i]-longs[i-1]>gap){
+        gap=longs[i]-longs[i-1];seam=longs[i];
+      }
+      if(seam!==-180){west=seam;east=west+360-gap;}
+    }
     const cos = Math.cos((north + south) * Math.PI / 360);
     const scale = Math.min(94 / ((east-west)*cos || 1), 62 / (north-south || 1));
     const commands = [];
     for (const polygon of polygons) for (const ring of polygon) {
       let lastX, lastY;
       for (const [lon,lat] of ring) {
-        const x = 50 + (lon - (west+east)/2)*cos*scale;
+        const unwrapped=lon<seam?lon+360:lon;
+        const x = 50 + (unwrapped - (west+east)/2)*cos*scale;
         const y = 34 - (lat - (north+south)/2)*scale;
         if (lastX !== undefined && Math.hypot(x-lastX,y-lastY) < 0.42) continue;
         commands.push((lastX === undefined ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
@@ -55,7 +84,7 @@
     return a;
   }
 
-  window.createRegionPanel = ({highlight, enableRegions}) => {
+  window.createRegionPanel = ({highlight, enableRegions, locate}) => {
     const root = document.getElementById('regionPanel');
     const list = document.getElementById('regionList'), details = document.getElementById('regionDetails');
     const heading = document.getElementById('regionHeading'), count = document.getElementById('regionCount');
@@ -66,7 +95,7 @@
       }
     });
     sheetSize.observe(root);
-    let frame, selected = null, enabled = true;
+    let frame, selected = null, enabled = true, area='world', limit=24;
     function openCompact(open) {
       root.classList.toggle('openCompact',open);
       opener.setAttribute('aria-expanded',String(open));
@@ -74,15 +103,17 @@
     function render(message) {
       const info = selected && window.polityInfoAt(frame,selected);
       list.hidden = !!info; details.hidden = !info; back.hidden = !info; count.hidden = !!info;
-      heading.textContent = info ? '政权资料' : '本年疆域';
+      heading.textContent = info ? '政权资料' : area==='world' ? '本年疆域' : '附近疆域';
       root.classList.toggle('hasSelection',!!info);
       if (!info) {
         details.replaceChildren();
-        count.textContent = frame.regions.length + ' 个';
+        const regions=frame.regions.filter(r=>!r.label || window.WORLD_NAVIGATION.nearArea(area,...r.label))
+          .sort((a,b)=>areaOf(b)-areaOf(a));
+        count.textContent = regions.length + ' 个';
         list.replaceChildren();
         if (message) list.append(make('p','regionHint',message));
-        if (!frame.regions.length) list.append(make('p','regionHint','这一年暂无可考疆界。'));
-        for (const region of frame.regions) {
+        if (!regions.length) list.append(make('p','regionHint','所选范围内尚无本年疆域资料。'));
+        for (const region of regions.slice(0,limit)) {
           const b = make('button','regionRow');
           b.type = 'button';
           const icon = make('span','regionThumb');
@@ -90,15 +121,20 @@
           b.append(icon,make('span','regionRowName',region.name),make('span','rowArrow','›'));
           b.addEventListener('click',() => {
             if (!enabled) enableRegions();
-            select(region); back.focus({preventScroll:true});
+            locate?.(region); select(region); back.focus({preventScroll:true});
           });
           list.append(b);
+        }
+        if (regions.length>limit) {
+          const more=make('button','moreRows','显示更多疆域');
+          more.type='button'; more.onclick=()=>{const first=limit;limit+=24;render();list.querySelectorAll('.regionRow')[first]?.focus();};
+          list.append(more);
         }
         return;
       }
       details.replaceChildren();
       const hero = make('div','regionHero'), title = make('div','regionTitle');
-      title.append(make('p','regionDate',yearText(frame.year)+' · '+frame.eraName),make('h3','',selected.name));
+      title.append(make('p','regionDate',yearText(frame.year)+(selected.world?'':' · '+frame.eraName)),make('h3','',selected.name));
       const figure = make('div','regionFigure');
       figure.style.setProperty('--territory',selected.color); figure.append(silhouette(selected));
       hero.append(title,figure); details.append(hero);
@@ -106,7 +142,8 @@
       function fact(label,value) {
         if (value) facts.append(make('dt','',label),make('dd','',value));
       }
-      fact(info.capitalKind?.includes('行在')?'行在':'都城',info.capital); fact('君主',info.ruler);
+      const seatLabel=selected.world?info.capitalKind||'都城':info.capitalKind?.includes('行在')?'行在':'都城';
+      fact(seatLabel,info.capital); fact('君主',info.ruler);
       if (info.places?.length) fact('图内地名',info.places.join('、'));
       if (!facts.childElementCount && !info.summary) fact('疆域资料', info.coverageLabel);
       if (facts.childElementCount) details.append(facts);
@@ -119,9 +156,12 @@
       if (Number.isInteger(from) && Number.isInteger(to)) {
         sources.append(make('p','','疆域图适用年份　'+yearText(from)+(to === from ? '' : ' 至 '+yearText(to))));
       }
-      if (frame.year > 420 && frame.note) sources.append(make('p','',frame.note));
+      if (!selected.world && frame.year > 420 && frame.note) sources.append(make('p','',frame.note));
+      if (selected.scopeNote) sources.append(make('p','',selected.scopeNote));
+      if (selected.chronologySourceUrl) sources.append(sourceLink('年代与归属校核',selected.chronologySourceUrl));
+      if (selected.supplement) sources.append(sourceLink('跨区域疆域补图',selected.supplement.sourceUrl));
       const links = new Set();
-      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],[info.rulerSource,info.rulerSourceUrl]]) {
+      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],[info.rulerSource,info.rulerSourceUrl]]) {
         if (text && url && !links.has(url)) { sources.append(sourceLink(text,url)); links.add(url); }
       }
       evidence.append(sources); details.append(evidence);
@@ -148,14 +188,21 @@
     };
     return {
       select, close, get selected(){return selected;},
+      setArea(value) {
+        if(area===value)return;
+        area=value; limit=24;
+        if(frame){select(null);openCompact(false);}
+      },
+      clearSelection() {if(selected){select(null);openCompact(false);}},
       setEnabled(show) {enabled = show; if (!show) {select(null); openCompact(false);}},
       setFrame(next) {
         const previous = selected;
-        const named = previous && next.regions.find(region => region.name === previous.name);
+        const named = previous && next.regions.find(region => previous.world
+          ? region.world && region.id===previous.id : !region.world && region.name===previous.name);
         // A name such as Jin can return centuries later for a different polity.
-        const continued = named && !window.GLOBE_HISTORY.frames.some(f =>
+        const continued = named && (previous.world || !window.GLOBE_HISTORY.frames.some(f =>
           f.year > Math.min(frame.year,next.year) && f.year < Math.max(frame.year,next.year) &&
-          !f.regions.some(region => region.name === previous.name));
+          !f.regions.some(region => region.name === previous.name)));
         const match = continued ? named : null;
         frame = next; selected = match || null; highlight(selected);
         const message = previous && !named ? yearText(next.year)+'的图中未单列'+previous.name+'。' : '';
