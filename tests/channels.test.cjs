@@ -1,0 +1,46 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {loadAtlas} = require('../tools/atlas-year-states.cjs');
+const atlas = loadAtlas();
+const {tracks,byYear,byId,byChronicle,trackById} = atlas.ATLAS_CHANNELS;
+
+test('channel series lead to dated, sourced locations throughout their stated sequence', () => {
+  assert.equal(trackById.size,tracks.length);
+  for (const track of tracks) {
+    assert.ok(track.nodes.length && track.name);
+    assert.ok(['war','person'].includes(track.kind));
+    assert.equal(new Set(track.nodes).size,track.nodes.length,track.id);
+    for (const [i,node] of track.nodes.entries()) {
+      assert.ok(node.title && node.detail && node.place && node.source, node.id);
+      assert.equal(new URL(node.sourceUrl).protocol,'https:',node.id);
+      assert.ok(Number.isInteger(node.year) && node.year !== 0 && node.year >= atlas.GLOBE_HISTORY.firstYear && node.year <= atlas.GLOBE_HISTORY.lastYear,node.id);
+      assert.ok(!i || node.year >= track.nodes[i-1].year,track.id);
+      assert.equal(node.location.length,2);
+      assert.ok(node.location.every(Number.isFinite));
+      assert.ok(atlas.WORLD_NAVIGATION.areas[node.area] && atlas.WORLD_NAVIGATION.nearArea(node.area,...node.location),node.id);
+      assert.ok(byYear.get(node.year).includes(node) && node.tracks.includes(track));
+      if (node.chronicle) assert.ok(atlas.ATLAS_CIVILIZATION_EVENTS.atYear(node.year).includes(node.chronicle));
+    }
+  }
+});
+
+test('Chen Sheng can advance to another place in the same year along either channel', () => {
+  const first = byId.get('dazexiang-uprising'), second = byId.get('chen-sheng-king');
+  const person = trackById.get('chen-sheng'), war = first.tracks.find(t=>t.kind==='war');
+  assert.equal(first.year,-209);
+  assert.equal(second.year,-209);
+  for (const track of [person,war]) assert.equal(track.nodes[track.nodes.indexOf(first)+1],second);
+  assert.notDeepEqual(first.location,second.location);
+  assert.equal(byYear.get(-209).filter(node=>node===first).length,1);
+  assert.equal(first.chronicle.scope,'华夏大事');
+  assert.equal(second.chronicle,undefined);
+});
+
+test('the existing 628 gold site and the mathematician share a single event identity', () => {
+  const [event] = atlas.ATLAS_CIVILIZATION_EVENTS.atYear(628);
+  const node = byChronicle.get(event);
+  assert.equal(node.chronicle.politySite.name,'瞿折罗国');
+  assert.equal(node.tracks.find(t=>t.kind==='person').name,'婆罗摩笈多');
+  assert.equal(byYear.get(628).filter(n=>n.chronicle===event).length,1);
+  assert.deepEqual(node.location,event.location);
+});

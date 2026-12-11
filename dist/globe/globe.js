@@ -172,6 +172,7 @@
       return names;
     }
     let eventRegions=eventRegionsFor(frame.year);
+    let channelMarkers=[];
     let placeLevels;
     let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true,projectionVersion=0;
     let loaded=[], selected=null, selectedRegion=null;
@@ -401,7 +402,7 @@
         hits.push({type:'place',item,name:item.name,x:p.x,y:p.y,box:{x:p.x-7,y:p.y-7,w:14,h:14}});
       }
       if(layers.regions)for(const event of window.ATLAS_CIVILIZATION_EVENTS?.atYear(frame.year)||[]){
-        if(!event.politySite)continue;
+        if(!event.politySite||channelMarkers.some(marker=>marker.chronicle===event))continue;
         const p=project(...event.location);
         if(!p.visible||p.z<.12)continue;
         const name=event.politySite.name;
@@ -412,6 +413,39 @@
         hits.push({type:'event',item:event,name,x:p.x,y:p.y,box});
         candidates.push({item:event,name,type:'event',p,priority:85,size:clamp((compact?12:14)+z*1.65,13,24),weight:700,
           ink:'#ffd06a',halo:'rgba(48,42,30,.91)'});
+      }
+      for(const marker of channelMarkers){
+        const p=project(...marker.location);
+        if(!p.visible||p.z<.12)continue;
+        const ink=marker.war?'#e8a58f':'#9fcfdf';
+        const r=marker.selected?6:5;
+        ctx.beginPath();
+        if(marker.war){
+          ctx.moveTo(p.x,p.y-r-1);ctx.lineTo(p.x+r+1,p.y);
+          ctx.lineTo(p.x,p.y+r+1);ctx.lineTo(p.x-r-1,p.y);ctx.closePath();
+        }else ctx.arc(p.x,p.y,r,0,Math.PI*2);
+        ctx.fillStyle=ink;ctx.fill();
+        ctx.lineWidth=marker.chronicle?3.6:1.6;ctx.strokeStyle='#293431';ctx.stroke();
+        if(marker.chronicle){ctx.lineWidth=1.7;ctx.strokeStyle='#ffd06a';ctx.stroke();}
+        if(marker.war&&marker.person){
+          ctx.beginPath();ctx.arc(p.x,p.y,r*.48,0,Math.PI*2);
+          ctx.fillStyle='#9fcfdf';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='#293431';ctx.stroke();
+        }
+        if(marker.selected){
+          ctx.beginPath();ctx.arc(p.x,p.y,r+4,0,Math.PI*2);
+          ctx.lineWidth=1.25;ctx.strokeStyle='#edf2e9';ctx.stroke();
+        }
+        const box={x:p.x-8,y:p.y-8,w:16,h:16};
+        used.push(box);
+        hits.push({type:'channel',item:marker,name:marker.label,x:p.x,y:p.y,box});
+        const label={type:'channel',item:marker,name:marker.label,p,active:marker.selected,
+          size:clamp((compact?11:13)+z*.6,12,18),weight:650,priority:marker.selected?120:94,
+          ink,halo:'rgba(28,40,40,.95)'};
+        candidates.push(label);
+        if(layers.regions&&marker.chronicle?.politySite){
+          candidates.push({...label,name:marker.chronicle.politySite.name,active:false,
+            priority:label.priority-1,ink:'#ffd06a'});
+        }
       }
       candidates.sort((a,b)=>b.priority-a.priority||(b.importance||0)-(a.importance||0));
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
@@ -424,7 +458,9 @@
         const tw=ctx.measureText(label).width, th=size+1;
         const national={'曹魏':[[4,-5],[8,-12],[0,-16]],'蜀汉':[[-5,5],[-10,6],[-12,12]],'孙吴':[[7,5],[11,7],[10,13]]};
         const localOffsets=c.type==='region'&&z<1.7?(national[name]||[]):[];
-        const shifts=c.type==='event'?[[tw/2+11,0],[-tw/2-11,0],[0,-th/2-10],[0,th/2+10]]:
+        const shifts=c.type==='channel'?[[tw/2+16,0],[-tw/2-16,0],[0,-th/2-14],[0,th/2+14],
+          [tw/2+12,-th],[-tw/2-12,-th],[tw/2+12,th],[-tw/2-12,th]]:
+          c.type==='event'?[[tw/2+11,0],[-tw/2-11,0],[0,-th/2-10],[0,th/2+10]]:
           c.type==='place'?[[tw/2+6,0],[-tw/2-6,0],[tw/2+5,-10],[0,-13],[0,13]]:
           c.type==='region'?[...localOffsets,[0,0],[0,-size*.64],[0,size*.70],[-size*.65,0],[size*.65,0]]:[[0,0],[0,-8],[0,8]];
         if(compact&&c.type==='place'&&(c.capital||c.item.major)){
@@ -545,6 +581,7 @@
     }
     function setFrame(next){
       if(!next)return;
+      if(next.year!==frame.year)channelMarkers=[];
       frame=next;
       eventRegions=eventRegionsFor(frame.year);
       trimGeometryCache();
@@ -569,6 +606,11 @@
       if(!layers.regions){selectedRegion=null;selectedSeats.clear();}
       queue(true,false);
     }
+    function setChannelMarkers(markers){
+      // Draw the selected node last so its point wins a crowded pick.
+      channelMarkers=markers.slice().sort((a,b)=>Number(!!a.selected)-Number(!!b.selected));
+      queue(false,false);
+    }
     function reset(){selected=null;focus(...home);}
     function at(evt){
       const r=canvas.getBoundingClientRect();return {x:(evt.clientX-r.left)*view.width/r.width,y:(evt.clientY-r.top)*view.height/r.height};
@@ -576,12 +618,12 @@
     function pick(x,y){
       if(pending){cancelAnimationFrame(pending);display();}
       const ll=unproject(x,y);if(!ll)return null;
-      const active={place:layers.places,region:layers.regions,event:layers.regions,river:layers.rivers,lake:layers.rivers,terrain:layers.terrain};
+      const active={place:layers.places,region:layers.regions,event:layers.regions,channel:true,river:layers.rivers,lake:layers.rivers,terrain:layers.terrain};
       const hit=[...hits].reverse().find(h=>active[h.type]&&x>=h.box.x&&x<=h.box.x+h.box.w&&y>=h.box.y&&y<=h.box.y+h.box.h);
       if(hit?.type==='region')return {type:'region',item:hit.item,name:hit.name,x,y,...ll};
-      if(hit?.type==='event'){
+      if(hit?.type==='event'||hit?.type==='channel'){
         const [lon,lat]=hit.item.location;
-        return {type:hit.type,item:hit.item,name:hit.name,x,y,lon,lat};
+        return {type:hit.type,item:hit.item,name:hit.item.label||hit.name,x,y,lon,lat};
       }
       ctx.save();ctx.setTransform(1,0,0,1,0,0);
       // A place or a river can be picked ahead of the underlying territory.
@@ -781,7 +823,7 @@
       renderer=glRenderer(canvas);loaded.forEach(({img,spec},i)=>renderer.image(img,i,spec));queue(true,true);
     });
     return {
-      setFrame,setLayers,setSelectedRegion,setCallbacks,updatePhysical,startTextureUpgrades,
+      setFrame,setLayers,setSelectedRegion,setChannelMarkers,setCallbacks,updatePhysical,startTextureUpgrades,
       focus,zoomBy,reset,resize,project,unproject,getView,pick,retryTextures,
       select(item,type='place'){
         selected=item?{item,type}:null;

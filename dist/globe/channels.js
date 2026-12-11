@@ -1,0 +1,230 @@
+(() => {
+  'use strict';
+  const names = {war:'战争',person:'人物'};
+  const date = y => y < 0 ? '前'+Math.abs(y)+'年' : y+'年';
+  function el(tag,cls,text) {
+    const element = document.createElement(tag);
+    if (cls) element.className = cls;
+    if (text) element.textContent = text;
+    return element;
+  }
+  function action(text,cls,handler) {
+    const element = el('button',cls,text);
+    element.type = 'button';
+    element.onclick = handler;
+    return element;
+  }
+  window.createAtlasChannels = ({params,applyYear,focusLocation,showPanel,refreshPanel,setMarkers,updateLink}) => {
+    const {tracks,byId,byYear,byChronicle,trackById} = window.ATLAS_CHANNELS;
+    const enabled = new Set((params.get('channels') || '').split(',').filter(k => Object.hasOwn(names,k)));
+    const content = document.getElementById('channelContent');
+    const panel = document.getElementById('regionPanel');
+    const modal = document.getElementById('channelDialog');
+    const indexBody = document.getElementById('channelIndexBody');
+    const toggles = document.querySelectorAll('.channelBar [data-channel]');
+    const tabs = document.querySelectorAll('#channelIndexTabs [data-index-kind]');
+    let year, selected, route, request = 0, indexKind = 'war';
+
+    const visibleTracks = node => node.tracks.filter(track => enabled.has(track.kind));
+    const yearNodes = y => (byYear.get(y) || []).filter(node => visibleTracks(node).length);
+    function nodeLabel(node) {
+      const visible = visibleTracks(node);
+      const people = visible.filter(track => track.kind === 'person');
+      return (people.length ? people : visible).map(track => track.name).join('、');
+    }
+    function marker(node,labels) {
+      const kinds = visibleTracks(node).map(track => track.kind);
+      const name = nodeLabel(node);
+      const label = labels.get(name)>1 ? name+' · '+node.place : name;
+      return {id:node.id,location:node.location,label:label+(node.locationNote?'（约在此地）':''),war:kinds.includes('war'),
+        person:kinds.includes('person'),chronicle:node.chronicle,selected:node === selected};
+    }
+    function chooseRoute(node,preferred) {
+      const choices = visibleTracks(node);
+      return choices.includes(preferred) ? preferred : choices[0];
+    }
+    function openNode(node,track) {
+      const id = ++request;
+      // Loading a remote year can be superseded by another node or a dial change.
+      const go = ok => {
+        if (!ok || request !== id || year !== node.year) return;
+        if (track) enabled.add(track.kind);
+        selected = node;
+        route = chooseRoute(node,track);
+        focusLocation(node);
+        draw();
+        showPanel();
+        content.querySelector('.channelTitle')?.focus({preventScroll:true});
+        updateLink();
+      };
+      const result = applyYear(node.year,()=>request===id);
+      if (typeof result === 'boolean') go(result);
+      else result.then(go);
+    }
+    function nodeButton(node,track,index=false) {
+      const row = action('','channelRow',() => {
+        if (modal.open) modal.close();
+        openNode(node,track);
+      });
+      row.dataset.node = node.id;
+      const where = (node.locationNote ? '约在' : '')+node.place;
+      const meta = index ? [(node.dateNote ? '约' : '')+date(node.year),where,track.kind==='war' && node.phase].filter(Boolean).join(' · ') : nodeLabel(node)+' · '+where;
+      row.append(el('span','channelRowMeta',meta),el('strong','',node.title));
+      if (node.chronicle) row.classList.add('hasChronicle');
+      return row;
+    }
+    function drawAnnual(nodes) {
+      const h = el('h3','channelSectionTitle','本年频道节点');
+      content.append(h);
+      if (nodes.length) {
+        for (const node of nodes) content.append(nodeButton(node));
+        return;
+      }
+      content.append(el('p','channelEmpty','本年尚无已收录的'+[...enabled].map(k=>names[k]).join('或')+'节点。'));
+      const years = [...byYear.keys()].filter(y => yearNodes(y).length).sort((a,b)=>a-b);
+      const near = [years.filter(y => y < year).pop(),years.find(y => y > year)];
+      const nav = el('div','channelNearby');
+      for (const y of near) if (y !== undefined) {
+        const node = yearNodes(y)[0];
+        const button = action((y < year ? '‹ ' : '')+date(y)+(y > year ? ' ›' : ''),'',()=>openNode(node));
+        button.setAttribute('aria-label','前往'+date(y)+'的频道节点');
+        nav.append(button);
+      }
+      content.append(nav);
+    }
+    function drawDetail() {
+      const node = selected;
+      const back = action('‹ 本年节点','channelBack',()=>{
+        clearSelection(); refreshPanel();
+        content.querySelector('[data-node="'+node.id+'"]')?.focus({preventScroll:true});
+      });
+      content.append(back);
+      const meta = el('div','channelMeta',[node.dateNote ? '约'+date(node.year) : date(node.year),
+        (node.locationNote ? '约在' : '')+node.place,route.kind==='war' && node.phase].filter(Boolean).join(' · '));
+      if (node.chronicle) meta.append(el('span','channelGold',node.chronicle.scope || '文明纪事'));
+      const heading = el('h3','channelTitle',node.title);
+      heading.tabIndex=-1;
+      content.append(meta,heading);
+      const choices = visibleTracks(node);
+      const links = el('div','channelRoutes');
+      for (const track of choices) {
+        const group = action(track.name,'channelRoute',()=>{
+          route = track; draw(); updateLink();
+          content.querySelector('[data-route="'+track.id+'"]')?.focus({preventScroll:true});
+        });
+        group.dataset.route = track.id;
+        group.setAttribute('aria-pressed',String(track === route));
+        group.prepend(el('i','channelSymbol '+track.kind));
+        links.append(group);
+      }
+      content.append(links);
+      const position = route.nodes.indexOf(node);
+      const nav = el('div','channelStep');
+      for (const step of [-1,1]) {
+        if (step === 1) nav.append(el('span','',(position+1)+' / '+route.nodes.length));
+        const dest = route.nodes[position+step];
+        const button = action(step < 0 ? '‹ 上一节点' : '下一节点 ›','',()=>openNode(dest,route));
+        button.dataset.step = step;
+        button.disabled = !dest;
+        if (dest) button.title = date(dest.year)+' · '+dest.place+' · '+dest.title;
+        nav.append(button);
+      }
+      content.append(nav,el('p','channelDetail',node.detail));
+      for (const note of [node.dateNote,node.locationNote]) if (note) content.append(el('p','channelNote',note));
+      if (node.chronicle?.politySite) {
+        const site = node.chronicle.politySite;
+        content.append(el('p','channelNote',site.name+' · '+site.place+'。标记位于城址，本图尚缺当年疆界。'));
+      }
+      const source = el('details','regionEvidence');
+      source.append(el('summary','','资料依据'));
+      const notes = el('div','sourceNotes');
+      for (const record of [node,node.chronicle?.politySite].filter(Boolean)) {
+        const a = el('a','',record.source);
+        a.href=record.sourceUrl; a.target='_blank'; a.rel='noopener';
+        notes.append(a);
+      }
+      source.append(notes); content.append(source);
+    }
+    function draw() {
+      const nodes = yearNodes(year);
+      for (const toggle of toggles) toggle.setAttribute('aria-pressed',String(enabled.has(toggle.dataset.channel)));
+      content.replaceChildren();
+      content.hidden = !enabled.size;
+      panel.classList.toggle('channelFocused',!!selected);
+      if (enabled.size) {
+        if (selected) drawDetail();
+        else drawAnnual(nodes);
+      }
+      const labels = new Map();
+      for (const node of nodes) {
+        const name = nodeLabel(node);
+        labels.set(name,(labels.get(name) || 0)+1);
+      }
+      setMarkers(nodes.map(node=>marker(node,labels)));
+    }
+    function clearSelection() {
+      ++request;
+      if (!selected) return;
+      selected = null; route = null;
+      draw(); updateLink();
+    }
+    function indexList(kind) {
+      indexKind = kind;
+      for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.indexKind === kind));
+      indexBody.replaceChildren();
+      for (const track of tracks.filter(t=>t.kind === kind).sort((a,b)=>a.nodes[0].year-b.nodes[0].year)) {
+        const first = track.nodes[0], last = track.nodes[track.nodes.length-1];
+        const range = first.year === last.year ? date(first.year) : date(first.year)+' – '+date(last.year);
+        const row = action('','channelRow indexTrack',()=>indexNodes(track));
+        row.dataset.track=track.id;
+        row.append(el('strong','',track.name),el('span','channelRowMeta',range+' · '+track.nodes.length+' 个节点'));
+        indexBody.append(row);
+      }
+      indexBody.scrollTop = 0;
+    }
+    function indexNodes(track) {
+      indexBody.replaceChildren();
+      const back = action('‹ 全部'+names[track.kind],'channelBack',()=>{
+        indexList(track.kind);
+        indexBody.querySelector('[data-track="'+track.id+'"]').focus();
+      });
+      indexBody.append(back,el('h3','channelIndexName',track.name));
+      for (const node of track.nodes) indexBody.append(nodeButton(node,track,true));
+      indexBody.scrollTop = 0; back.focus({preventScroll:true});
+    }
+    for (const tab of tabs) tab.onclick = ()=>indexList(tab.dataset.indexKind);
+    document.getElementById('channelsOpen').onclick = ()=>{
+      indexList(enabled.size === 1 ? [...enabled][0] : indexKind);
+      modal.showModal(); document.getElementById('channelTitle').focus();
+    };
+    for (const toggle of toggles) toggle.onclick = ()=>{
+      ++request;
+      const kind = toggle.dataset.channel;
+      if (enabled.has(kind)) enabled.delete(kind); else enabled.add(kind);
+      if (selected) {
+        route = chooseRoute(selected,route);
+        if (!route) selected = null;
+      }
+      draw(); showPanel(); updateLink();
+    };
+    return {
+      get enabled(){ return enabled.size > 0; },
+      get selected(){ return selected; },
+      represents(event){const node = byChronicle.get(event); return !!node && !!visibleTracks(node).length;},
+      pick(marker){const node=byId.get(marker.id); if(node)openNode(node,chooseRoute(node,route));},
+      openChronicle(event){const node = byChronicle.get(event); if (node && visibleTracks(node).length) {openNode(node,chooseRoute(node,route));return true;} return false;},
+      clearSelection,
+      setYear(value){year=value; selected=null; route=null; draw();},
+      restore(){
+        const node=byId.get(params.get('node')), track=trackById.get(params.get('track'));
+        if (node && node.year === year && visibleTracks(node).length) openNode(node,chooseRoute(node,track));
+      },
+      writeParams(search){
+        if (enabled.size) search.set('channels',[...enabled].sort().join(','));
+        else search.delete('channels');
+        if (selected) {search.set('node',selected.id); search.set('track',route.id);}
+        else {search.delete('node'); search.delete('track');}
+      },
+    };
+  };
+})();

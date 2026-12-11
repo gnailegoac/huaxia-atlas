@@ -22,6 +22,7 @@ let frame,globe,previousView,activeView='world',picked=null;
 const regionPanel=window.createRegionPanel({
   highlight:(region,seats)=>globe.setSelectedRegion(region,seats),
   enableRegions:()=>document.querySelector('[data-layer="regions"]').click(),
+  channelState:()=>channels,
   locateEvent,
   locate:region=>{
     if(!region.label)return;
@@ -32,6 +33,13 @@ const regionPanel=window.createRegionPanel({
       markView(null);globe.focus(...region.label,2.9,true);
     }
   },
+});
+const channels = window.createAtlasChannels({
+  params:yearLink.searchParams, applyYear, updateLink,
+  setMarkers:markers=>globe.setChannelMarkers(markers),
+  focusLocation:node=>goView(node.area,[...node.location,3.2],false),
+  showPanel:()=>regionPanel.showEvents(),
+  refreshPanel:()=>regionPanel.refresh(),
 });
 function markView(name){
   activeView=name;
@@ -50,6 +58,8 @@ function positionHit(){
   el.style.top=Math.max(margin,Math.min(s.clientHeight-el.offsetHeight-margin,y))+'px';
 }
 function showPick(p){
+  if(p?.type==='channel'){hideHit();channels.pick(p.item);return;}
+  if(channels.selected){channels.clearSelection();regionPanel.refresh();}
   if(regionPanel.selected && p?.type!=='region' && p?.region!==regionPanel.selected)regionPanel.clearSelection();
   if(!p){hideHit();return;}
   const item=p.item||{},kind=p.type||p.kind;
@@ -98,7 +108,7 @@ function updateTerrainStatus(v){
   if (pendingYear) {
     $('loadMessage').textContent=(pendingYear.failed?'未能载入':'正在载入')+exactYear(pendingYear.year)+'的疆域'+(pendingYear.failed?'。':'…');
     retry.textContent='重试下载';
-    retry.onclick=()=>applyYear(pendingYear.year);
+    retry.onclick=()=>pendingYear?.retry();
     return;
   }
   retry.textContent='重试地形';
@@ -132,6 +142,8 @@ function goView(name, position, animate=true){
   updateLink();
 }
 function locateEvent(event){
+  if(channels.openChronicle(event))return;
+  channels.clearSelection();
   if(!layers.regions && (event.regions.length || event.politySite))document.querySelector('[data-layer=regions]').click();
   goView(event.area,[...event.location,3.2],false);
   regionPanel.showEvents(event);
@@ -146,6 +158,7 @@ function updateLink(){
   shareTimer=setTimeout(()=>{
     yearLink.searchParams.set('year',String(frame.year));
     if(area==='world')yearLink.searchParams.delete('view');else yearLink.searchParams.set('view',area);
+    channels.writeParams(yearLink.searchParams);
     if(yearLink.href!==location.href)window.history.replaceState(window.history.state,'',yearLink.href);
   },400);
 }
@@ -159,15 +172,16 @@ function updateDateCaption(){
 }
 // Keep the current date, outlines and open polity card together until the
 // requested date's geometry is ready. A newer choice supersedes an older one.
-function applyYear(y){
+function applyYear(y,stillWanted){
   const online=window.ATLAS_ONLINE;
   if (pendingYear?.year===y) {
+    pendingYear.stillWanted=stillWanted;
     if (pendingYear.failed) pendingYear.retry();
     return pendingYear.promise;
   }
   if (pendingYear) {pendingYear.finish(false);pendingYear=null;}
   if (online && !online.hasYear(y)) {
-    const request={year:y};
+    const request={year:y,stillWanted};
     request.promise=new Promise(resolve=>{request.finish=resolve;});
     pendingYear=request;
     request.retry=()=>{
@@ -176,11 +190,16 @@ function applyYear(y){
       online.loadYear(y).then(()=>{
         if(pendingYear!==request)return;
         pendingYear=null;
-        commitYear(y);
+        const accepted=!request.stillWanted || request.stillWanted();
+        if(accepted)commitYear(y);
         updateTerrainStatus(globe.getView());
-        request.finish(true);
+        request.finish(accepted);
       },()=>{
-        if(pendingYear===request){request.failed=true;updateTerrainStatus(globe.getView());}
+        if(pendingYear===request){
+          if(request.stillWanted && !request.stillWanted()){pendingYear=null;request.finish(false);}
+          else request.failed=true;
+          updateTerrainStatus(globe.getView());
+        }
       });
     };
     request.retry();
@@ -204,6 +223,7 @@ function commitYear(y){
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
   globe.setFrame(frame);
+  channels.setYear(y);
   regionPanel.setFrame(frame);
 }
 function stepYear(direction){
@@ -519,6 +539,7 @@ setArea(area);
 applyYear(/^-?\d+$/.test(requestedYear||'')&&initialYear!==0&&initialYear>=firstYear&&initialYear<=lastYear ? initialYear : 250);
 if(area!=='world' && !early)goView(area,null,false);
 else if(early)move(globe.getView());
+channels.restore();
 updateTerrainStatus(globe.getView());
 }
 if(window.ATLAS_ONLINE)window.ATLAS_ONLINE.startInterface=startAtlasInterface;

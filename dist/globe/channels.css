@@ -1,0 +1,65 @@
+.channelBar {
+  flex:none;display:flex;align-items:center;gap:5px;
+  padding:6px var(--rail-inset) 10px;pointer-events:auto;
+}
+.channelBar button,.channelRoute,#channelIndexTabs button,.channelStep button,.channelNearby button {
+  border:1px solid #526052;border-radius:5px;color:var(--type);
+  background:var(--button-surface);font:500 12px/1.4 var(--ui);
+}
+.channelBar button,.channelRoute {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 9px;
+}
+.channelBar button[aria-pressed=false] {background:var(--inset-surface);color:#aab5a9;border-color:#3d4b40;}
+.channelBar button[data-channel=war][aria-pressed=true] {color:#f3c1aa;border-color:#9b7668;}
+.channelBar button[data-channel=person][aria-pressed=true] {color:#c1e1e9;border-color:#6d9199;}
+.channelSymbol {display:inline-block;flex:none;box-sizing:border-box;width:8px;height:8px;border:1.5px solid currentColor;}
+.channelSymbol.war {color:#e8a58f;transform:rotate(45deg);}
+.channelSymbol.person {color:#9fcfdf;border-radius:50%;}
+[aria-pressed=true]>.channelSymbol {background:currentColor;}
+.channelBar #channelsOpen {margin-inline-start:auto;padding-inline:3px;border:0;background:none;color:var(--muted);white-space:nowrap;}
+#channelsOpen svg {width:12px;height:12px;}
+#channelContent {margin-bottom:12px;}
+.regionPanel.hasSelection #channelContent,.regionPanel.channelFocused:not(.hasSelection) :is(#regionList,#regionCount) {display:none;}
+.channelSectionTitle {margin:6px 0 3px;color:#ced7c7;font:550 12px/1.4 var(--ui);letter-spacing:.08em;}
+.channelEmpty,.channelNote {font:400 12px/1.65 var(--ui);color:var(--muted);margin:6px 0;}
+.channelNearby,.channelRoutes,.channelStep {display:flex;align-items:center;gap:7px;}
+.channelNearby button {padding:3px 8px;}
+.channelRow {
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  width:100%;padding:9px 15px 9px 0;border-bottom:1px solid #9daa8b31;text-align:left;color:var(--ink);
+}
+.channelRow::after {content:'›';position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--muted);}
+.channelRow:hover,.channelBack:hover {color:#ffebc6;}
+.channelRowMeta,.channelMeta {font:450 11px/1.5 var(--ui);color:var(--muted);}
+.channelRow.hasChronicle .channelRowMeta,.channelGold {color:var(--event-gold);}
+.channelRow strong {font:550 14px/1.45 var(--display-face);overflow-wrap:anywhere;}
+.channelBack {padding:5px 0 9px;color:var(--muted);font:500 12px/1.3 var(--ui);}
+.channelGold {margin-left:8px;white-space:nowrap;}
+.channelTitle,.channelIndexName {margin:5px 0 8px;color:var(--ink);font:550 21px/1.35 var(--display-face);overflow-wrap:anywhere;}
+.channelDetail {margin:5px 0 9px;color:var(--type);font:400 13px/1.75 var(--ui);}
+.channelRoutes {flex-wrap:wrap;margin-top:10px;}
+.channelRoute {padding:4px 7px;font-size:11px;}
+.channelRoute[aria-pressed=false] {background:transparent;border-color:#3b4b40;color:var(--muted);}
+.channelStep {justify-content:space-between;margin:8px 0 6px;}
+.channelStep button {min-height:30px;padding:3px 7px;}
+.channelStep button:disabled {opacity:.4;}
+.channelStep span {font:11px/1 var(--num);color:var(--muted);}
+#channelDialog {width:min(465px,calc(100vw - 28px));max-height:82dvh;}
+#channelDialog[open] {display:flex;flex-direction:column;}
+#channelDialog .dialog-head {flex:none;margin-bottom:13px;}
+#channelIndexTabs {display:flex;gap:5px;padding-bottom:9px;border-bottom:1px solid #566451;}
+#channelIndexTabs button {flex:1;padding:7px;}
+#channelIndexTabs button[aria-pressed=false] {color:var(--muted);background:transparent;border-color:#3d4b40;}
+#channelIndexBody {min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#63715f transparent;}
+#channelIndexBody .channelRow {padding:11px 18px 11px 2px;}
+.channelIndexName {font-size:19px;}
+@media(max-width:760px) and (orientation:portrait) {
+  .channelBar {margin-top:5px;padding:2px 7px;border:1px solid #465447;border-radius:7px;background:var(--case-surface);}
+  .channelBar button {min-height:29px;padding:3px 10px;}
+  .channelBar #channelsOpen {padding-inline:6px;}
+  .space {top:174px;}
+}
+@media(orientation:landscape) and (max-height:510px) {
+  .channelBar {padding:2px 10px 5px;gap:3px;}
+  .channelBar button {padding:3px 5px;font-size:11px;}
+}

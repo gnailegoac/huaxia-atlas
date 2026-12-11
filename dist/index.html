@@ -9,8 +9,13 @@
 <link rel="stylesheet" href="./globe/sidebar.css?v=df88a8aa">
 <link rel="stylesheet" href="./globe/year-dial.css?v=b587af46">
 <link rel="stylesheet" href="./globe/theme.css?v=0e68127a">
+<link rel="stylesheet" href="./globe/channels.css?v=8487f53f">
 <script defer src="./globe/milestones.js?v=6aec8f45" type="application/x-atlas-script"></script>
 <script defer src="./globe/civilization-events.js?v=ac5326b2" type="application/x-atlas-script"></script>
+<script defer src="./globe/war-tracks.js?v=485c4a68" type="application/x-atlas-script"></script>
+<script defer src="./globe/person-tracks.js?v=18c6102c" type="application/x-atlas-script"></script>
+<script defer src="./globe/channel-catalog.js?v=0d30bbba" type="application/x-atlas-script"></script>
+<script defer src="./globe/channels.js?v=fd5d657e" type="application/x-atlas-script"></script>
 <script defer src="./atlas-data.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/annual-boundaries.js?v=bd7cbc6c" type="application/x-atlas-script"></script>
 <script defer src="./globe/qin-boundaries.js?v=564a0021" type="application/x-atlas-script"></script>
@@ -40,11 +45,11 @@
 <script defer src="./globe/ruler-facts.js?v=892bbfac" type="application/x-atlas-script"></script>
 <script defer src="./globe/polity-info.js?v=0d005711" type="application/x-atlas-script"></script>
 <script defer src="./globe/year-dial.js?v=c2a3064e" type="application/x-atlas-script"></script>
-<script defer src="./globe/region-panel.js?v=8dd8c583" type="application/x-atlas-script"></script>
+<script defer src="./globe/region-panel.js?v=676a66a0" type="application/x-atlas-script"></script>
 <script defer src="./assets/geo/globe/hydro.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-physical.js?v=39fdc9d1" type="application/x-atlas-script"></script>
-<script defer src="./globe/globe.js?v=aeb381c8" type="application/x-atlas-script"></script>
-<script defer src="./globe/interface.js?v=b15a2c62" type="application/x-atlas-script"></script>
+<script defer src="./globe/globe.js?v=14287f6f" type="application/x-atlas-script"></script>
+<script defer src="./globe/interface.js?v=bd55625a" type="application/x-atlas-script"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -76,8 +81,14 @@
     <span id="yearHelp" class="sr">上下拖动拨盘可调年。点选后滚轮向下到下一年，向上到上一年。右方向键前进一年，左方向键后退一年。按回车可输入年份。</span>
     <p id="timeNote" hidden></p>
   </section>
-  <section class="regionPanel" id="regionPanel" aria-label="疆域资料">
+  <nav class="channelBar" aria-label="历史频道">
+    <button type="button" data-channel="war" aria-label="战争频道" aria-pressed="false"><i class="channelSymbol war" aria-hidden="true"></i>战争</button>
+    <button type="button" data-channel="person" aria-label="人物频道" aria-pressed="false"><i class="channelSymbol person" aria-hidden="true"></i>人物</button>
+    <button type="button" id="channelsOpen" aria-haspopup="dialog" aria-controls="channelDialog">频道目录<svg aria-hidden="true"><use href="#i-next"/></svg></button>
+  </nav>
+  <section class="regionPanel" id="regionPanel" aria-label="历史节点与疆域资料">
     <div class="regionTop"><h2 id="regionHeading">本年疆域</h2><span id="regionCount"></span><button id="regionBack" hidden aria-label="返回本年疆域" title="返回本年疆域"><svg><use href="#i-prev"/></svg></button><button class="compactClose" id="regionClose" aria-label="关闭疆域资料"><svg><use href="#i-close"/></svg></button></div>
+    <div id="channelContent" hidden></div>
     <div id="regionList"></div>
     <div id="regionDetails" hidden></div>
   </section>
@@ -97,6 +108,11 @@
 </div>
 <section class="discover" aria-label="地形近看"><h2>地形近看</h2><div><button data-view="nile">尼罗河谷<svg><use href="#i-arrow"/></svg></button><button data-view="andes">安第斯山脉<svg><use href="#i-arrow"/></svg></button></div></section>
 </main>
+<dialog id="channelDialog" aria-labelledby="channelTitle">
+  <div class="dialog-head"><h2 id="channelTitle" tabindex="-1">频道目录</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <div id="channelIndexTabs" role="group" aria-label="浏览频道"><button type="button" data-index-kind="war">战争</button><button type="button" data-index-kind="person">人物</button></div>
+  <div id="channelIndexBody"></div>
+</dialog>
 <dialog id="timeDialog" aria-labelledby="timeTitle">
   <div class="dialog-head"><h2 id="timeTitle" tabindex="-1">选择年份</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
   <form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前221 或 1421" autocomplete="off" aria-describedby="timeError"><button type="submit">前往<svg aria-hidden="true"><use href="#i-next"/></svg></button></form>

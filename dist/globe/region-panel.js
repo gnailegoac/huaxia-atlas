@@ -65,7 +65,7 @@
     return a;
   }
 
-  window.createRegionPanel = ({highlight, enableRegions, locate, locateEvent}) => {
+  window.createRegionPanel = ({highlight, enableRegions, locate, locateEvent, channelState}) => {
     const root = document.getElementById('regionPanel');
     const list = document.getElementById('regionList'), details = document.getElementById('regionDetails');
     const heading = document.getElementById('regionHeading'), count = document.getElementById('regionCount');
@@ -130,7 +130,8 @@
       const eventRegions = new Set(events.flatMap(e => e.regions));
       highlight(selected,info?.capitalPoints);
       list.hidden = !!info; details.hidden = !info; back.hidden = !info; count.hidden = !!info;
-      heading.textContent = info ? '政权资料' : area==='world' ? '本年疆域' : '附近疆域';
+      const channels = channelState();
+      heading.textContent = info ? '政权资料' : channels.selected ? '频道详情' : channels.enabled ? '本年节点与疆域' : area==='world' ? '本年疆域' : '附近疆域';
       root.classList.toggle('hasSelection',!!info);
       opener.setAttribute('aria-label',events.length ? '疆域与文明纪事' : '疆域');
       opener.classList.toggle('hasEvents',events.length > 0);
@@ -138,10 +139,10 @@
         details.replaceChildren();
         const regions=frame.regions.filter(r=>!r.label || window.WORLD_NAVIGATION.nearArea(area,...r.label))
           .sort((a,b)=>window.WORLD_NAVIGATION.areaOf(b)-window.WORLD_NAVIGATION.areaOf(a));
-        count.textContent = regions.length + ' 个';
+        count.textContent = regions.length + (channels.enabled ? ' 个疆域' : ' 个');
         list.replaceChildren();
         const ordered = events.includes(firstEvent) ? [firstEvent,...events.filter(e=>e!==firstEvent)] : events;
-        appendEvents(list,ordered);
+        appendEvents(list,ordered.filter(event=>!channels.represents(event)));
         if (message) list.append(make('p','regionHint',message));
         if (!regions.length) list.append(make('p','regionHint','所选范围内尚无本年疆域资料。'));
         for (const region of regions.slice(0,limit)) {
@@ -235,6 +236,7 @@
       evidence.append(sources); details.append(evidence);
     }
     function select(region) {
+      if (region) channelState().clearSelection();
       selected = region; render();
       if (region) openCompact(true);
       root.scrollTop = 0;
@@ -255,7 +257,7 @@
       else {openCompact(true); (selected ? back : list.querySelector('button'))?.focus({preventScroll:true});}
     };
     return {
-      select, close, get selected(){return selected;},
+      select, close, refresh:()=>render(), get selected(){return selected;},
       showEvents(event) {
         selected = null;
         render(undefined,event);
@@ -281,7 +283,7 @@
         frame = next; selected = match || null;
         const message = previous && !named ? yearText(next.year)+'的图中未单列'+previous.name+'。' : '';
         render(message);
-        if (window.ATLAS_CIVILIZATION_EVENTS.atYear(next.year).length) root.scrollTop = 0;
+        if (channelState().enabled || window.ATLAS_CIVILIZATION_EVENTS.atYear(next.year).length) root.scrollTop = 0;
       }
     };
   };
