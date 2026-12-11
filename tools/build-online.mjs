@@ -3,11 +3,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildBoundaryBuckets } from './build-boundary-buckets.mjs';
+import { packHydro } from './pack-hydro.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = file => readFileSync(path.join(dist, file), 'utf8').replace(/\r\n/g, '\n');
 const boundaries = new Set(['annual-boundaries', 'qin-boundaries', 'later-boundaries', 'dated-corrections', 'world-boundaries'].map(n=>'globe/'+n+'.js'));
 const shell = new Set(['globe/world-navigation.js', 'globe/globe.js']);
+const channelFiles = new Set(['globe/war-tracks.js', 'globe/person-tracks.js', 'globe/channel-catalog.js']);
+const hydroFiles = new Set(['assets/geo/globe/hydro.js', 'globe/world-physical.js']);
 const inline = source => source.replace(/<\/script/gi,'<\\/script');
 
 export function buildOnline(outputDir) {
@@ -16,17 +19,18 @@ export function buildOnline(outputDir) {
   mkdirSync(dir,{recursive:true});
   const manifest=buildBoundaryBuckets(dir);
   let html=read('index.html');
-  const app=[], renderer=[];
+  const app=[], renderer=[], channels=[];
   let indexed=false;
   html=html.replace(/<script defer src="\.\/([^"?]+)(?:\?[^"]*)?" type="application\/x-atlas-script"><\/script>\n?/g,(_,file)=>{
     if (boundaries.has(file)) {
       if (!indexed) app.push(readFileSync(path.join(dir,'boundary-index.js'),'utf8'));
       indexed=true;
-    } else if (shell.has(file)) renderer.push(read(file));
-    else app.push(read(file));
+    } else if (channelFiles.has(file)) channels.push(read(file));
+    else if (shell.has(file)) renderer.push(read(file));
+    else app.push(hydroFiles.has(file) ? packHydro(read(file)) : read(file));
     return '';
   });
-  if (!indexed || renderer.length!==shell.size)
+  if (!indexed || renderer.length!==shell.size || channels.length!==channelFiles.size)
     throw Error('Online and offline script lists disagree');
   function bundle(name,parts) {
     const source=parts.join('\n;\n');
@@ -36,6 +40,7 @@ export function buildOnline(outputDir) {
     return file;
   }
   manifest.app=bundle('atlas',app);
+  manifest.channels=bundle('channels',channels);
   let css='';
   html=html.replace(/<link rel="stylesheet" href="\.\/(globe\/[^"?]+)(?:\?[^"]*)?">\n?/g,(_,file)=>{
     css+=read(file).replaceAll('url("../assets/','url("./assets/')+'\n';

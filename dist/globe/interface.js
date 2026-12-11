@@ -58,6 +58,7 @@ function positionHit(){
   el.style.top=Math.max(margin,Math.min(s.clientHeight-el.offsetHeight-margin,y))+'px';
 }
 function showPick(p){
+  channels.cancelRestore();
   if(p?.type==='channel'){hideHit();channels.pick(p.item);return;}
   if(channels.selected){channels.clearSelection();regionPanel.refresh();}
   if(regionPanel.selected && p?.type!=='region' && p?.region!==regionPanel.selected)regionPanel.clearSelection();
@@ -148,7 +149,7 @@ function locateEvent(event){
   goView(event.area,[...event.location,3.2],false);
   regionPanel.showEvents(event);
 }
-$('areaSelect').onchange=e=>goView(e.target.value||'world');
+$('areaSelect').onchange=e=>{channels.cancelRestore();goView(e.target.value||'world');};
 const yearControl=$('timeOpen');
 const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear,onChange:applyYear,eventsAt:civilization.atYear});
 let shareTimer;
@@ -173,6 +174,7 @@ function updateDateCaption(){
 // Keep the current date, outlines and open polity card together until the
 // requested date's geometry is ready. A newer choice supersedes an older one.
 function applyYear(y,stillWanted){
+  if(frame && frame.year!==y)channels.cancelRestore();
   const online=window.ATLAS_ONLINE;
   if (pendingYear?.year===y) {
     pendingYear.stillWanted=stillWanted;
@@ -511,8 +513,11 @@ $('aboutOpen').onclick=about;
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
 $('hitClose').onclick=hideHit;
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>goView(b.dataset.view);
-$('zoomIn').onclick=()=>{hideHit();markView(null);globe.zoomBy(1.45);};$('zoomOut').onclick=()=>{hideHit();markView(null);globe.zoomBy(1/1.45);};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{channels.cancelRestore();goView(b.dataset.view);};
+for(const [button,factor] of [['zoomIn',1.45],['zoomOut',1/1.45]]){
+  $(button).onclick=()=>{channels.cancelRestore();hideHit();markView(null);globe.zoomBy(factor);};
+}
+for(const event of ['pointerdown','wheel','keydown'])$('earth').addEventListener(event,channels.cancelRestore,{passive:true});
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(picked)hideHit();else if(regionPanel.selected||$('regionPanel').classList.contains('openCompact'))regionPanel.close();}if(e.key==='/'){e.preventDefault();openSearch();}});
 $('retryLoad').textContent='重试地形';
 $('retryLoad').style.pointerEvents='auto';

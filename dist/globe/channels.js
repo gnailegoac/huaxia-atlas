@@ -16,7 +16,7 @@
     return element;
   }
   window.createAtlasChannels = ({params,applyYear,focusLocation,showPanel,refreshPanel,setMarkers,updateLink}) => {
-    const {tracks,byId,byYear,byChronicle,trackById} = window.ATLAS_CHANNELS;
+    let catalog = window.ATLAS_CHANNELS;
     const enabled = new Set((params.get('channels') || '').split(',').filter(k => Object.hasOwn(names,k)));
     const content = document.getElementById('channelContent');
     const panel = document.getElementById('regionPanel');
@@ -25,9 +25,49 @@
     const toggles = document.querySelectorAll('.channelBar [data-channel]');
     const tabs = document.querySelectorAll('#channelIndexTabs [data-index-kind]');
     let year, selected, route, request = 0, indexKind = 'war';
+    let loading, loadFailed = false;
+    let linkedNode = enabled.size ? params.get('node') : null;
+    const linkedTrack = params.get('track');
+
+    function cancelRestore() {
+      if (!linkedNode) return;
+      linkedNode = null;
+      updateLink();
+    }
+
+    function restoreNode() {
+      if (!linkedNode) return;
+      const node = catalog.byId.get(linkedNode);
+      linkedNode = null;
+      if (node && node.year === year && visibleTracks(node).length) {
+        openNode(node,chooseRoute(node,catalog.trackById.get(linkedTrack)));
+      } else updateLink();
+    }
+    function loadCatalog() {
+      if (catalog || loading) return;
+      loadFailed = false;
+      loading = window.ATLAS_ONLINE.loadChannels().then(()=>{
+        catalog = window.ATLAS_CHANNELS;
+      },()=>{loadFailed = true;}).finally(()=>{
+        loading = null;
+        draw();
+        if (enabled.size) refreshPanel();
+        if (modal.open) indexList(indexKind);
+        if (catalog && linkedNode) restoreNode();
+      });
+    }
+    function showLoadState(parent) {
+      const status = el('p','channelEmpty',loadFailed ? '频道资料下载中断。' : '正在载入频道资料…');
+      status.setAttribute('role','status');
+      parent.append(status);
+      if (loadFailed) parent.append(action('重新载入','channelBack',()=>{
+        loadCatalog(); draw();
+        if (modal.open) indexList(indexKind);
+      }),action('刷新地图','channelBack',()=>location.reload()));
+    }
 
     const visibleTracks = node => node.tracks.filter(track => enabled.has(track.kind));
-    const yearNodes = y => (byYear.get(y) || []).filter(node => visibleTracks(node).length);
+    const yearNodes = y => (catalog?.byYear.get(y) || []).filter(node => visibleTracks(node).length);
     function nodeLabel(node) {
       const visible = visibleTracks(node);
       const people = visible.filter(track => track.kind === 'person');
@@ -81,7 +121,7 @@
         return;
       }
       content.append(el('p','channelEmpty','本年尚无已收录的'+[...enabled].map(k=>names[k]).join('或')+'节点。'));
-      const years = [...byYear.keys()].filter(y => yearNodes(y).length).sort((a,b)=>a-b);
+      const years = [...catalog.byYear.keys()].filter(y => yearNodes(y).length).sort((a,b)=>a-b);
       const near = [years.filter(y => y < year).pop(),years.find(y => y > year)];
       const nav = el('div','channelNearby');
       for (const y of near) if (y !== undefined) {
@@ -150,7 +190,8 @@
       content.hidden = !enabled.size;
       panel.classList.toggle('channelFocused',!!selected);
       if (enabled.size) {
-        if (selected) drawDetail();
+        if (!catalog) showLoadState(content);
+        else if (selected) drawDetail();
         else drawAnnual(nodes);
       }
       const labels = new Map();
@@ -162,6 +203,7 @@
     }
     function clearSelection() {
       ++request;
+      cancelRestore();
       if (!selected) return;
       selected = null; route = null;
       draw(); updateLink();
@@ -170,7 +212,8 @@
       indexKind = kind;
       for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.indexKind === kind));
       indexBody.replaceChildren();
-      for (const track of tracks.filter(t=>t.kind === kind).sort((a,b)=>a.nodes[0].year-b.nodes[0].year)) {
+      if (!catalog) { showLoadState(indexBody); return; }
+      for (const track of catalog.tracks.filter(t=>t.kind === kind).sort((a,b)=>a.nodes[0].year-b.nodes[0].year)) {
         const first = track.nodes[0], last = track.nodes[track.nodes.length-1];
         const range = first.year === last.year ? (track.nodes.every(n=>n.approximate)?'约':'')+date(first.year) : nodeDate(first)+' – '+nodeDate(last);
         const row = action('','channelRow indexTrack',()=>indexNodes(track));
@@ -192,13 +235,16 @@
     }
     for (const tab of tabs) tab.onclick = ()=>indexList(tab.dataset.indexKind);
     document.getElementById('channelsOpen').onclick = ()=>{
+      loadCatalog();
       indexList(enabled.size === 1 ? [...enabled][0] : indexKind);
       modal.showModal(); document.getElementById('channelTitle').focus();
     };
     for (const toggle of toggles) toggle.onclick = ()=>{
       ++request;
+      linkedNode = null;
       const kind = toggle.dataset.channel;
       if (enabled.has(kind)) enabled.delete(kind); else enabled.add(kind);
+      if (enabled.size) loadCatalog();
       if (selected) {
         route = chooseRoute(selected,route);
         if (!route) selected = null;
@@ -208,20 +254,20 @@
     return {
       get enabled(){ return enabled.size > 0; },
       get selected(){ return selected; },
-      represents(event){const node = byChronicle.get(event); return !!node && !!visibleTracks(node).length;},
-      pick(marker){const node=byId.get(marker.id); if(node)openNode(node,chooseRoute(node,route));},
-      openChronicle(event){const node = byChronicle.get(event); if (node && visibleTracks(node).length) {openNode(node,chooseRoute(node,route));return true;} return false;},
-      clearSelection,
+      represents(event){const node = catalog?.byChronicle.get(event); return !!node && !!visibleTracks(node).length;},
+      pick(marker){const node=catalog?.byId.get(marker.id); if(node)openNode(node,chooseRoute(node,route));},
+      openChronicle(event){const node = catalog?.byChronicle.get(event); if (node && visibleTracks(node).length) {openNode(node,chooseRoute(node,route));return true;} return false;},
+      clearSelection, cancelRestore,
       setYear(value){year=value; selected=null; route=null; draw();},
       restore(){
-        const node=byId.get(params.get('node')), track=trackById.get(params.get('track'));
-        if (node && node.year === year && visibleTracks(node).length) openNode(node,chooseRoute(node,track));
+        if (catalog) restoreNode();
+        else if (enabled.size) loadCatalog();
       },
       writeParams(search){
         if (enabled.size) search.set('channels',[...enabled].sort().join(','));
         else search.delete('channels');
         if (selected) {search.set('node',selected.id); search.set('track',route.id);}
-        else {search.delete('node'); search.delete('track');}
+        else if (!linkedNode) {search.delete('node'); search.delete('track');}
       },
     };
   };

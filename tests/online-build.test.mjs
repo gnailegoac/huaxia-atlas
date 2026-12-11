@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 import { gzipSync } from 'node:zlib';
 import { buildOnline } from '../tools/build-online.mjs';
 
-test('a cold link preloads only the app and its date, with terrain and renderer already in the page', t=>{
+test('cold links request channel data only for enabled channels or after first use', async t=>{
   const dir=mkdtempSync(path.join(tmpdir(),'yushi-online-test-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   buildOnline(dir);
@@ -16,21 +16,41 @@ test('a cold link preloads only the app and its date, with terrain and renderer 
   assert.match(html,/id="terrainPreview"[^>]+src="data:image\/webp;base64,/);
   assert.match(html,/window\.createAtlasGlobe=createAtlasGlobe/);
   const head=html.match(/<script>(window\.ATLAS_ASSETS=[\s\S]*?)<\/script>/)[1];
-  for (const year of [-1700000,-104,250,1644]) {
-    const requests=[];
+  function open(search) {
+    const requests=[], scripts=[];
     const window={};
-    runInNewContext(head,{window,URLSearchParams,location:{search:'?year='+year},document:{
-      createElement:()=>({}),head:{append:el=>requests.push(el.href.slice('./boot/'.length))},
+    runInNewContext(head,{window,URLSearchParams,location:{search},document:{
+      createElement:()=>({remove(){}}),head:{append:el=>el.src ? scripts.push(el) : requests.push(el.href.slice('./boot/'.length))},
     }});
+    return {window,requests,scripts};
+  }
+  for (const year of [-1700000,-104,250,1644]) {
+    const {window,requests}=open('?year='+year);
     const manifest=window.ATLAS_ASSETS;
     const files=manifest.ranges.find(([from,to])=>from<=year && year<=to)?.[2]||[];
     assert.deepEqual(requests,[manifest.app,...files]);
     assert.equal(window.ATLAS_ONLINE.hasYear(year),year===-1700000);
     assert.ok(!Object.hasOwn(manifest, 'elevation'));
     assert.ok(!readAsset(manifest.app).includes('window.globeElevation'));
+    assert.ok(!readAsset(manifest.app).includes('window.ATLAS_PERSON_TRACKS ='));
     // A return to multi-megabyte first opens is a regression even if the
     // annual lookups and static-site build still pass their functional tests.
     const bytes=gzipSync(html).length+requests.reduce((n,file)=>n+gzipSync(readAsset(file)).length,0);
-    assert.ok(bytes<1024*1024,year+' requires '+bytes+' gzip bytes before a territory can be selected');
+    assert.ok(bytes<800*1024,year+' requires '+bytes+' gzip bytes before a territory can be selected');
   }
+  for (const kinds of ['war','person','war,person','other']) {
+    const {window,requests}=open('?year=250&channels='+kinds);
+    assert.equal(requests.includes(window.ATLAS_ASSETS.channels),kinds!=='other');
+  }
+  const {window,scripts}=open('');
+  const load=window.ATLAS_ONLINE.loadChannels;
+  const request=load();
+  assert.equal(load(),request);
+  assert.equal(scripts.length,1);
+  assert.equal(scripts[0].src,'./boot/'+window.ATLAS_ASSETS.channels);
+  scripts[0].onerror(); await Promise.resolve();
+  assert.match(scripts[1].src,/\?retry=/);
+  scripts[1].onerror(); await assert.rejects(request);
+  const retry=load(); scripts[2].onload(); await retry;
+  assert.equal(load(),retry);
 });
