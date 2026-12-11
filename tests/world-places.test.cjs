@@ -62,16 +62,27 @@ test('Pleiades periods cite the name itself and select at most one historical fo
   }
 });
 
-test('European map labels and modern locations display in Chinese', () => {
-  const europe = placesAt.all.filter(p => p.zone === 'europe'
-    || (p.lon >= -30 && p.lon <= 63 && p.lat >= 34 && p.lat <= 74));
-  assert.ok(europe.length > 700);
-  for (const place of europe) {
-    for (const label of [place.name, place.modern].filter(Boolean)) {
-      assert.match(label, /\p{Script=Han}/u, place.sourceUrl);
-      assert.doesNotMatch(label, /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u, label);
+test('every dated place name and modern location displays in Chinese', () => {
+  function check(name, modern, source) {
+    for (const label of [name, modern].filter(Boolean)) {
+      assert.match(label, /\p{Script=Han}/u, source);
+      assert.doesNotMatch(label.replace(/\p{Script=Han}/gu, ''), /\p{L}/u, source + ' ' + label);
     }
   }
+  // Include source rows superseded by curated cities as well as labels shown on the map.
+  for (const row of window.PLEIADES_PLACE_ROWS) check(row[2], row[3], row[7] + '/' + row[8]);
+  for (const place of placesAt.all) check(place.name, place.modern, place.sourceUrl);
+});
+
+test('non-European places keep their dated names and original searchable spellings', () => {
+  assert.equal(lookup(200,'Prophthasía').name, '普罗普塔西亚');
+  assert.equal(lookup(301,'Propasta').name, '普罗帕斯塔');
+  const bakare = lookup(200,'Bakare');
+  assert.equal(bakare.name, '巴卡雷');
+  assert.equal(bakare.modern, '普拉卡德');
+  for (const spelling of ['Pirakkād','Purakkaadu','Purakkad']) assert.equal(lookup(200,spelling), bakare);
+  assert.equal(lookup(200,'Omboi').name, '翁博伊');
+  assert.equal(lookup(301,'Ambos').name, '安博斯');
 });
 
 test('translated names follow dated sources and keep historical and modern spellings searchable', () => {

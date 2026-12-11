@@ -9,6 +9,7 @@ import csv
 import gzip
 import hashlib
 import json
+import re
 import struct
 import tempfile
 import urllib.parse
@@ -78,14 +79,38 @@ RIVER_NAMES = {
     "Mekong":"湄公河","Ayeyarwady":"伊洛瓦底江","Irrawaddy Delta":"伊洛瓦底江三角洲水道",
     "Salween":"萨尔温江","Murray":"墨累河","Darling":"达令河","Barwon":"巴尔旺河","Tongariro":"汤加里罗河",
     "Fly":"弗莱河","Sepik":"塞皮克河","Waikato":"怀卡托河","Clutha":"克卢萨河","Burdekin":"伯德金河",
+    "Shishhid Gol":"希什格德河","Nmai":"恩梅开江","Kyzyl-Khem":"克孜勒赫姆河","Malyy Yenisey":"小叶尼塞河",
+    "Verkhniy Yenisey":"叶尼塞河上游","Bykovskaya Protoka":"贝科夫汊道","Olenekskaya Protoka":"奥列尼奥克汊道",
+    "Ideriyn":"伊德尔河","Hailar":"海拉尔河","Argun’":"额尔古纳河","Dumaresq":"杜马雷斯克河",
+    "Paranaíba":"巴拉那伊巴河","La Grande":"拉格朗德河","Indaiá":"因达亚河","Neuquén":"内乌肯河",
+    "Braco Menor":"贾瓦埃斯河","Teslin":"特斯林河","Grande":"格兰德河",
+}
+# Include these smaller-scale Natural Earth rivers independently of the name table.
+# In particular, Grande (77, Bolivia) and Grande (164, Brazil) have different ranks.
+EXTRA_RIVER_IDS = {
+    28,155,156,160,163,165,166,168,169,170,173,178,179,183,187,192,199,219,
+    222,255,274,277,279,293,302,307,335,373,389,487,601,746,776,785,2006,178000,
 }
 MAJOR_RIVERS = set("尼罗河 刚果河 尼日尔河 赞比西河 亚马孙河 巴拉那河 密西西比河 密苏里河 麦肯齐河 多瑙河 莱茵河 伏尔加河 勒拿河 鄂毕河 叶尼塞河 幼发拉底河 底格里斯河 恒河 印度河 湄公河 墨累河".split())
 TERRAIN_TYPES = {
     "Range/mtn":"山脉","Plateau":"高原","Plain":"平原","Desert":"沙漠","Basin":"盆地","Valley":"谷地",
     "Delta":"三角洲","Lowland":"低地","Wetlands":"湿地","Tundra":"苔原","Gorge":"峡谷","Depression":"洼地","Foothills":"山麓",
 }
+# The Xinjiang gazetteer identifies 婆罗科努山 at this location:
+# https://meta.librarydata.cn/metainfo?metaID=320036020210000259
+# Dome Argus and Dome Charlie are the full names in the Antarctic gazetteer:
+# https://data.aad.gov.au/aadc/gaz/display_name.cfm?gaz_id=410
+# https://data.aad.gov.au/aadc/gaz/display_name.cfm?gaz_id=123479
 TERRAIN_NAMES = {"ANDES":"安第斯山脉","ROCKY MOUNTAINS":"落基山脉","AMAZON BASIN":"亚马孙盆地",
-                 "ALPS":"阿尔卑斯山脉","GOBI DESERT":"戈壁沙漠","GREAT PLAINS":"北美大平原"}
+                 "ALPS":"阿尔卑斯山脉","GOBI DESERT":"戈壁沙漠","GREAT PLAINS":"北美大平原",
+                 "BOROHORO MTS.":"婆罗科努山","DOME A (ARGUS)":"阿尔戈斯冰穹","DOME C (CHARLIE)":"查理冰穹"}
+
+
+def chinese_name(value, original):
+    name = convert(value or "", "zh-cn").replace("-", "—")
+    if not re.search(r"[\u3400-\u9fff]", name) or not re.fullmatch(r"[\u3400-\u9fff·（）— ]+", name):
+        raise ValueError(f"Missing Chinese physical name for {original!r}: {name!r}")
+    return name
 
 
 def source(cache, name):
@@ -126,9 +151,13 @@ def rivers(features):
         rank = p["scalerank"]
         if not raw or p["rivernum"] in EAST_ASIA_RIVERS or p["featurecla"] != "River":
             continue
-        if rank > 4 and raw not in RIVER_NAMES:
+        if rank > 4 and p["rivernum"] not in EXTRA_RIVER_IDS:
             continue
-        name = RIVER_NAMES.get(raw, raw)
+        # The upstream "Weir" line follows the NSW/Queensland border through Bonshaw.
+        # https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0004/835204/dumaresq-river-bonshaw-weir-closed-waters.pdf
+        if p["rivernum"] == 76 and raw == "Weir":
+            raw = "Dumaresq"
+        name = chinese_name(RIVER_NAMES.get(raw) or p.get("name_zh"), raw)
         aliases = {"aliases":[raw]} if raw != name else {}
         main = name in MAJOR_RIVERS
         zoom = 0 if main else 1.65 if rank <= 3 else 2.8
@@ -137,8 +166,8 @@ def rivers(features):
             continue
         out.append(feature(g, name=name, minZoom=zoom, hierarchy=1 if main else 2, rank=rank, **aliases))
         # Label the main segment once, at an actual point on its course.
-        # Waal in the Netherlands and Vaal in South Africa share a Chinese name.
-        label_key = raw if raw in ("Waal", "Vaal") else name
+        # Distinct rivers in different countries can share a Chinese name.
+        label_key = raw if raw in ("Waal", "Vaal", "Rio Grande", "Grande") else name
         line = max(getattr(g, "geoms", [g]), key=lambda line:line.length)
         if line.length > longest[label_key]:
             labels[label_key] = label(name, line.interpolate(.5, normalized=True), "河流", max(1.45,zoom), 87 if main else 57)
@@ -153,8 +182,10 @@ def lakes(features):
         p = f["properties"]
         if p["featurecla"] not in ("Lake", "Alkaline Lake") or p["scalerank"] > 4:
             continue
-        name = convert(p.get("name_zh") or p.get("name_en") or p.get("name") or "", "zh-cn")
-        if not name or name in EAST_ASIA_LAKES:
+        if not any(p.get(key) for key in ("name_zh", "name_en", "name")):
+            continue
+        name = chinese_name(p.get("name_zh"), p.get("name_en") or p.get("name"))
+        if name in EAST_ASIA_LAKES:
             continue
         g = shape(f["geometry"]).simplify(.025)
         if g.is_empty:
@@ -173,7 +204,7 @@ def terrain(features):
         key, rank, kind = p["NAME"].upper(), p["SCALERANK"], p["FEATURECLA"]
         if key in EAST_ASIA_TERRAIN or kind not in TERRAIN_TYPES or rank > 4:
             continue
-        name = TERRAIN_NAMES.get(key) or convert(p.get("NAME_ZH") or p.get("NAME_EN") or p["NAME"], "zh-cn")
+        name = chinese_name(TERRAIN_NAMES.get(key) or p.get("NAME_ZH"), key)
         g = shape(f["geometry"])
         part = max(getattr(g, "geoms", [g]), key=lambda poly:poly.area)
         if name not in labels or labels[name][0] < part.area:

@@ -65,6 +65,12 @@ def inside(x, y, ring):
     return hit
 
 
+def chinese_label(text):
+    return bool(re.search(r'[\u3400-\u9fff]', text)) and all(
+        not char.isalpha() or '\u3400' <= char <= '\u9fff' for char in text
+    )
+
+
 def apply_chinese_names(rows):
     # Key the Chinese form to the dated name, not to the site or its modern town.
     path = ROOT/'tools/pleiades-zh-names.tsv'
@@ -79,12 +85,12 @@ def apply_chinese_names(rows):
     for row in rows:
         key = (row[7], row[8])
         if key not in translations:
-            if row[6]=='europe' or (-30<=row[4]<=63 and 34<=row[5]<=74):
-                raise ValueError(f'Missing European display name: {key} {row[2]}')
-            continue
+            raise ValueError(f'Missing Chinese display name: {key} {row[2]}')
         original, chinese = translations[key]
-        if original!=row[2] or not re.search(r'[\u3400-\u9fff]', chinese):
+        if original != row[2] or not chinese_label(chinese):
             raise ValueError(f'Invalid Chinese mapping for {key}: {original}, {chinese}')
+        if row[3] and not chinese_label(row[3]):
+            raise ValueError(f'Missing Chinese modern location for {key}: {row[3]}')
         row[2] = chinese
         row[9] = list(dict.fromkeys([original, *row[9]]))
         used.add(key)
