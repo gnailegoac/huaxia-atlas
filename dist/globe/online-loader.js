@@ -11,6 +11,8 @@
     return y>=1645 ? [...files,modernPlaces] : files;
   }
   const loads=new Map(), complete=new Set(), failed=new Set();
+  const ready=Promise.resolve();
+  let foreground=0, activePack=null;
   const url=file=>'./boot/'+file;
   const wantsChannels=(params.get('channels')||'').split(',').some(kind=>kind==='war' || kind==='person');
   const initialFiles=[app,...filesFor(year)];
@@ -33,21 +35,50 @@
   }
   function load(file,background=false) {
     let entry=loads.get(file);
+    if(complete.has(file))return entry?.promise||ready;
+    if(activePack?.provides.includes(file)){
+      const pack=activePack;
+      if(background)return pack.promise;
+      const script=loads.get(pack.file)?.script;
+      if(script)script.fetchPriority='auto';
+      return pack.promise.catch(()=>load(file));
+    }
     if (!entry) {
       entry={background};
+      if(!background)foreground++;
       entry.promise=download(file,failed.has(file),entry).catch(error=>{
         if (entry.background) throw error;
         return download(file,true,entry);
       }).then(
         ()=>{complete.add(file);},
         error=>{failed.add(file);loads.delete(file);throw error;}
-      );
+      ).finally(()=>{
+        if(!entry.background)foreground--;
+        entry.script.remove();
+        entry.script=null;
+      });
       loads.set(file,entry);
     } else if (!background && entry.background) {
       entry.background=false;
+      foreground++;
       entry.script.fetchPriority='auto';
     }
     return entry.promise;
+  }
+  function warmGroup(file,provides){
+    if(!provides.length)return load(file,true);
+    if(provides.every(name=>complete.has(name)))return ready;
+    const pack={file,provides};
+    pack.promise=load(file,true).then(()=>{
+      for(const name of provides)complete.add(name);
+    }).finally(()=>{activePack=null;});
+    activePack=pack;
+    return pack.promise;
+  }
+  function backgroundAllowed(){
+    const nav=window.navigator, connection=nav?.connection;
+    return document.visibilityState!=='hidden' && nav?.onLine!==false &&
+      !connection?.saveData && !['2g','slow-2g'].includes(connection?.effectiveType);
   }
   let warmTicket=0, warmTimer, warming=false;
   function stopWarmup() {
@@ -56,17 +87,16 @@
   }
   function warmAdjacent(y,direction) {
     stopWarmup();
-    const connection=window.navigator?.connection;
-    if (warming || connection?.saveData || ['2g','slow-2g'].includes(connection?.effectiveType) || Math.abs(direction)!==1) return;
+    if (warming || !backgroundAllowed() || Math.abs(direction)!==1) return;
     const range=ranges.find(([from,to])=>from<=y && y<=to);
     if (!range) return;
     const edge=range[direction>0 ? 1 : 0];
     if (Math.abs(edge-y)>2) return;
-    const files=filesFor(edge+direction || direction).filter(file=>!loads.has(file));
+    const files=filesFor(edge+direction || direction).filter(file=>!loads.has(file)&&!complete.has(file));
     if (!files.length || edge+direction>ranges.at(-1)[1]) return;
     const ticket=warmTicket;
     function run() {
-      if (ticket!==warmTicket || document.visibilityState==='hidden') return;
+      if (ticket!==warmTicket || !backgroundAllowed()) return;
       warming=true;
       Promise.allSettled(files.map(file=>load(file,true))).then(()=>{warming=false;});
     }
@@ -75,8 +105,46 @@
       else run();
     },120);
   }
+  let interactive=false, terrainReady=false, scheduled=false, finished=false;
+  let quietUntil=0, planRetry=5000, reading;
+  function scheduleWarmup(delay=1500){
+    if(!interactive || !terrainReady || finished || scheduled || !backgroundAllowed())return;
+    scheduled=true;
+    async function run(){
+      if(!backgroundAllowed()){scheduled=false;return;}
+      let wait=350;
+      if(foreground || warming || Date.now()<quietUntil){
+        wait=Math.max(500,quietUntil-Date.now());
+      }else{
+        try{
+          if(online.nextWarmGroup)wait=await online.nextWarmGroup();
+          else await load(window.ATLAS_ASSETS.warmup,true);
+        }catch{
+          // Even the optional plan can fail to download on a flaky connection.
+          wait=planRetry;
+          planRetry=Math.min(300000,planRetry*2);
+        }
+      }
+      scheduled=false;
+      if(wait===null){
+        finished=true;
+        reading.abort();
+        online.nextWarmGroup=null;
+      }else scheduleWarmup(wait);
+    }
+    setTimeout(()=>{
+      if(window.requestIdleCallback)window.requestIdleCallback(run,{timeout:1200});
+      else run();
+    },delay);
+  }
+  function terrainSettled(){
+    if(terrainReady)return;
+    terrainReady=true;
+    scheduleWarmup();
+  }
   const online=window.ATLAS_ONLINE={
     year,
+    warmGroup, hasFile:file=>complete.has(file),
     hasYear:y=>filesFor(y).every(file=>complete.has(file)),
     loadYear(y) {stopWarmup();return Promise.all(filesFor(y).map(file=>load(file)));},
     warmAdjacent,
@@ -99,7 +167,7 @@
         previewTexture:$('terrainPreview'),deferTextureUpgrades:true,
         texture:'./assets/geo/globe/earth.webp',detailTexture:'./assets/geo/globe/earth-asia.webp',
         avifTextures:{world:'./assets/geo/globe/earth.avif',detail:'./assets/geo/globe/earth-asia.avif'},
-        detailBounds:[75,15,135,55],
+        detailBounds:[75,15,135,55],onTerrainSettled:terrainSettled,
         onMove(view) {
           if (!view.ready) return;
           box.style.top='auto';box.style.bottom='8px';box.style.transform='translateX(-50%)';
@@ -126,6 +194,18 @@
         online.startInterface();
         controls.forEach(el=>{el.inert=false;});
         requestAnimationFrame(()=>requestAnimationFrame(()=>globe.startTextureUpgrades()));
+        interactive=true;
+        const wake=()=>scheduleWarmup();
+        reading=new AbortController();
+        const options={signal:reading.signal,passive:true,capture:true};
+        window.addEventListener('online',wake,options);
+        document.addEventListener('visibilitychange',wake,options);
+        window.navigator?.connection?.addEventListener?.('change',wake,options);
+        const activity=()=>{quietUntil=Date.now()+650;};
+        for(const event of ['pointerdown','wheel','keydown'])
+          document.addEventListener(event,activity,options);
+        document.addEventListener('pointermove',e=>{if(e.buttons)activity();},options);
+        scheduleWarmup();
       }
       activate();
     }

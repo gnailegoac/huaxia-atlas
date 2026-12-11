@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildBoundaryBuckets } from './build-boundary-buckets.mjs';
+import { buildYearWarmupPlan } from './build-year-warmup.mjs';
 import { packHydro } from './pack-hydro.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -44,6 +45,8 @@ export function buildOnline(outputDir) {
   manifest.app=bundle('atlas',app);
   manifest.channels=bundle('channels',channels);
   manifest.modernPlaces=bundle('modern-places',places);
+  const warmup=buildYearWarmupPlan(dir,manifest,source=>bundle('year-batch',[source]));
+  manifest.warmup=bundle('year-warmup',[read('globe/year-warmup.js'),'window.startAtlasYearWarmup('+JSON.stringify(warmup)+');']);
   let css='';
   html=html.replace(/<link rel="stylesheet" href="\.\/(globe\/[^"?]+)(?:\?[^"]*)?">\n?/g,(_,file)=>{
     css+=read(file).replaceAll('url("../assets/','url("./assets/')+'\n';

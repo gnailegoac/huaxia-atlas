@@ -6,7 +6,9 @@
 
 [公元 250 年的地中海](https://gnailegoac.github.io/yushi-atlas/?year=250&view=europe) · [1500 年的美洲](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=northamerica) · [1500 年的太平洋](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=oceania) · [1949 年的中华地区](https://gnailegoac.github.io/yushi-atlas/?year=1949&view=china) · [1991 年的欧洲](https://gnailegoac.github.io/yushi-atlas/?year=1991&view=europe) · [2000 年的世界](https://gnailegoac.github.io/yushi-atlas/?year=2000)
 
-基础地形随首页加载，可先旋转地球。地图按所选年份下载对应的疆域，同一时段的数据可重复使用。高清地形随后在后台加载。「制图说明」中的「下载离线地图」可保存完整的 HTML 文件，断网也能切换年份、查看疆域和地名。
+基础地形随首页加载，可先旋转地球。首次打开只请求所选年份需要的疆域和地名。地图可用、当前视角的高清地形加载结束后，页面会趁空闲先备好 1991 年，再分批补齐其他年份。准备好的年份在本次浏览中可以直接切换。用户主动切年时优先下载所需数据。页面隐藏、断网或浏览器报告省流量模式、2G 网络时，暂停新的后台下载。
+
+「制图说明」中的「下载离线地图」可保存完整的 HTML 文件，以后断网打开也能切换年份、查看疆域和地名。
 
 ## 怎样读图
 

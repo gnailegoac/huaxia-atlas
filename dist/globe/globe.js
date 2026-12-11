@@ -163,6 +163,7 @@
   function createAtlasGlobe(options) {
     const {canvas,overlay}=options;
     let {onMove=noop,onPick=noop}=options;
+    let onTerrainSettled=options.onTerrainSettled;
     const home=options.home||[50,29,1];
     const view={lon:home[0],lat:home[1],zoom:home[2],width:1,height:1,cx:.5,cy:.5,radius:.46,ready:false,detailReady:false};
     const layers={regions:true,places:true,rivers:true,terrain:true};
@@ -561,6 +562,11 @@
       if(view.ready&&upgradesEnabled&&!busy){
         startTexture('world');
         scheduleDetail();
+        if(onTerrainSettled && (requests.world==='done'||requests.world==='failed') &&
+          (requests.detail==='done'||requests.detail==='failed'||!detailInView())){
+          onTerrainSettled();
+          onTerrainSettled=null;
+        }
       }
     }
     function queue(move=false,base=false){
