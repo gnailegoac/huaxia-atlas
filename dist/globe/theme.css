@@ -182,7 +182,7 @@ dialog input::placeholder {color:#abb5a6;}
   color:#f2e3c4;background:var(--button-surface);border-color:#566454;border-bottom-color:#263427;box-shadow:var(--button-shadow);
 }
 #timeGroups button:hover {color:var(--accent);}
-#timeGroups[hidden] {display:none;}
+#timeGroups.eventAreas {grid-template-columns:repeat(6,minmax(0,1fr));}
 #timeList {min-height:0;overflow:auto;overscroll-behavior:contain;}
 .milestoneRow {
   width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 15px;
@@ -195,6 +195,7 @@ dialog input::placeholder {color:#abb5a6;}
 .milestoneDate small {font-size:10px;line-height:1.4;color:#b9b9a5;}
 .milestoneRow.eventYear .milestoneDate,.milestoneRow.eventYear .milestoneDate small {color:var(--event-gold);}
 .milestoneDate b {font:450 25px/1.01 var(--num);letter-spacing:-.035em;font-variant-numeric:tabular-nums;}
+.milestoneDate b.longYear {font-size:18px;white-space:nowrap;}
 .milestoneCopy strong {font-size:15px;font-weight:550;color:#eee9d8;line-height:1.6;letter-spacing:.035em;}
 .milestoneCopy span {font-size:12px;color:#b4bfb1;line-height:1.6;}
 .milestoneCopy small {margin-top:3px;color:var(--muted);font-size:11px;line-height:1.5;}
@@ -213,6 +214,7 @@ dialog input::placeholder {color:#abb5a6;}
   .identity strong {font-size:21px;}.mast nav {gap:2px;}.mast nav button {padding:8px;}
   .milestoneRow {grid-template-columns:48px minmax(0,1fr) 11px;gap:10px;padding:9px 2px;}
   .milestoneDate b {font-size:23px;}.milestoneCopy strong {font-size:14px;}
+  .milestoneDate b.longYear {font-size:15px;}
   .milestoneHeader {margin-top:15px;}.milestoneCopy span {font-size:11px;}
 }
 @media(max-width:390px) {

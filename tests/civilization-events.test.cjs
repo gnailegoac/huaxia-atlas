@@ -65,3 +65,20 @@ test('same-year events retain distinct places and only supported year-end territ
   assert.deepEqual(atYear(1453)[0].regions, ['奥斯曼帝国']);
   assert.deepEqual(atYear(1521)[0].regions, ['西班牙帝国']);
 });
+
+test('deep prehistory and the closing year are reachable, including sites without a polity', () => {
+  const stoneTools = atYear(firstYear).find(event => event.title.includes('奥杜威'));
+  assert.equal(stoneTools.area, 'africa');
+  assert.deepEqual(stoneTools.regions, []);
+  assert.match(stoneTools.dateNote, /170万年/);
+  assert.ok(atYear(lastYear).some(event => event.title.includes('北京')));
+});
+
+test('independent works in 1543 keep their own sources and contemporary territories', () => {
+  const astronomy = atYear(1543).find(event => event.title.includes('天体运行论'));
+  const anatomy = atYear(1543).find(event => event.title.includes('人体的构造'));
+  assert.deepEqual(astronomy.regions, ['雅盖洛王朝']);
+  assert.deepEqual(anatomy.regions, ['威尼斯共和国']);
+  assert.notEqual(astronomy.sourceUrl, anatomy.sourceUrl);
+  assert.notDeepEqual(astronomy.location, anatomy.location);
+});

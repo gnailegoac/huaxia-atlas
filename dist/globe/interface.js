@@ -213,6 +213,13 @@ for(const [key,icon,text] of [['regions','region','历史疆域'],['places','pla
 addEventListener('resize',()=>{if(picked)positionHit();});
 $('mobileSettings').onclick=()=>$('layersDialog').showModal();
 const localMilestones=window.ATLAS_MILESTONES;
+const eventAreas={
+  '亚洲':['china','eastasia','southasia','centralasia','westasia','yellow','sichuan'],
+  '非洲':['africa','nile'],
+  '欧洲':['europe'],
+  '美洲':['northamerica','southamerica','andes'],
+  '大洋洲':['oceania'],
+};
 let milestones=worldMilestones;
 function renderYearList(group){
   for(const button of $('timeGroups').children){
@@ -221,7 +228,11 @@ function renderYearList(group){
   const list=$('timeList');
   list.replaceChildren();
   const eventsView=milestones===civilization.all;
-  for(const milestone of milestones.filter(item=>eventsView || item.group===group)){
+  const visible=milestones.filter(item=>{
+    if(!eventsView)return item.group===group;
+    return group==='全部' || eventAreas[group].includes(item.area);
+  });
+  for(const milestone of visible){
     const row=btn();
     row.type='button';
     row.className='milestoneRow';
@@ -231,7 +242,10 @@ function renderYearList(group){
     const date=addLine(row,'span','');
     date.className='milestoneDate';
     addLine(date,'small',(milestone.dateNote?'约':'')+(milestone.year<0?'公元前':'公元'));
-    addLine(date,'b',String(Math.abs(milestone.year)));
+    const magnitude=Math.abs(milestone.year);
+    const dateLabel=magnitude>=10000 && magnitude%100===0 ? magnitude/10000+'万' : String(magnitude);
+    const number=addLine(date,'b',dateLabel);
+    if(dateLabel.endsWith('万') || dateLabel.length>4)number.className='longYear';
     const copy=addLine(row,'span','');
     copy.className='milestoneCopy';
     addLine(copy,'strong',milestone.title);
@@ -257,16 +271,18 @@ function renderYearList(group){
 function timeGroups(scope){
   milestones=scope==='events'?civilization.all:scope==='china'?localMilestones:worldMilestones;
   for(const button of $('timeScope').children)button.setAttribute('aria-pressed',String(button.dataset.scope===scope));
-  $('timeGroups').replaceChildren();
-  $('timeGroups').hidden=scope==='events';
-  if(scope==='events'){renderYearList();return;}
-  for(const group of new Set(milestones.map(item=>item.group))){
-  const button=btn();
-  button.type='button';button.textContent=group;button.dataset.group=group;
-  button.setAttribute('aria-controls','timeList');
-  button.onclick=()=>renderYearList(group);
-  $('timeGroups').append(button);
+  const groups=$('timeGroups');
+  groups.replaceChildren();
+  groups.classList.toggle('eventAreas',scope==='events');
+  const names=scope==='events'?['全部',...Object.keys(eventAreas)]:new Set(milestones.map(item=>item.group));
+  for(const group of names){
+    const button=btn();
+    button.type='button';button.textContent=group;button.dataset.group=group;
+    button.setAttribute('aria-controls','timeList');
+    button.onclick=()=>renderYearList(group);
+    groups.append(button);
   }
+  if(scope==='events'){renderYearList('全部');return;}
   const recent=milestones.filter(item=>item.year<=frame.year).at(-1)||milestones[0];
   const era=eras.find(item=>item.id===frame.era);
   renderYearList(scope==='china'&&recent.year!==frame.year ? era?.group||recent.group : recent.group);
