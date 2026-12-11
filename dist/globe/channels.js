@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const names = {war:'战争',person:'人物'};
+  const scopes = {huaxia:'华夏',world:'世界'};
   const date = y => y < 0 ? '前'+Math.abs(y)+'年' : y+'年';
   const nodeDate = node => (node.approximate ? '约' : '')+date(node.year);
   function el(tag,cls,text) {
@@ -24,8 +25,9 @@
     const indexBody = document.getElementById('channelIndexBody');
     const toggles = document.querySelectorAll('.channelBar [data-channel]');
     const tabs = document.querySelectorAll('#channelIndexTabs [data-index-kind]');
-    let year, selected, route, request = 0, indexKind = 'war';
-    let loading, loadFailed = false;
+    const scopeButtons = document.querySelectorAll('#channelIndexScopes [data-index-scope]');
+    let year, selected, route, request = 0, indexKind = 'war', indexScope = 'huaxia';
+    let loading, loadFailed = false, indexFollowsLink = false;
     let linkedNode = enabled.size ? params.get('node') : null;
     const linkedTrack = params.get('track');
 
@@ -92,6 +94,11 @@
         if (track) enabled.add(track.kind);
         selected = node;
         route = chooseRoute(node,track);
+        if (indexFollowsLink && modal.open && route) {
+          indexList(route.kind,route.scope);
+          indexBody.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest'});
+        }
+        indexFollowsLink = false;
         focusLocation(node);
         draw();
         showPanel();
@@ -108,6 +115,7 @@
         openNode(node,track);
       });
       row.dataset.node = node.id;
+      if (index && node === selected && track === route) row.setAttribute('aria-current','true');
       const meta = index ? [nodeDate(node),node.place,track.kind==='war' && node.phase].filter(Boolean).join(' · ') : nodeLabel(node)+' · '+node.place;
       row.append(el('span','channelRowMeta',meta),el('strong','',node.title));
       if (node.chronicle) row.classList.add('hasChronicle');
@@ -208,36 +216,69 @@
       selected = null; route = null;
       draw(); updateLink();
     }
-    function indexList(kind) {
+    function indexList(kind,scope=indexScope) {
       indexKind = kind;
+      indexScope = scope;
       for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.indexKind === kind));
+      const tracks = catalog?.tracks.filter(track=>track.kind === kind);
+      for (const button of scopeButtons) {
+        const region = button.dataset.indexScope;
+        const count = tracks?.filter(track=>track.scope === region).length;
+        button.setAttribute('aria-pressed',String(scope === region));
+        button.setAttribute('aria-label',count === undefined ? scopes[region] : scopes[region]+'，'+count+' 项');
+        button.querySelector('.channelScopeCount').textContent = count ?? '';
+      }
       indexBody.replaceChildren();
+      indexBody.setAttribute('aria-label',scopes[scope]+names[kind]+'目录');
+      indexBody.scrollTop = 0;
       if (!catalog) { showLoadState(indexBody); return; }
-      for (const track of catalog.tracks.filter(t=>t.kind === kind).sort((a,b)=>a.nodes[0].year-b.nodes[0].year)) {
+      const inScope = tracks.filter(track=>track.scope === scope).sort((a,b)=>a.nodes[0].year-b.nodes[0].year);
+      for (const track of inScope) {
         const first = track.nodes[0], last = track.nodes[track.nodes.length-1];
         const range = first.year === last.year ? (track.nodes.every(n=>n.approximate)?'约':'')+date(first.year) : nodeDate(first)+' – '+nodeDate(last);
         const row = action('','channelRow indexTrack',()=>indexNodes(track));
         row.dataset.track=track.id;
+        if (track === route) row.setAttribute('aria-current','true');
         row.append(el('strong','',track.name),el('span','channelRowMeta',range+' · '+track.nodes.length+' 个节点'));
         indexBody.append(row);
       }
-      indexBody.scrollTop = 0;
+      if (!inScope.length) indexBody.append(el('p','channelEmpty','尚未收录'+scopes[scope]+names[kind]+'。'));
     }
     function indexNodes(track) {
       indexBody.replaceChildren();
-      const back = action('‹ 全部'+names[track.kind],'channelBack',()=>{
-        indexList(track.kind);
+      indexBody.setAttribute('aria-label',track.name+'的节点');
+      const back = action('‹ '+scopes[track.scope]+names[track.kind],'channelBack',()=>{
+        indexList(track.kind,track.scope);
         indexBody.querySelector('[data-track="'+track.id+'"]').focus();
       });
       indexBody.append(back,el('h3','channelIndexName',track.name));
       for (const node of track.nodes) indexBody.append(nodeButton(node,track,true));
       indexBody.scrollTop = 0; back.focus({preventScroll:true});
     }
-    for (const tab of tabs) tab.onclick = ()=>indexList(tab.dataset.indexKind);
+    function bindIndexSwitch(buttons,activate) {
+      const select = button=>{indexFollowsLink=false;activate(button);};
+      buttons.forEach((button,index)=>{
+        button.onclick = ()=>select(button);
+        button.onkeydown = event=>{
+          if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+          event.preventDefault();
+          const last = buttons.length-1;
+          const next = event.key==='Home' ? 0 : event.key==='End' ? last :
+            (index+(event.key==='ArrowLeft' ? -1 : 1)+buttons.length)%buttons.length;
+          buttons[next].focus();
+          select(buttons[next]);
+        };
+      });
+    }
+    bindIndexSwitch(tabs,button=>indexList(button.dataset.indexKind));
+    bindIndexSwitch(scopeButtons,button=>indexList(indexKind,button.dataset.indexScope));
     document.getElementById('channelsOpen').onclick = ()=>{
       loadCatalog();
-      indexList(enabled.size === 1 ? [...enabled][0] : indexKind);
+      indexFollowsLink = Boolean(linkedNode && !route);
+      const currentTrack = route || (linkedNode && catalog?.trackById.get(linkedTrack));
+      indexList(currentTrack?.kind || (enabled.size === 1 ? [...enabled][0] : indexKind),currentTrack?.scope || indexScope);
       modal.showModal(); document.getElementById('channelTitle').focus();
+      indexBody.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest'});
     };
     for (const toggle of toggles) toggle.onclick = ()=>{
       ++request;

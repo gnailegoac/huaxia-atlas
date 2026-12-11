@@ -8,7 +8,8 @@
   // just as a campaign and the people present may share one historical occurrence.
   for (const [kind, entries] of groups) {
     for (const entry of entries) {
-      const track = {id:entry.id,name:entry.name,kind,nodes:[]};
+      if (entry.scope !== 'huaxia' && entry.scope !== 'world') throw Error('缺少频道分区：'+entry.id);
+      const track = {id:entry.id,name:entry.name,scope:entry.scope,kind,nodes:[]};
       tracks.push(track);
       trackById.set(track.id,track);
       for (const raw of entry.nodes) {

@@ -4,6 +4,25 @@ const {loadAtlas} = require('../tools/atlas-year-states.cjs');
 const atlas = loadAtlas();
 const {tracks,byYear,byId,byChronicle,trackById} = atlas.ATLAS_CHANNELS;
 
+test('each catalog entry has one editorial section, shared events retain all their routes', () => {
+  for (const kind of ['war','person']) {
+    const entries = tracks.filter(t => t.kind === kind);
+    const huaxia = entries.filter(t => t.scope === 'huaxia');
+    const world = entries.filter(t => t.scope === 'world');
+    assert.ok(huaxia.length && world.length);
+    assert.equal(huaxia.length + world.length, entries.length);
+  }
+  for (const id of ['imjin-war','korean-war','zheng-he','xuanzang','sun-yat-sen','matteo-ricci']) {
+    assert.equal(trackById.get(id).scope,'huaxia',id);
+  }
+  for (const id of ['genpei-war','second-world-war','kukai','chinggis-khan']) {
+    assert.equal(trackById.get(id).scope,'world',id);
+  }
+  const audience = byId.get('chinggis-qiu-chuji');
+  assert.deepEqual(new Set(audience.tracks.map(t=>t.scope)),new Set(['huaxia','world']));
+  assert.equal(byYear.get(audience.year).filter(n=>n===audience).length,1);
+});
+
 test('channel series lead to dated, sourced locations throughout their stated sequence', () => {
   assert.equal(trackById.size,tracks.length);
   for (const track of tracks) {
@@ -68,4 +87,23 @@ test('newer channel routes continue across the former cutoff and reach the final
   assert.equal(genome.year,2000);
   assert.ok(byYear.get(2000).includes(genome));
   assert.deepEqual(genome.location,[-77.036,38.898]);
+});
+
+test('the new Huaxia routes share actual occurrences and retain their overseas stops', () => {
+  for (const [nodeId,owners] of [
+    ['kunyang-23',['xin-han-civil-wars','emperor-guangwu-liu-xiu']],
+    ['taizong-xuanzang-luoyang',['tang-taizong','xuanzang']],
+    ['fort-zeelandia-surrenders',['koxinga-taiwan-campaign','zheng-chenggong']],
+  ]) {
+    const event = byId.get(nodeId);
+    assert.deepEqual(new Set(event.tracks.map(t=>t.id)),new Set(owners));
+    assert.ok(event.tracks.every(t=>t.scope==='huaxia'));
+    assert.equal(byYear.get(event.year).filter(n=>n===event).length,1);
+  }
+  const zhou = trackById.get('zhou-enlai');
+  assert.equal(zhou.scope,'huaxia');
+  assert.deepEqual(zhou.nodes.map(n=>n.year),[1936,1954,1955,1972]);
+  assert.equal(zhou.nodes[1].area,'europe');
+  assert.equal(zhou.nodes[2].chronicle.title,'亚非会议在万隆举行');
+  assert.ok(trackById.get('yijing-buddhist-pilgrim').nodes.some(n=>n.area==='southasia'));
 });

@@ -1,6 +1,59 @@
 // A reference shares the original map node, including its date and location.
 window.ATLAS_PERSON_TRACKS = [
-  {id:'aristotle', name:'亚里士多德', nodes:[
+  {id:'zhou-enlai', name:'周恩来', scope:'huaxia', nodes:[
+    {id:'zhou-xian-talks', year:1936, area:'china', place:'西安 · 张学良公馆', location:[108.962,34.259],
+      title:'周恩来在西安参加三方谈判', detail:'西安事变后，周恩来代表中共，同张学良、杨虎城和南京方面的宋子文、宋美龄谈判。蒋介石随后获释，返回南京。',
+      source:'西安事变纪念馆 · 张学良公馆', sourceUrl:'https://www.xasb.net/index.php?a=index&aid=146&c=View&m=home'},
+    {id:'zhou-geneva-conference', year:1954, area:'europe', place:'日内瓦 · 万国宫', location:[6.141,46.227],
+      title:'周恩来率中国代表团出席日内瓦会议', detail:'他以总理兼外长身份参加有关朝鲜和印度支那的谈判。朝鲜问题未能达成协议，印度支那停战协议于七月达成。',
+      source:'外交部 · 1954年日内瓦会议', sourceUrl:'https://www.mfa.gov.cn/web/ziliao_674904/wjs_674919/2159_674923/200011/t20001107_10251024.shtml'},
+    {id:'zhou-bandung', place:'万隆 · 独立大厦', chronicleTitle:'亚非会议在万隆举行',
+      title:'周恩来在万隆会议提出求同存异', detail:'面对与会国在社会制度和外交立场上的分歧，周恩来主张先围绕共同利益寻求合作。会议最终通过和平共处的十项原则。',
+      source:'外交部 · 周恩来的外交活动', sourceUrl:'https://www.fmprc.gov.cn/web/ziliao_674904/wjrw_674925/2166_674931/200805/t20080509_9880973.shtml'},
+    {id:'zhou-shanghai-communique', year:1972, area:'china', place:'上海 · 锦江饭店', location:[121.459,31.222],
+      title:'周恩来与尼克松结束会谈，中美发表《上海公报》', detail:'尼克松访华的最后一站是上海。公报载明双方各自立场，提出继续交往，为中美关系正常化迈出一步。',
+      source:'人民日报 · 上海公报五十周年回访', sourceUrl:'https://sh.people.com.cn/n2/2022/0302/c134768-35156353.html'},
+  ]},
+  {id:'northern-wei-xiaowen', name:'北魏孝文帝（拓跋宏）', scope:'huaxia', nodes:[
+    {id:'xiaowen-pingcheng-mingtang', year:491, area:'china', place:'平城南郊 · 明堂', location:[113.304,40.066],
+      title:'孝文帝在平城南郊建明堂', detail:'北魏在都城南面营建举行国家礼仪的明堂。今大同柳航里的遗址仍存夯土台基与环绕建筑的水渠。',
+      source:'故宫博物院 · 平城南郊遗址研究', sourceUrl:'https://www.dpm.org.cn/journal/257167.html'},
+    {id:'xiaowen-luoyang-decision', year:493, area:'china', place:'洛阳故城', location:[112.65,34.72],
+      title:'孝文帝在洛阳宣布迁都决定', detail:'他从平城以南伐名义出发，抵洛后说服随行群臣定都于此。随后他又到邺城，并在次年北返巡视。',
+      source:'中国人民大学清史研究所 · 孝文帝迁都前后的巡行', sourceUrl:'https://iqh.ruc.edu.cn/old/zglsdlyj/lsdl_lzjj/xqzmddlyj/cc0ea606859b4f9790e3b1a1dd884df2.htm'},
+    {id:'xiaowen-moves-capital', place:'洛阳', chronicleTitle:'北魏迁都洛阳并推行朝廷改革'},
+    {id:'xiaowen-family-name', year:496, area:'china', place:'洛阳', location:[112.65,34.72],
+      title:'孝文帝下诏改皇族拓跋氏为元氏', detail:'迁都后的第三个年头，皇族改用元姓，拓跋宏也由此称为元宏。',
+      source:'中国文化大学 · 北魏孝文帝改制大事表', sourceUrl:'https://irlib.pccu.edu.tw/retrieve/49135/gsweb3-ch2.pdf#page=20'},
+  ]},
+  {id:'yelu-abaoji', name:'耶律阿保机', scope:'huaxia', nodes:[
+    {id:'abaoji-xilou', year:912, area:'china', place:'西楼（今巴林左旗）', location:[119.40,43.96],
+      title:'阿保机在西楼建天雄寺', detail:'他将僧人崇文等带回契丹部落的政治中心西楼，建寺安置。数年后，契丹在这里营建皇都。',
+      source:'巴林左旗人民政府 · 辽上京城址的发现和研究', sourceUrl:'https://www.blzq.gov.cn/zjzq/lswh/202002/t20200229_1915631.html'},
+    {id:'abaoji-imperial-capital', place:'契丹皇都', chronicleTitle:'契丹开始营建皇都'},
+    {id:'abaoji-ordu-baliq', year:924, area:'centralasia', place:'鄂尔浑河畔 · 古回鹘城', location:[102.659,47.431],
+      title:'阿保机在回鹘故都刻石纪行', detail:'西征途经鄂尔浑河谷时，他在回鹘汗国的故都停留，下令用契丹、突厥和汉文记述此次西征。',
+      source:'《辽史》卷二 · 太祖纪', sourceUrl:'https://zh.wikisource.org/wiki/遼史/卷2'},
+    {id:'abaoji-dongdan', year:926, area:'china', place:'忽汗城（渤海上京）', location:[129.142,44.132],
+      title:'阿保机在渤海故都设东丹国', detail:'渤海王投降后，阿保机将忽汗城改名天福城，册立长子耶律倍主持东丹国，并任用契丹与渤海官员。',
+      source:'《辽史》卷二 · 太祖纪', sourceUrl:'https://zh.wikisource.org/wiki/遼史/卷2'},
+  ]},
+  {id:'kublai-khan', name:'忽必烈（元世祖）', scope:'huaxia', nodes:[
+    {id:'kublai-kaiping-build', year:1256, area:'china', place:'金莲川 · 后来的开平府', location:[116.185,42.358],
+      title:'忽必烈命刘秉忠在金莲川筑城', detail:'刘秉忠在滦河上游主持营建王府与城郭。这座草原上的城市后来称开平府，再升为上都。',
+      source:'新华社 · 元上都遗址考古', sourceUrl:'https://www.wenming.cn/wap/wh/201207/t20120702_738249.shtml'},
+    {id:'kublai-kaiping-accession', year:1260, area:'china', place:'开平府', location:[116.185,42.358],
+      title:'忽必烈在开平即汗位', detail:'蒙哥去世后，拥护忽必烈的宗王在开平推举他为大汗。其弟阿里不哥也在漠北称汗，兄弟二人展开汗位之争。',
+      source:'新华社 · 元上都遗址考古', sourceUrl:'https://www.wenming.cn/wap/wh/201207/t20120702_738249.shtml'},
+    {id:'kublai-buddhist-affairs', place:'中都', chronicleTitle:'忽必烈设总制院'},
+    {id:'kublai-dadu-construction', year:1267, area:'china', place:'中都东北 · 新城宫城', location:[116.391,39.924],
+      title:'忽必烈命刘秉忠主持新都营建', detail:'新城绕琼华岛一带的水面展开，在金中都旧址东北形成新的宫城和南北中轴。此后北京的城市中心逐渐移至这里。',
+      source:'北京市文物局 · 元大都遗迹与元代遗存', sourceUrl:'https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10845811/2020081209102378689.pdf#page=17'},
+    {id:'kublai-dadu-name', year:1272, area:'china', place:'大都', location:[116.391,39.924],
+      title:'忽必烈将中都改名大都', detail:'采用大都之名时，都城仍在建设。元廷以大都和草原上的上都为两都，皇帝在两地之间巡幸。',
+      source:'北京日报 · 忽必烈兴建元大都', sourceUrl:'https://xinwen.bjd.com.cn/content/s6412a7f3e4b0e0511d8806cd.html'},
+  ]},
+  {id:'aristotle', name:'亚里士多德', scope: 'world', nodes:[
     {
       id: 'aristotle-academy', year: -367, place: '雅典 · 学园', area: 'europe', location: [23.703, 37.995],
       title: '亚里士多德进入柏拉图学园',
@@ -18,7 +71,7 @@ window.ATLAS_PERSON_TRACKS = [
       source: '圣安德鲁斯大学数学史档案 · 亚里士多德', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/',
     },
   ]},
-  {id:'hannibal', name:'汉尼拔', nodes:[
+  {id:'hannibal', name:'汉尼拔', scope: 'world', nodes:[
     {ref:'saguntum-falls'},
     {
       id: 'hannibal-trebia', year: -218, place: '特雷比亚河下游', area: 'europe', location: [9.62, 45],
@@ -34,7 +87,7 @@ window.ATLAS_PERSON_TRACKS = [
     },
     {ref:'cannae'}, {ref:'zama'},
   ]},
-  {id:'chen-sheng', name:'陈胜', nodes:[
+  {id:'chen-sheng', name:'陈胜', scope: 'huaxia', nodes:[
     {ref:'dazexiang-uprising'}, {ref:'chen-sheng-king'},
     {
       id: 'chen-sheng-ruyin', year: -208, place: '汝阴', area: 'china', location: [115.81, 32.91],
@@ -44,7 +97,7 @@ window.ATLAS_PERSON_TRACKS = [
     },
     {ref:'chen-sheng-death'},
   ]},
-  {id:'brahmagupta', name:'婆罗摩笈多', nodes:[
+  {id:'brahmagupta', name:'婆罗摩笈多', scope: 'world', nodes:[
     {
       id: 'brahmagupta-birth', year: 598, place: '毗罗摩罗', area: 'southasia', location: [72.27, 25],
       title: '婆罗摩笈多出生于毗罗摩罗',
@@ -53,7 +106,7 @@ window.ATLAS_PERSON_TRACKS = [
     },
     {id:'brahmagupta-zero', place:'毗罗摩罗', chronicleTitle:'婆罗摩笈多写下零与负数的运算规则'},
   ]},
-  {id:'xuanzang', name:'玄奘', nodes:[
+  {id:'xuanzang', name:'玄奘', scope: 'huaxia', nodes:[
     {
       id: 'xuanzang-depart', year: 629, place: '长安', area: 'china', location: [108.95, 34.26],
       title: '玄奘从长安西行求法',
@@ -65,6 +118,9 @@ window.ATLAS_PERSON_TRACKS = [
       approximate: true,
       source:'中国驻印度大使馆 · 圣地寻佛', sourceUrl:'https://in.china-embassy.gov.cn/ssygd/chunchaochao/200608/t20060803_2358324.htm'},
     {id:'xuanzang-return', place:'长安', chronicleTitle:'玄奘携梵本佛典回到长安'},
+    {id:'taizong-xuanzang-luoyang', year:645, area:'china', place:'洛阳宫 · 仪鸾殿', location:[112.455,34.69],
+      title:'唐太宗在洛阳接见玄奘', detail:'玄奘从长安赴洛阳，向太宗讲述西行见闻。太宗请他将沿途诸国的情况写下，后来由玄奘口述、辩机编录成《大唐西域记》。',
+      source:'京都大学人文科学研究所 · 《大唐西域记》的传承', sourceUrl:'https://www.zinbun.kyoto-u.ac.jp/~takata/denshou.pdf#page=1'},
     {id:'xuanzang-pagoda', year:652, area:'china', location:[108.964,34.219], place:'长安 · 大慈恩寺',
       title:'玄奘请建慈恩寺塔', detail:'为珍藏从印度带回的梵本经卷和佛像，玄奘奏请在大慈恩寺建塔，获唐高宗准许。此塔后来以大雁塔之名流传。',
       source:'国父纪念馆陕西文物参访报告 · 大雁塔', sourceUrl:'https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202302/7e0ce6bd-68bd-4247-851e-0b7ec8873bd1.pdf#page=20'},
@@ -75,7 +131,7 @@ window.ATLAS_PERSON_TRACKS = [
       source: '故宫博物院 · 唐玉华寺译场', sourceUrl: 'https://www.dpm.org.cn/Uploads/File/pdf/a1/10/d3/a110d32b7962a718c0104d701e44d64a.pdf#page=1',
     },
   ]},
-  {id:'lady-six-sky', name:'六天夫人', nodes:[
+  {id:'lady-six-sky', name:'六天夫人', scope: 'world', nodes:[
     {id:'six-sky-arrival', year:682, area:'northamerica', location:[-89.261,17.134], place:'萨阿尔（今纳兰霍遗址）',
       title:'六天夫人抵达萨阿尔', detail:'这位玛雅王室女性来到今危地马拉的萨阿尔，与当地王室结成联盟。后来，她在儿子年幼时执掌政事。',
       source:'古代文化研究所《PARI期刊》· 玛雅碑铭年表', sourceUrl:'https://www.mesoweb.com/pari/publications/journal/2104/Carter-MacLeod.s.pdf#page=13'},
@@ -95,7 +151,7 @@ window.ATLAS_PERSON_TRACKS = [
       title:'六天夫人主持玛雅历法仪式', detail:'萨阿尔第24号石碑把一个历法周期中点的仪式记在六天夫人名下。碑上的形象和铭文保留了她在王室礼仪中行使权力的证据。',
       source:'帕伦克圆桌会议论文集 · 纳兰霍王朝史', sourceUrl:'https://www.mesoweb.com/pari/publications/RT07/DynasticNaranjo-OCR.pdf#page=11'},
   ]},
-  {id:'wu-zetian', name:'武则天', nodes:[
+  {id:'wu-zetian', name:'武则天', scope: 'huaxia', nodes:[
     {
       id: 'wu-zetian-empress', year: 655, place: '长安 · 太极宫', area: 'china', location: [108.96, 34.275],
       title: '武则天被立为皇后',
@@ -119,7 +175,7 @@ window.ATLAS_PERSON_TRACKS = [
       source: '河南博物院 · 武则天金简与生平', sourceUrl: 'https://www.chnmus.net/ch/collection/appraise/details.html?id=512159938008391396',
     },
   ]},
-  {id:'hildegard', name:'宾根的希尔德加德', nodes:[
+  {id:'hildegard', name:'宾根的希尔德加德', scope: 'world', nodes:[
     {
       id: 'hildegard-enclosure', year: 1112, place: '迪西博登山修院', area: 'europe', location: [7.705, 49.777],
       title: '希尔德加德进入迪西博登山的女修团体',
@@ -146,7 +202,7 @@ window.ATLAS_PERSON_TRACKS = [
       title:'希尔德加德在莱茵河对岸另设修院', detail:'随着修女团体扩大，她在艾宾根取得一所空置的修院并加以修复。今日当地堂区教堂位于这处中世纪修院的旧址上。',
       source:'宾根市 · 艾宾根圣希尔德加德堂', sourceUrl:'https://www.bingen.de/en/hildegard/searching-for-traces/catholic-parish-church'},
   ]},
-  {id:'mansa-musa', name:'曼萨·穆萨', nodes:[
+  {id:'mansa-musa', name:'曼萨·穆萨', scope: 'world', nodes:[
     {id:'musa-cairo', place:'开罗', chronicleTitle:'曼萨·穆萨朝觐途经开罗'},
     {id:'musa-mecca', year:1324, area:'westasia', location:[39.826,21.422], place:'麦加',
       title:'马里君主穆萨抵达麦加朝觐', detail:'穆萨率随行者从开罗继续前往麦加朝觐。这次远行也让西非马里宫廷同埃及和阿拉伯半岛的联系更为人所知。',
@@ -166,7 +222,7 @@ window.ATLAS_PERSON_TRACKS = [
       source: '保罗·德·莫赖斯·法里亚 · 马里共和国的中世纪阿拉伯铭文', sourceUrl: 'https://www.fonteshistoriaeafricanae.co.uk/wp-content/uploads/2024/09/Arabic-Medieval-Inscriptions-From-The-Republic-Of-Mali.pdf#page=102',
     },
   ]},
-  {id:'ibn-battuta', name:'伊本·白图泰', nodes:[
+  {id:'ibn-battuta', name:'伊本·白图泰', scope: 'world', nodes:[
     {id:'battuta-tangier', year:1325, area:'africa', location:[-5.81,35.79], place:'丹吉尔',
       title:'伊本·白图泰离开丹吉尔前往朝觐', detail:'他独自离开摩洛哥的家乡，沿北非向东出发。原本以麦加为目的地的朝觐，后来发展为横跨多个地区的旅行。',
       source:'加州大学伯克利分校 · 伊本·白图泰行程', sourceUrl:'https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta/journey'},
@@ -197,7 +253,7 @@ window.ATLAS_PERSON_TRACKS = [
       source: '加州大学伯克利分校 · 《游记》的写作', sourceUrl: 'https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta/journey/writing-rihla-1355',
     },
   ]},
-  {id:'zheng-he', name:'郑和', nodes:[
+  {id:'zheng-he', name:'郑和', scope: 'huaxia', nodes:[
     {id:'zheng-he-liujiagang', place:'太仓 · 刘家港', chronicleTitle:'郑和船队首次下西洋'},
     {
       id: 'zheng-he-palembang', year: 1407, place: '旧港', area: 'eastasia', location: [104.76, -2.99],
@@ -221,7 +277,7 @@ window.ATLAS_PERSON_TRACKS = [
       title:'郑和与同僚在长乐立航海纪事碑', detail:'第七次出使期间，郑和、王景弘等在长乐候风时立《天妃灵应之记》碑。碑文记下历次远航及船队在福建驻泊的经过。',
       source:'福州市人民政府 · 郑和碑', sourceUrl:'https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201405/t20140516_129397.htm'},
   ]},
-  {id:'joan-of-arc', name:'贞德', nodes:[
+  {id:'joan-of-arc', name:'贞德', scope: 'world', nodes:[
     {
       id: 'joan-chinon', year: 1429, place: '希农王家城堡', area: 'europe', location: [0.238, 47.167],
       title: '贞德在希农见到法国王储',
@@ -242,7 +298,7 @@ window.ATLAS_PERSON_TRACKS = [
       title:'贞德在鲁昂受审后遇难', detail:'被俘的贞德在鲁昂受审，被判处火刑，在老市场广场遇难。二十多年后，复审推翻了原判。',
       source:'鲁昂旅游局 · 贞德的足迹', sourceUrl:'https://en.visiterouen.com/heritages/history/on-the-steps-of-joan-of-arc/'},
   ]},
-  {id:'babur', name:'巴布尔', nodes:[
+  {id:'babur', name:'巴布尔', scope: 'world', nodes:[
     {
       id: 'babur-samarkand', year: 1497, place: '撒马尔罕', area: 'centralasia', location: [66.98, 39.67],
       title: '巴布尔首次夺取撒马尔罕',
@@ -257,7 +313,7 @@ window.ATLAS_PERSON_TRACKS = [
     },
     {ref:'panipat-babur'}, {ref:'khanua'}, {ref:'ghaghra'},
   ]},
-  {id:'atahualpa', name:'阿塔瓦尔帕', nodes:[
+  {id:'atahualpa', name:'阿塔瓦尔帕', scope: 'world', nodes:[
     {
       id: 'atahualpa-hot-springs', year: 1532, place: '普尔图马尔卡温泉', area: 'andes', location: [-78.464, -7.163],
       title: '阿塔瓦尔帕在温泉行营会见西班牙使者',
@@ -275,7 +331,7 @@ window.ATLAS_PERSON_TRACKS = [
       title:'阿塔瓦尔帕在卡哈马卡被处死', detail:'西班牙人收取赎金后，仍在拘押地处死了阿塔瓦尔帕。印加王位的争夺和安第斯各地的抵抗仍在继续。',
       source:'史密森尼美国印第安人国家博物馆 · 阿塔瓦尔帕的处决', sourceUrl:'https://americanindian.si.edu/nk360/inka-innovacion/pdf/SQ1-History-Timeline-Invasion-Execution-SPANISH.pdf#page=1'},
   ]},
-  {id:'matteo-ricci', name:'利玛窦', nodes:[
+  {id:'matteo-ricci', name:'利玛窦', scope: 'huaxia', nodes:[
     {id:'ricci-zhaoqing', year:1583, area:'china', location:[112.47,23.05], place:'肇庆府城',
       title:'利玛窦在肇庆获准定居', detail:'利玛窦与罗明坚获准在肇庆居住。他在广东开始同中国士人长期往来，学习用中文介绍欧洲的知识与宗教。',
       source:'波士顿学院耶稣会文献库 · 利玛窦在中国', sourceUrl:'https://jesuitonlinebibliography.bc.edu/catalog/7849'},
@@ -299,7 +355,7 @@ window.ATLAS_PERSON_TRACKS = [
     },
     {id:'ricci-xu-elements', place:'北京', chronicleTitle:'徐光启与利玛窦刊行《几何原本》前六卷'},
   ]},
-  {id:'xu-guangqi', name:'徐光启', nodes:[
+  {id:'xu-guangqi', name:'徐光启', scope: 'huaxia', nodes:[
     {
       id: 'xu-guangqi-baptism', year: 1603, place: '南京', area: 'china', location: [118.79, 32.04],
       title: '徐光启在南京受洗',
@@ -317,7 +373,7 @@ window.ATLAS_PERSON_TRACKS = [
       source: '数学史融入数学教学通讯 · 徐光启年表', sourceUrl: 'https://hpmsociety.tw/wp-content/uploads/hpmletters/hpm5%286%29.pdf#page=10',
     },
   ]},
-  {id:'galileo', name:'伽利略', nodes:[
+  {id:'galileo', name:'伽利略', scope: 'world', nodes:[
     {
       id: 'galileo-pisa', year: 1589, place: '比萨', area: 'europe', location: [10.4, 43.72],
       title: '伽利略在比萨大学教授数学',
@@ -341,7 +397,7 @@ window.ATLAS_PERSON_TRACKS = [
       source:'伽利略博物馆 · 伽利略的审判', sourceUrl:'https://catalogue.museogalileo.it/multimedia/GalileosTrialBis.html'},
   ]},
   {
-    id: 'liu-bang', name: '刘邦', nodes: [
+    id: 'liu-bang', name: '刘邦', scope: 'huaxia', nodes: [
       {
         id: 'liu-bang-pei', year: -209, place: '沛县', area: 'china', location: [116.93, 34.76],
         title: '刘邦在沛县起兵',
@@ -358,7 +414,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'xiang-yu', name: '项羽', nodes: [
+    id: 'xiang-yu', name: '项羽', scope: 'huaxia', nodes: [
       {
         id: 'xiang-yu-julu', year: -207, place: '巨鹿', area: 'china', location: [115.01, 37.14],
         title: '项羽在巨鹿击败秦军',
@@ -371,7 +427,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'zhang-qian', name: '张骞', nodes: [
+    id: 'zhang-qian', name: '张骞', scope: 'huaxia', nodes: [
       {
         id: 'zhang-qian-departure', place: '汉长安城',
         chronicleTitle: '张骞从长安首次出使西域',
@@ -404,7 +460,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'cao-cao', name: '曹操', nodes: [
+    id: 'cao-cao', name: '曹操', scope: 'huaxia', nodes: [
       {
         id: 'cao-cao-xu', place: '许县一带',
         chronicleTitle: '曹操在许下推行屯田',
@@ -426,7 +482,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'liu-bei', name: '刘备', nodes: [
+    id: 'liu-bei', name: '刘备', scope: 'huaxia', nodes: [
       {ref: 'zhuge-liang-longzhong'},
       {ref: 'changban-liu-bei'},
       {ref: 'red-cliffs-alliance'},
@@ -440,7 +496,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ganjin', name: '鉴真', nodes: [
+    id: 'ganjin', name: '鉴真', scope: 'huaxia', nodes: [
       {
         id: 'ganjin-yangzhou', year: 742, place: '扬州 · 大明寺', area: 'china', location: [119.417, 32.42],
         title: '鉴真在扬州应允赴日传戒',
@@ -474,7 +530,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'du-fu', name: '杜甫', nodes: [
+    id: 'du-fu', name: '杜甫', scope: 'huaxia', nodes: [
       {ref: 'li-bai-du-fu'},
       {
         id: 'du-fu-qinzhou', year: 759, place: '秦州', area: 'china', location: [105.72, 34.58],
@@ -503,7 +559,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'murasaki-shikibu', name: '紫式部', nodes: [
+    id: 'murasaki-shikibu', name: '紫式部', scope: 'world', nodes: [
       {
         id: 'murasaki-echizen', year: 996, place: '越前国府一带', area: 'eastasia', location: [136.168, 35.903],
         title: '紫式部随父亲赴越前',
@@ -531,7 +587,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'wang-anshi', name: '王安石', nodes: [
+    id: 'wang-anshi', name: '王安石', scope: 'huaxia', nodes: [
       {
         id: 'wang-anshi-jinshi', year: 1042, place: '东京开封府', area: 'china', location: [114.35, 34.8],
         title: '王安石考中进士',
@@ -557,7 +613,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'su-shi', name: '苏轼', nodes: [
+    id: 'su-shi', name: '苏轼', scope: 'huaxia', nodes: [
       {
         id: 'su-shi-mizhou', year: 1074, place: '密州', area: 'china', location: [119.4, 36],
         title: '苏轼由杭州转任密州',
@@ -597,7 +653,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'minamoto-yoshitsune', name: '源义经', nodes: [
+    id: 'minamoto-yoshitsune', name: '源义经', scope: 'world', nodes: [
       {ref: 'genpei-ichinotani'},
       {ref: 'genpei-yashima'},
       {ref: 'genpei-dannoura'},
@@ -617,7 +673,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'yue-fei', name: '岳飞', nodes: [
+    id: 'yue-fei', name: '岳飞', scope: 'huaxia', nodes: [
       {
         id: 'yue-fei-xiangyang', year: 1134, place: '襄阳府', area: 'china', location: [112.14, 32.02],
         title: '岳飞率军收复襄阳',
@@ -640,7 +696,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'king-sejong', name: '朝鲜世宗', nodes: [
+    id: 'king-sejong', name: '朝鲜世宗', scope: 'world', nodes: [
       {
         id: 'sejong-accession', year: 1418, place: '汉城景福宫勤政殿', area: 'eastasia', location: [126.977, 37.578],
         title: '世宗在景福宫勤政殿即位',
@@ -666,7 +722,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'le-loi', name: '黎利', nodes: [
+    id: 'le-loi', name: '黎利', scope: 'world', nodes: [
       {ref: 'le-loi-lam-son'},
       {
         id: 'le-loi-tra-lan', year: 1424, place: '乂安 · 茶麟州', area: 'eastasia', location: [104.89, 19.06],
@@ -690,7 +746,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'li-shizhen', name: '李时珍', nodes: [
+    id: 'li-shizhen', name: '李时珍', scope: 'huaxia', nodes: [
       {
         id: 'li-shizhen-qizhou', year: 1518, place: '蕲州', area: 'china', location: [115.34, 30.07],
         title: '李时珍生于蕲州医家',
@@ -719,7 +775,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ramesses-ii', name: '拉美西斯二世', nodes: [
+    id: 'ramesses-ii', name: '拉美西斯二世', scope: 'world', nodes: [
       {
         id: 'ramesses-opet', year: -1279, place: '底比斯', area: 'africa', location: [32.65, 25.71],
         title: '拉美西斯二世在底比斯参加奥佩特节',
@@ -746,7 +802,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'alexander-iii', name: '亚历山大大帝', nodes: [
+    id: 'alexander-iii', name: '亚历山大大帝', scope: 'world', nodes: [
       {ref: 'alexander-granicus'},
       {ref: 'alexander-issus'},
       {
@@ -764,7 +820,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'cleopatra-vii', name: '克娄巴特拉七世', nodes: [
+    id: 'cleopatra-vii', name: '克娄巴特拉七世', scope: 'world', nodes: [
       {ref: 'caesar-cleopatra-alexandria'},
       {
         id: 'cleopatra-tarsus', year: -41, place: '塔尔苏斯', area: 'westasia', location: [34.89, 36.92],
@@ -783,7 +839,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'octavian-augustus', name: '屋大维（奥古斯都）', nodes: [
+    id: 'octavian-augustus', name: '屋大维（奥古斯都）', scope: 'world', nodes: [
       {
         id: 'octavian-philippi', year: -42, place: '腓立比', area: 'europe', location: [24.283, 41.012],
         title: '屋大维与安东尼在腓立比击败刺杀恺撒者',
@@ -806,7 +862,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'belisarius', name: '贝利撒留', nodes: [
+    id: 'belisarius', name: '贝利撒留', scope: 'world', nodes: [
       {ref: 'belisarius-africa-expedition'},
       {ref: 'belisarius-carthage'},
       {ref: 'vandal-triumph'},
@@ -825,7 +881,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'justinian-i', name: '查士丁尼一世', nodes: [
+    id: 'justinian-i', name: '查士丁尼一世', scope: 'world', nodes: [
       {
         id: 'justinian-nika', year: 532, place: '君士坦丁堡', area: 'westasia', location: [28.976, 41.006],
         title: '查士丁尼在尼卡暴动中保住帝位',
@@ -844,7 +900,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'william-the-conqueror', name: '征服者威廉', nodes: [
+    id: 'william-the-conqueror', name: '征服者威廉', scope: 'world', nodes: [
       {ref: 'william-pevensey'},
       {ref: 'william-hastings'},
       {ref: 'william-westminster'},
@@ -863,7 +919,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'saladin', name: '萨拉丁', nodes: [
+    id: 'saladin', name: '萨拉丁', scope: 'world', nodes: [
       {
         id: 'saladin-cairo', year: 1169, place: '开罗', area: 'africa', location: [31.26, 30.045],
         title: '萨拉丁在开罗出任维齐尔',
@@ -893,7 +949,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'henry-vii-tudor', name: '亨利七世', nodes: [
+    id: 'henry-vii-tudor', name: '亨利七世', scope: 'world', nodes: [
       {
         id: 'henry-milford', year: 1485, place: '米尔福德湾', area: 'europe', location: [-5.08, 51.71],
         title: '亨利·都铎在威尔士登陆',
@@ -917,7 +973,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'mehmed-ii', name: '穆罕默德二世', nodes: [
+    id: 'mehmed-ii', name: '穆罕默德二世', scope: 'world', nodes: [
       {
         id: 'mehmed-edirne', year: 1451, place: '埃迪尔内', area: 'europe', location: [26.56, 41.68],
         title: '穆罕默德二世在埃迪尔内再次即位',
@@ -940,7 +996,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'michelangelo-buonarroti', name: '米开朗琪罗', nodes: [
+    id: 'michelangelo-buonarroti', name: '米开朗琪罗', scope: 'world', nodes: [
       {
         id: 'michelangelo-pieta', year: 1499, place: '罗马 · 圣彼得大教堂', area: 'europe', location: [12.454, 41.902],
         title: '米开朗琪罗在罗马完成《圣母怜子》',
@@ -975,7 +1031,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'martin-luther', name: '马丁·路德', nodes: [
+    id: 'martin-luther', name: '马丁·路德', scope: 'world', nodes: [
       {
         id: 'luther-erfurt', year: 1505, place: '埃尔福特', area: 'europe', location: [11.03, 50.98],
         title: '路德进入埃尔福特的奥古斯丁会修院',
@@ -1007,7 +1063,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'johannes-kepler', name: '约翰内斯·开普勒', nodes: [
+    id: 'johannes-kepler', name: '约翰内斯·开普勒', scope: 'world', nodes: [
       {
         id: 'kepler-graz', year: 1594, place: '格拉茨', area: 'europe', location: [15.44, 47.07],
         title: '开普勒到格拉茨教授数学',
@@ -1034,7 +1090,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'elizabeth-i-england', name: '伊丽莎白一世', nodes: [
+    id: 'elizabeth-i-england', name: '伊丽莎白一世', scope: 'world', nodes: [
       {
         id: 'elizabeth-tower', year: 1554, place: '伦敦塔', area: 'europe', location: [-0.075, 51.509],
         title: '伊丽莎白在伦敦塔遭到拘禁',
@@ -1062,7 +1118,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'piye', name: '皮耶', nodes: [
+    id: 'piye', name: '皮耶', scope: 'world', nodes: [
       {ref: 'piye-hermopolis'},
       {ref: 'piye-memphis'},
       {ref: 'piye-heliopolis'},
@@ -1076,7 +1132,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'pakal', name: '帕卡尔大帝', nodes: [
+    id: 'pakal', name: '帕卡尔大帝', scope: 'world', nodes: [
       {
         id: 'pakal-accession', year: 615, place: '拉卡姆哈（今帕伦克）', area: 'northamerica', location: [-92.046, 17.484],
         title: '帕卡尔在拉卡姆哈即位',
@@ -1104,7 +1160,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'kak-tiliw-chan-yopaat', name: '卡克·蒂利乌·昌·约帕特', nodes: [
+    id: 'kak-tiliw-chan-yopaat', name: '卡克·蒂利乌·昌·约帕特', scope: 'world', nodes: [
       {ref: 'quirigua-accession'},
       {ref: 'quirigua-calakmul-visit'},
       {ref: 'quirigua-copan-break'},
@@ -1123,7 +1179,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'waxaklajuun-ubaah-kawiil', name: '瓦沙克拉洪·乌巴·卡维尔', nodes: [
+    id: 'waxaklajuun-ubaah-kawiil', name: '瓦沙克拉洪·乌巴·卡维尔', scope: 'world', nodes: [
       {
         id: 'waxaklajuun-copan', year: 695, place: '科潘', area: 'northamerica', location: [-89.14, 14.84],
         title: '科潘第十三位王即位',
@@ -1146,7 +1202,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'chinggis-khan', name: '成吉思汗', nodes: [
+    id: 'chinggis-khan', name: '成吉思汗', scope: 'world', nodes: [
       {
         id: 'chinggis-khan-kurultai', place: '斡难河上游',
         chronicleTitle: '成吉思汗建立大蒙古国',
@@ -1163,7 +1219,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'jalal-khwarazm', name: '札兰丁', nodes: [
+    id: 'jalal-khwarazm', name: '札兰丁', scope: 'world', nodes: [
       {
         id: 'jalal-ghazna', year: 1221, place: '加兹尼', area: 'centralasia', location: [68.42, 33.55],
         title: '札兰丁在加兹尼会集兵马',
@@ -1193,7 +1249,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ulugh-beg', name: '乌鲁伯', nodes: [
+    id: 'ulugh-beg', name: '乌鲁伯', scope: 'world', nodes: [
       {
         id: 'ulugh-beg-sultaniyya', year: 1394, place: '苏丹尼耶', area: 'westasia', location: [48.8, 36.44],
         title: '乌鲁伯出生于苏丹尼耶',
@@ -1220,7 +1276,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'al-kashi', name: '贾姆希德·卡西', nodes: [
+    id: 'al-kashi', name: '贾姆希德·卡西', scope: 'world', nodes: [
       {
         id: 'kashi-eclipse', year: 1406, place: '卡尚', area: 'westasia', location: [51.43, 33.98],
         title: '卡西在家乡卡尚观测月食',
@@ -1248,7 +1304,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ahmad-ibrahim-adal', name: '艾哈迈德·伊本·易卜拉欣', nodes: [
+    id: 'ahmad-ibrahim-adal', name: '艾哈迈德·伊本·易卜拉欣', scope: 'world', nodes: [
       {ref: 'adal-shimbra'},
       {
         id: 'ahmad-dembiya', year: 1535, place: '塔纳湖北岸', area: 'africa', location: [37.32, 12.33],
@@ -1262,7 +1318,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'manco-inca', name: '曼科·印卡', nodes: [
+    id: 'manco-inca', name: '曼科·印卡', scope: 'world', nodes: [
       {ref: 'manco-yucay'},
       {ref: 'manco-ollantaytambo'},
       {
@@ -1280,7 +1336,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'humayun', name: '胡马雍', nodes: [
+    id: 'humayun', name: '胡马雍', scope: 'world', nodes: [
       {
         id: 'humayun-kabul-born', year: 1508, place: '喀布尔', area: 'centralasia', location: [69.18, 34.52],
         title: '胡马雍出生在喀布尔',
@@ -1305,7 +1361,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'akbar', name: '阿克巴', nodes: [
+    id: 'akbar', name: '阿克巴', scope: 'world', nodes: [
       {
         id: 'akbar-umarkot', year: 1542, place: '乌马尔科特', area: 'southasia', location: [69.73, 25.36],
         title: '阿克巴出生于信德的乌马尔科特',
@@ -1333,7 +1389,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'inca-garcilaso', name: '印卡·加尔西拉索·德拉维加', nodes: [
+    id: 'inca-garcilaso', name: '印卡·加尔西拉索·德拉维加', scope: 'world', nodes: [
       {
         id: 'garcilaso-cusco', year: 1560, place: '库斯科', area: 'andes', location: [-71.98, -13.52],
         title: '印卡·加尔西拉索离开故乡库斯科',
@@ -1361,7 +1417,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ahmad-baba', name: '艾哈迈德·巴巴', nodes: [
+    id: 'ahmad-baba', name: '艾哈迈德·巴巴', scope: 'world', nodes: [
       {
         id: 'baba-marrakesh', year: 1594, place: '马拉喀什', area: 'africa', location: [-7.99, 31.63],
         title: '廷巴克图学者巴巴被流放到马拉喀什',
@@ -1389,7 +1445,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'guru-arjan', name: '古鲁阿尔琼', nodes: [
+    id: 'guru-arjan', name: '古鲁阿尔琼', scope: 'world', nodes: [
       {
         id: 'arjan-succession', year: 1581, place: '戈因德瓦尔', area: 'southasia', location: [75.143, 31.366],
         title: '阿尔琼在戈因德瓦尔继承古鲁之位',
@@ -1415,7 +1471,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'nzinga-mbandi', name: '恩津加·姆班迪', nodes: [
+    id: 'nzinga-mbandi', name: '恩津加·姆班迪', scope: 'world', nodes: [
       {
         id: 'nzinga-luanda', year: 1622, place: '罗安达', area: 'africa', location: [13.23, -8.81],
         title: '恩津加代表恩东戈赴罗安达谈判',
@@ -1444,7 +1500,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'vasco-da-gama', name: '瓦斯科·达·伽马', nodes: [
+    id: 'vasco-da-gama', name: '瓦斯科·达·伽马', scope: 'world', nodes: [
       {
         id: 'gama-departs-lisbon', year: 1497, place: '里斯本 · 塔霍河口', area: 'europe', location: [-9.21, 38.692],
         title: '达·伽马率船队从里斯本驶向印度',
@@ -1476,7 +1532,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ferdinand-magellan', name: '费尔南·麦哲伦', nodes: [
+    id: 'ferdinand-magellan', name: '费尔南·麦哲伦', scope: 'world', nodes: [
       {
         id: 'magellan-elcano-depart', year: 1519, place: '桑卢卡尔-德巴拉梅达', area: 'europe', location: [-6.35, 36.79],
         title: '麦哲伦船队从瓜达尔基维尔河口出海',
@@ -1516,7 +1572,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'juan-sebastian-elcano', name: '胡安·塞瓦斯蒂安·埃尔卡诺', nodes: [
+    id: 'juan-sebastian-elcano', name: '胡安·塞瓦斯蒂安·埃尔卡诺', scope: 'world', nodes: [
       {ref: 'magellan-elcano-depart'},
       {ref: 'magellan-rio'},
       {ref: 'magellan-san-julian'},
@@ -1541,7 +1597,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'andres-de-urdaneta', name: '安德烈斯·德·乌尔达内塔', nodes: [
+    id: 'andres-de-urdaneta', name: '安德烈斯·德·乌尔达内塔', scope: 'world', nodes: [
       {ref: 'elcano-urdaneta-coruna'},
       {
         id: 'urdaneta-lisbon', year: 1536, place: '里斯本', area: 'europe', location: [-9.14, 38.71],
@@ -1574,7 +1630,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'artemisia-gentileschi', name: '阿尔泰米西娅·真蒂莱斯基', nodes: [
+    id: 'artemisia-gentileschi', name: '阿尔泰米西娅·真蒂莱斯基', scope: 'world', nodes: [
       {
         id: 'artemisia-susanna', year: 1610, place: '罗马', area: 'europe', location: [12.48, 41.9],
         title: '真蒂莱斯基在《苏珊娜与长老》上签名纪年',
@@ -1614,7 +1670,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'abel-tasman', name: '阿贝尔·塔斯曼', nodes: [
+    id: 'abel-tasman', name: '阿贝尔·塔斯曼', scope: 'world', nodes: [
       {
         id: 'tasman-batavia', year: 1642, place: '巴达维亚', area: 'eastasia', location: [106.81, -6.13],
         title: '塔斯曼从巴达维亚启航',
@@ -1660,7 +1716,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'confucius', name: '孔子', nodes: [
+    id: 'confucius', name: '孔子', scope: 'huaxia', nodes: [
       {
         id: 'confucius-zou', year: -551, place: '鲁国 · 陬邑', area: 'china', location: [117.2, 35.49],
         title: '孔子生于鲁国陬邑',
@@ -1687,7 +1743,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'sima-qian', name: '司马迁', nodes: [
+    id: 'sima-qian', name: '司马迁', scope: 'huaxia', nodes: [
       {
         id: 'sima-qian-father', year: -110, place: '河洛 · 洛阳一带', area: 'china', location: [112.62, 34.72],
         title: '司马迁在河洛听取父亲临终嘱托',
@@ -1703,7 +1759,7 @@ window.ATLAS_PERSON_TRACKS = [
       {
         id: 'sima-qian-calendar', year: -104, place: '汉长安城', area: 'china', location: [108.86, 34.35],
         chronicleTitle: '汉武帝颁行太初历',
-        title: '司马迁参与制定太初历',
+        title: '汉武帝颁行司马迁等参与编定的太初历',
         detail: '司马迁与壶遂等人参与汉廷改历，把太史职务中的天文观测和历法知识用于新的历制。',
         source: '中国社会科学院研究生院学报 · 司马迁修史', sourceUrl: 'https://xbbjb.ucass.edu.cn/system/_content/download.jsp?owner=1688733355&urltype=news.DownloadAttachUrl&wbfileid=6452762#page=4',
       },
@@ -1714,7 +1770,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'qin-shi-huang', name: '秦始皇', nodes: [
+    id: 'qin-shi-huang', name: '秦始皇', scope: 'huaxia', nodes: [
       {ref: 'qin-unifies'},
       {
         id: 'qin-emperor-taishan', year: -219, place: '泰山', area: 'china', location: [117.1, 36.26],
@@ -1737,7 +1793,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'zhuge-liang', name: '诸葛亮', nodes: [
+    id: 'zhuge-liang', name: '诸葛亮', scope: 'huaxia', nodes: [
       {
         id: 'zhuge-liang-longzhong', year: 207, place: '隆中', area: 'china', location: [112.03, 31.99],
         title: '刘备拜访诸葛亮，听取隆中对策',
@@ -1765,7 +1821,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'li-bai', name: '李白', nodes: [
+    id: 'li-bai', name: '李白', scope: 'huaxia', nodes: [
       {
         id: 'li-bai-changan', year: 742, place: '长安', area: 'china', location: [108.95, 34.26],
         title: '李白应召入长安供奉翰林',
@@ -1793,7 +1849,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'bai-juyi', name: '白居易', nodes: [
+    id: 'bai-juyi', name: '白居易', scope: 'huaxia', nodes: [
       {
         id: 'bai-juyi-jiangzhou', year: 815, place: '江州 · 浔阳', area: 'china', location: [115.99, 29.72],
         title: '白居易被贬为江州司马',
@@ -1821,7 +1877,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'li-qingzhao', name: '李清照', nodes: [
+    id: 'li-qingzhao', name: '李清照', scope: 'huaxia', nodes: [
       {
         id: 'li-qingzhao-bianjing', year: 1101, place: '东京开封府', area: 'china', location: [114.35, 34.8],
         title: '李清照与赵明诚在汴京成婚',
@@ -1849,7 +1905,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'shen-kuo', name: '沈括', nodes: [
+    id: 'shen-kuo', name: '沈括', scope: 'huaxia', nodes: [
       {
         id: 'shen-kuo-sitian', year: 1072, place: '东京开封府', area: 'china', location: [114.35, 34.8],
         title: '沈括主持司天监事务',
@@ -1876,7 +1932,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'zhu-yuanzhang', name: '朱元璋', nodes: [
+    id: 'zhu-yuanzhang', name: '朱元璋', scope: 'huaxia', nodes: [
       {
         id: 'zhu-yuanzhang-jiqing', year: 1356, place: '集庆路', area: 'china', location: [118.79, 32.04],
         title: '朱元璋攻取集庆',
@@ -1912,7 +1968,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'faxian', name: '法显', nodes: [
+    id: 'faxian', name: '法显', scope: 'huaxia', nodes: [
       {
         id: 'faxian-changan', year: 399, place: '长安', area: 'china', location: [108.91, 34.29],
         title: '法显从长安出发西行求律',
@@ -1941,7 +1997,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'kukai', name: '空海', nodes: [
+    id: 'kukai', name: '空海', scope: 'world', nodes: [
       {
         id: 'kukai-chian', year: 804, place: '福州长溪县 · 赤岸', area: 'china', location: [120.03, 26.87],
         title: '空海随遣唐使船抵达赤岸',
@@ -1975,7 +2031,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'empress-jito', name: '持统天皇', nodes: [
+    id: 'empress-jito', name: '持统天皇', scope: 'world', nodes: [
       {
         id: 'jito-regency', year: 686, place: '飞鸟净御原宫', area: 'eastasia', location: [135.823, 34.474],
         title: '鸬野赞良皇后临朝理政',
@@ -2003,7 +2059,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'zhu-xi', name: '朱熹', nodes: [
+    id: 'zhu-xi', name: '朱熹', scope: 'huaxia', nodes: [
       {
         id: 'zhu-xi-yuelu', year: 1167, place: '潭州 · 岳麓书院', area: 'china', location: [112.937, 28.179],
         title: '朱熹与张栻在潭州会讲',
@@ -2029,7 +2085,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'wang-yangming', name: '王阳明', nodes: [
+    id: 'wang-yangming', name: '王阳明', scope: 'huaxia', nodes: [
       {
         id: 'wang-yangming-longchang', year: 1508, place: '贵州 · 龙场驿', area: 'china', location: [106.6, 26.84],
         title: '王阳明在龙场思考格物致知',
@@ -2057,7 +2113,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'xu-xiake', name: '徐霞客', nodes: [
+    id: 'xu-xiake', name: '徐霞客', scope: 'huaxia', nodes: [
       {
         id: 'xu-xiake-ninghai', year: 1613, place: '宁海县', area: 'china', location: [121.43, 29.29],
         title: '徐霞客出宁海西门，开始天台之游',
@@ -2091,7 +2147,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'tran-nhan-tong', name: '陈仁宗', nodes: [
+    id: 'tran-nhan-tong', name: '陈仁宗', scope: 'world', nodes: [
       {
         id: 'tran-nhan-accession', year: 1278, place: '升龙', area: 'eastasia', location: [105.84, 21.04],
         title: '陈仁宗在升龙继承大越皇位',
@@ -2119,7 +2175,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'yi-sun-sin', name: '李舜臣', nodes: [
+    id: 'yi-sun-sin', name: '李舜臣', scope: 'world', nodes: [
       {
         id: 'yi-okpo', year: 1592, place: '玉浦近海', area: 'eastasia', location: [128.7, 34.9],
         title: '李舜臣在玉浦赢得海战',
@@ -2142,7 +2198,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'tokugawa-ieyasu', name: '德川家康', nodes: [
+    id: 'tokugawa-ieyasu', name: '德川家康', scope: 'world', nodes: [
       {
         id: 'ieyasu-hamamatsu', year: 1570, place: '远江国 · 滨松城', area: 'eastasia', location: [137.725, 34.712],
         title: '德川家康把本据迁至滨松',
@@ -2182,7 +2238,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'plato', name: '柏拉图', nodes: [
+    id: 'plato', name: '柏拉图', scope: 'world', nodes: [
       {
         id: 'plato-academy', place: '雅典 · 学园',
         chronicleTitle: '柏拉图在雅典创办学园',
@@ -2208,7 +2264,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'julius-caesar', name: '盖乌斯·尤利乌斯·恺撒', nodes: [
+    id: 'julius-caesar', name: '盖乌斯·尤利乌斯·恺撒', scope: 'world', nodes: [
       {
         id: 'caesar-alesia', year: -52, place: '阿莱西亚', area: 'europe', location: [4.5, 47.54],
         title: '恺撒在阿莱西亚接受高卢联军投降',
@@ -2242,7 +2298,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'constantine-i', name: '君士坦丁一世', nodes: [
+    id: 'constantine-i', name: '君士坦丁一世', scope: 'world', nodes: [
       {
         id: 'constantine-york', year: 306, place: '埃博拉库姆（今约克）', area: 'europe', location: [-1.081, 53.961],
         title: '君士坦丁在不列颠获军队拥立',
@@ -2270,7 +2326,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'prophet-muhammad', name: '穆罕默德', nodes: [
+    id: 'prophet-muhammad', name: '穆罕默德', scope: 'world', nodes: [
       {
         id: 'muhammad-revelation', place: '麦加近郊 · 希拉山洞',
         chronicleTitle: '穆罕默德开始传述启示',
@@ -2306,7 +2362,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'charlemagne', name: '查理曼', nodes: [
+    id: 'charlemagne', name: '查理曼', scope: 'world', nodes: [
       {
         id: 'charlemagne-pavia', year: 774, place: '帕维亚', area: 'europe', location: [9.155, 45.185],
         title: '查理曼取得伦巴第王冠',
@@ -2332,7 +2388,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ibn-sina', name: '伊本·西那（阿维森纳）', nodes: [
+    id: 'ibn-sina', name: '伊本·西那（阿维森纳）', scope: 'world', nodes: [
       {
         id: 'avicenna-bukhara', year: 997, place: '不花剌', area: 'centralasia', location: [64.42, 39.77],
         title: '伊本·西那在不花剌为萨曼宫廷行医',
@@ -2370,7 +2426,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'eleanor-aquitaine', name: '阿基坦的埃莉诺', nodes: [
+    id: 'eleanor-aquitaine', name: '阿基坦的埃莉诺', scope: 'world', nodes: [
       {
         id: 'eleanor-bordeaux', year: 1137, place: '波尔多 · 圣安德烈主教座堂', area: 'europe', location: [-0.578, 44.838],
         title: '埃莉诺在波尔多与法国王储成婚',
@@ -2398,7 +2454,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'isabella-castile', name: '卡斯蒂利亚的伊莎贝拉一世', nodes: [
+    id: 'isabella-castile', name: '卡斯蒂利亚的伊莎贝拉一世', scope: 'world', nodes: [
       {
         id: 'isabella-valladolid', year: 1469, place: '巴利亚多利德', area: 'europe', location: [-4.72, 41.65],
         title: '伊莎贝拉与阿拉贡王子费尔南多成婚',
@@ -2424,7 +2480,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'johannes-gutenberg', name: '约翰内斯·古腾堡', nodes: [
+    id: 'johannes-gutenberg', name: '约翰内斯·古腾堡', scope: 'world', nodes: [
       {
         id: 'gutenberg-strasbourg', year: 1439, place: '斯特拉斯堡', area: 'europe', location: [7.75, 48.58],
         title: '古腾堡在斯特拉斯堡就合伙工坊出庭',
@@ -2456,7 +2512,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'leonardo-da-vinci', name: '列奥纳多·达·芬奇', nodes: [
+    id: 'leonardo-da-vinci', name: '列奥纳多·达·芬奇', scope: 'world', nodes: [
       {
         id: 'leonardo-virgin-rocks', year: 1483, place: '米兰', area: 'europe', location: [9.178, 45.463],
         title: '达·芬奇在米兰承接《岩间圣母》委托',
@@ -2496,7 +2552,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'nicolaus-copernicus', name: '尼古拉·哥白尼', nodes: [
+    id: 'nicolaus-copernicus', name: '尼古拉·哥白尼', scope: 'world', nodes: [
       {
         id: 'copernicus-krakow', year: 1491, place: '克拉科夫', area: 'europe', location: [19.935, 50.06],
         title: '哥白尼进入克拉科夫大学',
@@ -2522,7 +2578,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'andreas-vesalius', name: '安德烈亚斯·维萨里', nodes: [
+    id: 'andreas-vesalius', name: '安德烈亚斯·维萨里', scope: 'world', nodes: [
       {
         id: 'vesalius-paris', year: 1533, place: '巴黎', area: 'europe', location: [2.35, 48.85],
         title: '维萨里到巴黎学习医学',
@@ -2548,7 +2604,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'teresa-of-avila', name: '阿维拉的德兰', nodes: [
+    id: 'teresa-of-avila', name: '阿维拉的德兰', scope: 'world', nodes: [
       {
         id: 'teresa-san-jose', year: 1562, place: '阿维拉', area: 'europe', location: [-4.694, 40.657],
         title: '德兰在阿维拉创办圣若瑟修院',
@@ -2576,7 +2632,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'william-shakespeare', name: '威廉·莎士比亚', nodes: [
+    id: 'william-shakespeare', name: '威廉·莎士比亚', scope: 'world', nodes: [
       {
         id: 'shakespeare-baptism', year: 1564, place: '埃文河畔斯特拉特福 · 圣三一教堂', area: 'europe', location: [-1.707, 52.186],
         title: '莎士比亚在埃文河畔斯特拉特福受洗',
@@ -2610,7 +2666,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'tycho-brahe', name: '第谷·布拉赫', nodes: [
+    id: 'tycho-brahe', name: '第谷·布拉赫', scope: 'world', nodes: [
       {
         id: 'brahe-leipzig', year: 1563, place: '莱比锡', area: 'europe', location: [12.38, 51.34],
         title: '第谷在莱比锡记录木星与土星相合',
@@ -2638,7 +2694,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'albrecht-durer', name: '阿尔布雷希特·丢勒', nodes: [
+    id: 'albrecht-durer', name: '阿尔布雷希特·丢勒', scope: 'world', nodes: [
       {
         id: 'durer-apocalypse', year: 1498, place: '纽伦堡', area: 'europe', location: [11.077, 49.454],
         title: '丢勒刊行《启示录》木刻组画',
@@ -2672,7 +2728,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'gautama-buddha', name: '释迦牟尼', nodes: [
+    id: 'gautama-buddha', name: '释迦牟尼', scope: 'world', nodes: [
       {
         id: 'buddha-lumbini', year: -485, place: '蓝毗尼', area: 'southasia', location: [83.276, 27.469],
         title: '乔达摩出生于蓝毗尼',
@@ -2701,7 +2757,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ashoka-maurya', name: '阿育王', nodes: [
+    id: 'ashoka-maurya', name: '阿育王', scope: 'world', nodes: [
       {
         id: 'ashoka-kalinga', place: '羯陵伽',
         chronicleTitle: '阿育王征服羯陵伽后公开反思战争',
@@ -2727,7 +2783,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'abu-rayhan-biruni', name: '比鲁尼', nodes: [
+    id: 'abu-rayhan-biruni', name: '比鲁尼', scope: 'world', nodes: [
       {
         id: 'biruni-kath-latitude', year: 990, place: '卡特', area: 'centralasia', location: [60.75, 41.69],
         title: '比鲁尼以太阳高度测定卡特纬度',
@@ -2762,7 +2818,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'abu-hamid-ghazali', name: '安萨里', nodes: [
+    id: 'abu-hamid-ghazali', name: '安萨里', scope: 'world', nodes: [
       {
         id: 'ghazali-baghdad-professor', year: 1091, place: '巴格达', area: 'westasia', location: [44.39, 33.34],
         title: '安萨里执教巴格达尼扎米亚学院',
@@ -2796,7 +2852,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'jalal-al-din-rumi', name: '鲁米', nodes: [
+    id: 'jalal-al-din-rumi', name: '鲁米', scope: 'world', nodes: [
       {
         id: 'rumi-laranda', year: 1222, place: '拉兰达', area: 'westasia', location: [33.22, 37.18],
         title: '鲁米一家在拉兰达定居',
@@ -2832,7 +2888,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'ibn-khaldun', name: '伊本·赫勒敦', nodes: [
+    id: 'ibn-khaldun', name: '伊本·赫勒敦', scope: 'world', nodes: [
       {
         id: 'khaldun-fez', year: 1354, place: '非斯', area: 'africa', location: [-4.98, 34.06],
         title: '伊本·赫勒敦进入非斯宫廷',
@@ -2867,7 +2923,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'timur-gurkani', name: '帖木儿', nodes: [
+    id: 'timur-gurkani', name: '帖木儿', scope: 'world', nodes: [
       {
         id: 'timur-urgench', year: 1379, place: '玉龙杰赤', area: 'centralasia', location: [59.15, 42.32],
         title: '帖木儿攻占玉龙杰赤并迁走工匠',
@@ -2896,7 +2952,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'kinich-kan-bahlam-ii', name: '基尼奇·坎·巴拉姆二世', nodes: [
+    id: 'kinich-kan-bahlam-ii', name: '基尼奇·坎·巴拉姆二世', scope: 'world', nodes: [
       {
         id: 'kan-bahlam-birth', year: 635, place: '拉卡姆哈（今帕伦克）', area: 'northamerica', location: [-92.046, 17.484],
         title: '帕伦克王子坎·巴拉姆出生',
@@ -2924,7 +2980,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'nezahualcoyotl', name: '内萨瓦尔科约特尔', nodes: [
+    id: 'nezahualcoyotl', name: '内萨瓦尔科约特尔', scope: 'world', nodes: [
       {
         id: 'nezahualcoyotl-birth', year: 1402, place: '特斯科科', area: 'northamerica', location: [-98.88, 19.51],
         title: '诗人国王内萨瓦尔科约特尔出生于特斯科科',
@@ -2953,7 +3009,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'malintzin', name: '马林钦', nodes: [
+    id: 'malintzin', name: '马林钦', scope: 'world', nodes: [
       {
         id: 'malintzin-tabasco', year: 1519, place: '森特拉 · 格里哈尔瓦河口', area: 'northamerica', location: [-92.6, 18.49],
         title: '马林钦在塔巴斯科被交给科尔特斯一行',
@@ -2977,7 +3033,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'bartolome-de-las-casas', name: '巴托洛梅·德·拉斯卡萨斯', nodes: [
+    id: 'bartolome-de-las-casas', name: '巴托洛梅·德·拉斯卡萨斯', scope: 'world', nodes: [
       {
         id: 'las-casas-cibao', year: 1502, place: '西瓦奥谷地', area: 'northamerica', location: [-70.67, 19.38],
         title: '拉斯卡萨斯在伊斯帕尼奥拉岛开采黄金',
@@ -3011,7 +3067,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'askia-muhammad', name: '阿斯基亚·穆罕默德一世', nodes: [
+    id: 'askia-muhammad', name: '阿斯基亚·穆罕默德一世', scope: 'world', nodes: [
       {
         id: 'askia-anfao', year: 1493, place: '安法奥（加奥近郊）', area: 'africa', location: [-0.03, 16.27],
         title: '穆罕默德在加奥近郊取胜，建立阿斯基亚王朝',
@@ -3040,7 +3096,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'afonso-kongo', name: '刚果国王阿方索一世', nodes: [
+    id: 'afonso-kongo', name: '刚果国王阿方索一世', scope: 'world', nodes: [
       {
         id: 'afonso-kongo-accession', year: 1506, place: '姆班扎刚果', area: 'africa', location: [14.25, -6.27],
         title: '姆文巴·恩津加夺取刚果王位',
@@ -3069,7 +3125,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'guru-nanak', name: '古鲁那纳克', nodes: [
+    id: 'guru-nanak', name: '古鲁那纳克', scope: 'world', nodes: [
       {
         id: 'nanak-talwandi', year: 1469, place: '塔尔万迪（今楠卡纳萨希卜）', area: 'southasia', location: [73.71, 31.45],
         title: '那纳克出生于旁遮普的塔尔万迪',
@@ -3099,7 +3155,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'nur-jahan', name: '努尔·贾汉', nodes: [
+    id: 'nur-jahan', name: '努尔·贾汉', scope: 'world', nodes: [
       {
         id: 'nur-jahan-kandahar', year: 1577, place: '坎大哈', area: 'centralasia', location: [65.66, 31.6],
         title: '努尔·贾汉出生于前往南亚途中的坎大哈',
@@ -3127,7 +3183,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'gulbadan-begum', name: '古尔巴丹公主', nodes: [
+    id: 'gulbadan-begum', name: '古尔巴丹公主', scope: 'world', nodes: [
       {
         id: 'gulbadan-kabul-birth', year: 1522, place: '喀布尔', area: 'centralasia', location: [69.18, 34.52],
         title: '古尔巴丹出生于巴布尔家族',
@@ -3158,7 +3214,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'guaman-poma', name: '费利佩·瓜曼·波马', nodes: [
+    id: 'guaman-poma', name: '费利佩·瓜曼·波马', scope: 'world', nodes: [
       {
         id: 'guaman-poma-sincos', year: 1594, place: '辛科斯 · 曼塔罗河谷', area: 'andes', location: [-75.387, -11.892],
         title: '瓜曼·波马在曼塔罗河谷参与土地调查',
@@ -3186,7 +3242,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'gelawdewos', name: '加拉德沃斯', nodes: [
+    id: 'gelawdewos', name: '加拉德沃斯', scope: 'world', nodes: [
       {
         id: 'gelawdewos-accession', year: 1540, place: '提格雷 · 达莫一带', area: 'africa', location: [39.29, 14.37],
         title: '加拉德沃斯在提格雷继承埃塞俄比亚王位',
@@ -3209,7 +3265,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'christopher-columbus', name: '克里斯托弗·哥伦布', nodes: [
+    id: 'christopher-columbus', name: '克里斯托弗·哥伦布', scope: 'world', nodes: [
       {
         id: 'columbus-palos', year: 1492, place: '帕洛斯港', area: 'europe', location: [-6.9, 37.225],
         title: '哥伦布率三艘船从帕洛斯启航',
@@ -3241,7 +3297,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'jacques-cartier', name: '雅克·卡蒂埃', nodes: [
+    id: 'jacques-cartier', name: '雅克·卡蒂埃', scope: 'world', nodes: [
       {
         id: 'cartier-gaspe', year: 1534, place: '加斯佩湾', area: 'northamerica', location: [-64.48, 48.84],
         title: '唐纳科纳对卡蒂埃在加斯佩竖立十字架提出抗议',
@@ -3281,7 +3337,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'donnacona', name: '唐纳科纳', nodes: [
+    id: 'donnacona', name: '唐纳科纳', scope: 'world', nodes: [
       {ref: 'cartier-gaspe'},
       {ref: 'cartier-stadacona'},
       {ref: 'cartier-seizes-donnacona'},
@@ -3289,7 +3345,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'samuel-de-champlain', name: '萨缪尔·德·尚普兰', nodes: [
+    id: 'samuel-de-champlain', name: '萨缪尔·德·尚普兰', scope: 'world', nodes: [
       {
         id: 'champlain-tadoussac', year: 1603, place: '塔杜萨克', area: 'northamerica', location: [-69.72, 48.14],
         title: '尚普兰到达萨格奈河口的贸易集会地',
@@ -3329,7 +3385,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'membertou', name: '梅姆伯图', nodes: [
+    id: 'membertou', name: '梅姆伯图', scope: 'world', nodes: [
       {
         id: 'membertou-hosts', year: 1605, place: '王家港', area: 'northamerica', location: [-65.61, 44.71],
         title: '米克马克首领梅姆伯图接待法国移民',
@@ -3357,7 +3413,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'gerardus-mercator', name: '杰拉杜斯·墨卡托', nodes: [
+    id: 'gerardus-mercator', name: '杰拉杜斯·墨卡托', scope: 'world', nodes: [
       {
         id: 'mercator-leuven', year: 1530, place: '鲁汶', area: 'europe', location: [4.7, 50.88],
         title: '墨卡托进入鲁汶大学',
@@ -3389,7 +3445,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'francis-xavier', name: '方济各·沙勿略', nodes: [
+    id: 'francis-xavier', name: '方济各·沙勿略', scope: 'world', nodes: [
       {
         id: 'xavier-goa', year: 1542, place: '果阿', area: 'southasia', location: [73.91, 15.5],
         title: '沙勿略抵达果阿',
@@ -3423,7 +3479,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: 'qiu-chuji', name: '丘处机', nodes: [
+    id: 'qiu-chuji', name: '丘处机', scope: 'huaxia', nodes: [
       {
         id: 'qiu-laizhou', year: 1220, place: '莱州', area: 'china', location: [119.94, 37.18],
         title: '丘处机从莱州启程西行',
@@ -3446,7 +3502,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "isaac-newton", name: "艾萨克·牛顿", nodes: [
+    id: "isaac-newton", name: "艾萨克·牛顿", scope: 'world', nodes: [
       {
         id: "newton-lucasian", year: 1669, place: "剑桥·三一学院", area: "europe", location: [0.115, 52.207],
         title: "牛顿出任卢卡斯数学教授", detail: "牛顿在剑桥接替巴罗担任教授，随后就光学等课题讲学。",
@@ -3461,7 +3517,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "james-watt", name: "詹姆斯·瓦特", nodes: [
+    id: "james-watt", name: "詹姆斯·瓦特", scope: 'world', nodes: [
       {
         id: "watt-glasgow", year: 1757, place: "格拉斯哥大学旧址", area: "europe", location: [-4.246, 55.86],
         title: "瓦特在格拉斯哥大学设立仪器作坊", detail: "大学为瓦特提供工作场所。他为师生制作和维修科学仪器，在这里接触到蒸汽机模型。",
@@ -3476,7 +3532,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "george-washington", name: "乔治·华盛顿", nodes: [
+    id: "george-washington", name: "乔治·华盛顿", scope: 'world', nodes: [
       {
         id: "washington-cambridge", year: 1775, place: "马萨诸塞·剑桥", area: "northamerica", location: [-71.12, 42.376],
         title: "华盛顿接掌大陆军", detail: "获大陆会议任命后，他抵达波士顿附近的营地，接掌围城的殖民地军队。",
@@ -3491,7 +3547,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "simon-bolivar", name: "西蒙·玻利瓦尔", nodes: [
+    id: "simon-bolivar", name: "西蒙·玻利瓦尔", scope: 'world', nodes: [
       {
         id: "bolivar-angostura", year: 1819, place: "安戈斯图拉", area: "southamerica", location: [-63.55, 8.145],
         title: "玻利瓦尔在安戈斯图拉发表演说", detail: "在奥里诺科河畔召开的代表会议上，玻利瓦尔就独立后的政府组织提出主张。",
@@ -3510,7 +3566,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "charles-darwin", name: "查尔斯·达尔文", nodes: [
+    id: "charles-darwin", name: "查尔斯·达尔文", scope: 'world', nodes: [
       {
         id: "darwin-beagle", year: 1831, place: "普利茅斯近海", area: "europe", location: [-4.184, 50.356],
         title: "达尔文搭乘“小猎犬”号出航", detail: "他作为博物学观察者离开英国，开始历时近五年的考察航程。",
@@ -3525,7 +3581,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "lin-zexu", name: "林则徐", nodes: [
+    id: "lin-zexu", name: "林则徐", scope: 'huaxia', nodes: [
       {
         id: "lin-guangzhou", year: 1839, place: "广州", area: "china", location: [113.264, 23.129],
         title: "林则徐抵达广州查禁鸦片", detail: "奉命赴粤的钦差大臣在广州督办禁烟，要求外商交出囤存的鸦片。",
@@ -3540,7 +3596,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "henry-dunant", name: "亨利·杜南", nodes: [
+    id: "henry-dunant", name: "亨利·杜南", scope: 'world', nodes: [
       {
         id: "dunant-solferino", year: 1859, place: "索尔费里诺", area: "europe", location: [10.566, 45.371],
         title: "杜南目睹索尔费里诺战役的伤亡", detail: "他协助平民救护伤员，并开始思考建立常设志愿救护组织。",
@@ -3559,7 +3615,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "abraham-lincoln", name: "亚伯拉罕·林肯", nodes: [
+    id: "abraham-lincoln", name: "亚伯拉罕·林肯", scope: 'world', nodes: [
       {
         id: "lincoln-inauguration", year: 1861, place: "华盛顿·国会大厦", area: "northamerica", location: [-77.009, 38.889],
         title: "林肯首次宣誓就任美国总统", detail: "在南方各州相继宣布退出联邦之际，林肯发表第一次就职演说。",
@@ -3578,7 +3634,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "louis-pasteur", name: "路易·巴斯德", nodes: [
+    id: "louis-pasteur", name: "路易·巴斯德", scope: 'world', nodes: [
       {
         id: "pasteur-lille", year: 1854, place: "里尔", area: "europe", location: [3.062, 50.632],
         title: "巴斯德出任里尔理学院院长", detail: "法国北部的产业需求促使他研究发酵过程，并与当地生产者建立联系。",
@@ -3593,7 +3649,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "kate-sheppard", name: "凯特·谢泼德", nodes: [
+    id: "kate-sheppard", name: "凯特·谢泼德", scope: 'world', nodes: [
       {
         id: "sheppard-petition", year: 1893, place: "基督城", area: "oceania", location: [172.591, -43.527],
         title: "谢泼德组织全国妇女选举权请愿", detail: "她与各地活动者征集并汇总签名，将大规模请愿送交新西兰议会。",
@@ -3612,7 +3668,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "marie-curie", name: "玛丽·居里", nodes: [
+    id: "marie-curie", name: "玛丽·居里", scope: 'world', nodes: [
       {
         id: "curie-paris", year: 1891, place: "巴黎·索邦", area: "europe", location: [2.343, 48.849],
         title: "玛丽赴巴黎学习物理", detail: "她从华沙前往巴黎大学读书，开始在法国从事物理与化学研究。",
@@ -3627,7 +3683,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "albert-einstein", name: "阿尔伯特·爱因斯坦", nodes: [
+    id: "albert-einstein", name: "阿尔伯特·爱因斯坦", scope: 'world', nodes: [
       {id: "einstein-relativity", place: "伯尔尼", chronicleTitle: "爱因斯坦在伯尔尼提出狭义相对论"},
       {
         id: "einstein-eth", year: 1912, place: "苏黎世联邦理工学院", area: "europe", location: [8.548, 47.376],
@@ -3642,7 +3698,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "sun-yat-sen", name: "孙中山", nodes: [
+    id: "sun-yat-sen", name: "孙中山", scope: 'huaxia', nodes: [
       {
         id: "sun-honolulu", year: 1894, place: "檀香山", area: "oceania", location: [-157.859, 21.31],
         title: "孙中山在檀香山组织兴中会", detail: "孙中山联合当地华侨建立团体，筹划推翻清廷、建设共和政体。",
@@ -3657,7 +3713,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "mahatma-gandhi", name: "莫罕达斯·甘地", nodes: [
+    id: "mahatma-gandhi", name: "莫罕达斯·甘地", scope: 'world', nodes: [
       {
         id: "gandhi-johannesburg", year: 1906, place: "约翰内斯堡", area: "africa", location: [28.043, -26.2],
         title: "甘地组织反对歧视性登记制度的集会", detail: "当地印度裔居民商议以非暴力抵抗应对德兰士瓦当局的强制登记。",
@@ -3672,7 +3728,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "nelson-mandela", name: "纳尔逊·曼德拉", nodes: [
+    id: "nelson-mandela", name: "纳尔逊·曼德拉", scope: 'world', nodes: [
       {
         id: "mandela-trial", year: 1964, place: "比勒陀利亚·司法宫", area: "africa", location: [28.187, -25.746],
         title: "曼德拉在里沃尼亚审判中受判终身监禁", detail: "他此前在法庭陈述自己对平等社会的追求，被判刑后长期关押于罗本岛等地。",
@@ -3687,7 +3743,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "tim-berners-lee", name: "蒂姆·伯纳斯－李", nodes: [
+    id: "tim-berners-lee", name: "蒂姆·伯纳斯－李", scope: 'world', nodes: [
       {id: "web-proposal", place: "日内瓦附近·欧洲核子研究中心", chronicleTitle: "伯纳斯－李提出万维网方案"},
       {
         id: "web-first", year: 1990, place: "日内瓦附近·欧洲核子研究中心", area: "europe", location: [6.055, 46.233],
@@ -3702,7 +3758,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "francis-collins", name: "弗朗西斯·柯林斯", nodes: [
+    id: "francis-collins", name: "弗朗西斯·柯林斯", scope: 'world', nodes: [
       {
         id: "collins-cf", year: 1989, place: "安娜堡·密歇根大学", area: "northamerica", location: [-83.739, 42.279],
         title: "柯林斯团队参与找到囊性纤维化相关基因", detail: "密歇根大学与多伦多的研究人员合作确定了相关基因，为这种遗传病的诊断与研究打开了新的途径。",
@@ -3717,7 +3773,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "kangxi-emperor", name: "康熙帝", nodes: [
+    id: "kangxi-emperor", name: "康熙帝", scope: 'huaxia', nodes: [
       {
         id: "kangxi-accession", year: 1661, place: "北京·紫禁城", area: "china", location: [116.397, 39.918],
         title: "玄烨即位", detail: "顺治帝去世后，年幼的玄烨在北京登基。索尼、苏克萨哈、遏必隆与鳌拜辅政。",
@@ -3736,7 +3792,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "mao-zedong", name: "毛泽东", nodes: [
+    id: "mao-zedong", name: "毛泽东", scope: 'huaxia', nodes: [
       {
         id: "mao-wenjia", year: 1927, place: "浏阳·文家市", area: "china", location: [114.125, 28.194],
         title: "毛泽东在文家市参加前委会议", detail: "秋收起义受挫后，会议决定放弃进攻长沙，转向农村地区。",
@@ -3751,7 +3807,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "deng-xiaoping", name: "邓小平", nodes: [
+    id: "deng-xiaoping", name: "邓小平", scope: 'huaxia', nodes: [
       {
         id: "deng-speech", year: 1978, place: "北京", area: "china", location: [116.319, 39.907],
         title: "邓小平在中央工作会议发表讲话", detail: "他在会议闭幕时提出解放思想、实事求是。几天后召开的十一届三中全会转变了党和国家的工作重点。",
@@ -3770,7 +3826,7 @@ window.ATLAS_PERSON_TRACKS = [
     ],
   },
   {
-    id: "wang-xuan", name: "王选", nodes: [
+    id: "wang-xuan", name: "王选", scope: 'huaxia', nodes: [
       {
         id: "wang-sample", year: 1979, place: "北京·北京大学", area: "china", location: [116.311, 39.993],
         title: "王选团队用汉字激光照排系统输出报纸样张", detail: "7月，研究团队用原理样机输出《汉字信息处理》，展示了高精度汉字在报纸版面上的排印效果。",
@@ -3788,4 +3844,700 @@ window.ATLAS_PERSON_TRACKS = [
       },
     ],
   },
+  {
+    id: "shang-yang", scope: "huaxia", name: "商鞅", nodes: [
+      {id: "shang-yang-yueyang", place: "栎阳", chronicleTitle: "秦孝公任用商鞅在栎阳变法"},
+      {
+        id: "shang-yang-xianyang", year: -350, place: "咸阳", area: "china", location: [108.85,34.4],
+        title: "商鞅在新都推行第二次变法", detail: "秦迁都咸阳后，商鞅继续推行县制，整顿田界和度量衡，把新的行政制度落实到各地。",
+        source: "《咸阳市志》卷五 · 商鞅", sourceUrl: "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xys_16200/201405/P020240923610952878171.pdf#page=57",
+      },
+      {
+        id: "shang-yang-title", year: -340, place: "咸阳", area: "china", location: [108.85,34.4],
+        title: "商鞅获封商君", detail: "商鞅击败魏军后回到咸阳，秦孝公把商、於一带的十五邑封给他。后世所称的“商君”由此而来。",
+        source: "《咸阳市志》卷五 · 商鞅", sourceUrl: "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xys_16200/201405/P020240923610952878171.pdf#page=57",
+      },
+    ],
+  },
+  {
+    id: "han-wudi", scope: "huaxia", name: "汉武帝刘彻", nodes: [
+      {id: "wudi-xiaolian", place: "长安", chronicleTitle: "汉武帝令郡国荐举孝廉"},
+      {id: "wudi-tui-en", place: "长安", chronicleTitle: "汉廷颁行推恩令"},
+      {id: "wudi-taixue", place: "长安", chronicleTitle: "汉廷为治经博士设置弟子员"},
+      {id: "wudi-wuzhu", place: "长安·上林苑", chronicleTitle: "汉廷把五铢钱铸造权收归中央"},
+      {ref: "sima-qian-calendar"},
+    ],
+  },
+  {
+    id: "ban-chao", scope: "huaxia", name: "班超", nodes: [
+      {
+        id: "ban-chao-yiwu", year: 73, place: "伊吾卢（今哈密西）", area: "china", location: [93.22,42.83],
+        title: "班超随窦固西征，抵达伊吾", detail: "班超以假司马身份随窦固军出塞。军队抵达今哈密一带后，他又奉命转赴西域各国。",
+        source: "《咸阳市志》卷五 · 班超", sourceUrl: "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xys_16200/201405/P020240923610952878171.pdf#page=186",
+      },
+      {
+        id: "ban-chao-shule", year: 74, place: "疏勒（今喀什一带）", area: "china", location: [75.99,39.47],
+        title: "班超在疏勒拥立新王", detail: "龟兹此前在疏勒另立国王。班超抵达后扶立原王兄之子忠，疏勒重新与汉朝往来。",
+        source: "中国哲学书电子化计划 · 班超", sourceUrl: "https://ctext.org/datawiki.pl?if=en&remap=gb&res=378389",
+      },
+      {
+        id: "ban-chao-protector", year: 91, place: "龟兹·它乾城（今库车西南）", area: "china", location: [82.75,41.58],
+        title: "班超出任西域都护", detail: "东汉恢复西域都护一职。班超驻节龟兹它乾城，从这里处理汉朝与塔里木盆地诸国的往来。",
+        source: "《洛阳通史》东汉大事记", sourceUrl: "https://oss.ly.gov.cn/upload-file/files/20241218/4bf4f3e74241441c9b6f9dc5f46ace8f.pdf#page=49",
+      },
+      {
+        id: "ban-chao-luoyang", year: 102, place: "雒阳", area: "china", location: [112.63,34.73],
+        title: "班超归抵雒阳", detail: "离开中原约三十年后，班超回到京城。汉和帝授他射声校尉，结束其在西域的任职。",
+        source: "《洛阳通史》东汉大事记", sourceUrl: "https://oss.ly.gov.cn/upload-file/files/20241218/4bf4f3e74241441c9b6f9dc5f46ace8f.pdf#page=49",
+      },
+    ],
+  },
+  {
+    id: "zhang-heng", scope: "huaxia", name: "张衡", nodes: [
+      {
+        id: "zhang-heng-court", year: 111, place: "雒阳", area: "china", location: [112.63,34.73],
+        title: "张衡应召入朝为郎中", detail: "张衡入朝后转向天文历法研究，后来任太史令，负责观测天象和掌管历法。",
+        source: "许昌市地震局 · 中国最早的地震记录", sourceUrl: "https://dzj.xuchang.gov.cn/jcyb/20220914/ef805538-fd2c-410d-924a-b33a1744f34c.html",
+      },
+      {
+        id: "zhang-heng-seismoscope", year: 132, place: "雒阳", area: "china", location: [112.63,34.73],
+        title: "张衡制成候风地动仪", detail: "《后汉书》记载，这台仪器用铜丸落下的方位报示远处地震的方向。",
+        source: "西藏自治区地震局 · 张衡地动仪", sourceUrl: "https://www.xizdzj.gov.cn/a/339.html",
+      },
+      {
+        id: "zhang-heng-hejian", year: 136, place: "河间国·乐成", area: "china", location: [116.12,38.19],
+        title: "张衡出任河间相", detail: "张衡离开京师，到河间国任相，从朝廷的天文与顾问工作转到地方治理。",
+        source: "江苏省纪委 · 张衡学以成名", sourceUrl: "https://www.jssjw.gov.cn/art/2015/1/6/art_437_32270.html",
+      },
+    ],
+  },
+  {
+    id: "wang-xizhi", scope: "huaxia", name: "王羲之", nodes: [
+      {
+        id: "wang-xizhi-kuaiji", year: 351, place: "会稽郡·山阴", area: "china", location: [120.58,30],
+        title: "王羲之出任会稽内史", detail: "王羲之兼领右军将军，治所在山阴。任内他与当地士人往来，此后世人也称他“王右军”。",
+        source: "浙江地方志 · 王羲之与会稽", sourceUrl: "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3192/site/attach/szb/szyj/szkw/201507/P020150721383203266902.pdf#page=95",
+      },
+      {id: "wang-xizhi-orchid", place: "会稽·兰亭", chronicleTitle: "王羲之在会稽兰亭写下诗集序"},
+      {
+        id: "wang-xizhi-jinting", year: 355, place: "剡县·金庭", area: "china", location: [121.04,29.57],
+        title: "王羲之辞官，退居金庭", detail: "辞去会稽内史后，王羲之迁居剡县金庭，结束在东晋的仕宦生涯。",
+        source: "新华网 · 王羲之隐居金庭", sourceUrl: "https://www.xinhuanet.com/politics/2017-01/24/c_129460044.htm",
+      },
+    ],
+  },
+  {
+    id: "empress-dowager-feng", scope: "huaxia", name: "冯太后", nodes: [
+      {
+        id: "feng-regency", year: 476, place: "平城", area: "china", location: [113.3,40.09],
+        title: "冯太后再次临朝听政", detail: "献文帝去世后，冯太后以太皇太后身份主持政务，孝文帝在她身边学习处理朝政。",
+        source: "河北省民族事务委员会 · 北魏文明太后", sourceUrl: "https://mw.hebei.gov.cn/system/2023/12/26/030270001.shtml",
+      },
+      {
+        id: "feng-salaries", year: 484, place: "平城", area: "china", location: [113.3,40.09],
+        title: "冯太后主持推行官俸制", detail: "北魏以官品定俸禄，并整顿官吏贪污。中央开始用制度化的俸给供养官员。",
+        source: "河北省民族事务委员会 · 北魏文明太后", sourceUrl: "https://mw.hebei.gov.cn/system/2023/12/26/030270001.shtml",
+      },
+      {id: "feng-equal-fields", place: "平城", chronicleTitle: "北魏颁行均田令"},
+      {
+        id: "feng-neighborhoods", year: 486, place: "平城", area: "china", location: [113.3,40.09],
+        title: "北魏采用三长制编管户籍", detail: "冯太后支持李冲的建议，设邻长、里长、党长，按户核实人口、征收赋役。",
+        source: "河北省民族事务委员会 · 北魏文明太后", sourceUrl: "https://mw.hebei.gov.cn/system/2023/12/26/030270001.shtml",
+      },
+    ],
+  },
+  {
+    id: "sui-wendi", scope: "huaxia", name: "隋文帝杨坚", nodes: [
+      {
+        id: "sui-wendi-throne", year: 581, place: "长安", area: "china", location: [108.86,34.3],
+        title: "杨坚即位，建立隋朝", detail: "北周静帝让位，杨坚在长安即皇帝位，以隋为国号，改元开皇。",
+        source: "《陕西省志》· 隋代纪事", sourceUrl: "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf#page=109",
+      },
+      {
+        id: "sui-wendi-daxing", year: 582, place: "龙首原·大兴城址", area: "china", location: [108.95,34.26],
+        title: "隋文帝下令营建大兴城", detail: "杨坚选择汉长安旧城东南的龙首原一带另建都城，宇文恺主持规划。此城后来成为唐长安城的基础。",
+        source: "西安市地方志办公室 · 隋大兴城、唐长安城遗址", sourceUrl: "https://xadfz.xa.gov.cn/xadq/rwxa/1960625284585664514.html",
+      },
+      {id: "sui-wendi-counties", place: "大兴城", chronicleTitle: "隋朝裁撤郡一级，改行州县两级制"},
+    ],
+  },
+  {
+    id: "tang-taizong", scope: "huaxia", name: "唐太宗李世民", nodes: [
+      {
+        id: "taizong-hulao", year: 621, place: "虎牢（今荥阳汜水）", area: "china", location: [113.15,34.84],
+        title: "李世民在虎牢击败窦建德", detail: "秦王李世民率唐军在虎牢击败前来救援洛阳的夏军，窦建德被俘，洛阳的王世充随后投降。",
+        source: "济宁市委党史研究院 · 李道宗", sourceUrl: "https://zgjnds.jining.gov.cn/art/2010/4/20/art_62661_2657007.html",
+      },
+      {id: "taizong-xuanwu", place: "长安", chronicleTitle: "玄武门事变后李世民即位"},
+      {
+        id: "taizong-jiucheng", year: 632, place: "麟游·九成宫", area: "china", location: [107.79,34.68],
+        title: "唐太宗临幸九成宫", detail: "太宗在九成宫避暑。当年魏征奉命撰文记述醴泉，欧阳询书丹，留下《九成宫醴泉铭》。",
+        source: "《麟游县志》· 九成宫纪事", sourceUrl: "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/bjs_16199/201405/P020240923612161614485.pdf#page=28",
+      },
+      {
+        id: "taizong-lingyan", year: 643, place: "长安·太极宫凌烟阁", area: "china", location: [108.95,34.27],
+        title: "唐太宗诏绘凌烟阁功臣像", detail: "太宗命阎立本画长孙无忌、魏征等二十四人的肖像，将开国功臣列入宫廷纪念。",
+        source: "《西安市志》· 贞观十七年", sourceUrl: "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xas_16198/201405/P020240923625160882829.pdf#page=73",
+      },
+      {ref: "taizong-xuanzang-luoyang"},
+    ],
+  },
+  {
+    id: "sima-guang", scope: "huaxia", name: "司马光", nodes: [
+      {
+        id: "sima-guang-tongzhi", year: 1066, place: "东京·开封府", area: "china", location: [114.35,34.8],
+        title: "司马光进呈《通志》八卷", detail: "司马光把从三家分晋到秦亡的编年史稿呈给宋英宗，获准设书局继续编修。",
+        source: "复旦大学通识教育中心 · 怎样读《资治通鉴》", sourceUrl: "https://gecc.fudan.edu.cn/show.aspx?flag=203&info_lb=296&info_id=1065",
+      },
+      {
+        id: "sima-guang-jingyan", year: 1067, place: "东京·开封府", area: "china", location: [114.35,34.8],
+        title: "司马光在经筵讲解新编通史", detail: "宋神宗听取司马光讲读，赐书名《资治通鉴》，取读往事以借鉴治道之意。",
+        source: "复旦大学通识教育中心 · 怎样读《资治通鉴》", sourceUrl: "https://gecc.fudan.edu.cn/show.aspx?flag=203&info_lb=296&info_id=1065",
+      },
+      {id: "sima-guang-zizhi", place: "西京·洛阳", chronicleTitle: "司马光等编成《资治通鉴》"},
+    ],
+  },
+  {
+    id: "wen-tianxiang", scope: "huaxia", name: "文天祥", nodes: [
+      {
+        id: "wen-tianxiang-ganzhou", year: 1275, place: "赣州", area: "china", location: [114.94,25.86], phase: "起兵",
+        title: "文天祥在赣州起兵勤王", detail: "元军向南宋都城推进，时任赣州知州的文天祥响应朝廷号召，募兵前往临安。",
+        source: "北京市东城区 · 文天祥", sourceUrl: "https://www.dcqjw.gov.cn/ljcq/lsbl/201404/t20140414_477589.html",
+      },
+      {
+        id: "wen-tianxiang-wupoling", year: 1279, place: "海丰·五坡岭", area: "china", location: [115.34,22.99], phase: "被俘",
+        title: "文天祥在五坡岭被俘", detail: "祥兴元年十二月，元军进至海丰，文天祥在县城以北的五坡岭被俘。此时按公历已是1279年初。",
+        source: "吉安文天祥纪念馆 · 生平简表", sourceUrl: "https://www.chinawriter.com.cn/n1/2023/0914/c404018-40077274.html",
+      },
+      {
+        id: "wen-tianxiang-zhengqi", year: 1281, place: "大都", area: "china", location: [116.42,39.94],
+        title: "文天祥在狱中写下《正气歌》", detail: "被押往元大都后，文天祥在狱中写下《正气歌》，借历代人物的事迹申明自己拒绝投降的选择。",
+        source: "《正气歌》写作背景", sourceUrl: "https://www.ydjjjc.gov.cn/info-17-763.html",
+      },
+    ],
+  },
+  {
+    id: "guo-shoujing", scope: "huaxia", name: "郭守敬", nodes: [
+      {
+        id: "guo-shoujing-xixia", year: 1264, place: "中兴府（今银川）", area: "china", location: [106.27,38.47],
+        title: "郭守敬勘修宁夏黄河旧渠", detail: "郭守敬在张文谦支持下查勘西夏故地的灌渠，修复失修的引水设施，使当地农田重新得到灌溉。",
+        source: "香港中文大学《中国文化研究所学报》· 元代水利", sourceUrl: "https://www.cuhk.edu.hk/ics/journal/articles/v37p163.pdf#page=6",
+      },
+      {id: "guo-shoujing-calendar", place: "大都", chronicleTitle: "《授时历》开始施行"},
+      {id: "guo-shoujing-canal", place: "大都·积水潭", chronicleTitle: "通惠河通航，漕船可直达元大都"},
+    ],
+  },
+  {
+    id: "qi-jiguang", scope: "huaxia", name: "戚继光", nodes: [
+      {
+        id: "qi-jiguang-huajie", year: 1561, place: "台州府·临海花街", area: "china", location: [121.16,28.85], phase: "交战",
+        title: "戚继光在花街击退来犯的倭寇", detail: "浙东沿海遇袭，戚继光率部赶回临海，在府城东南的花街取胜。这是当年台州多次交战中的一役。",
+        source: "台州市政协 · 戚继光台州抗倭故事", sourceUrl: "https://www.zjtzzx.gov.cn/art/2023/7/17/art_1229057093_58920102.html",
+      },
+      {
+        id: "qi-jiguang-pinghai", year: 1563, place: "兴化府·平海卫", area: "china", location: [119.27,25.19], phase: "收复",
+        title: "戚继光参与收复平海卫", detail: "戚继光与俞大猷、刘显等部会合，在谭纶统率下夺回平海卫，结束了当地卫城被占的局面。",
+        source: "福建省人民政府 · 平海卫城", sourceUrl: "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202401/t20240112_6378100.htm",
+      },
+      {
+        id: "qi-jiguang-jizhen", year: 1568, place: "蓟镇·三屯营", area: "china", location: [118.20,40.21],
+        title: "戚继光调往北方整顿边防", detail: "朝廷命戚继光总理蓟州、昌平、保定三镇练兵。此后他多年驻守北方，参与整修长城。",
+        source: "北京市密云区人民政府 · 蓟镇总兵戚继光", sourceUrl: "https://www.bjmy.gov.cn/stmy/zjmy/lsrw/202305/t20230531_97225.html",
+      },
+    ],
+  },
+  {
+    id: "song-yingxing", scope: "huaxia", name: "宋应星", nodes: [
+      {
+        id: "song-yingxing-exam", year: 1615, place: "南昌府", area: "china", location: [115.89,28.68],
+        title: "宋应星与兄长同科中举", detail: "宋应星在江西乡试中举，随后数度赴京会试。沿途见到的农事与手工业后来成为他的写作题材。",
+        source: "中国孔子网 · 宋应星生平", sourceUrl: "https://www.chinakongzi.org/baike/RENWU/QINGDAI/201711/t20171120_147665.htm",
+      },
+      {
+        id: "song-yingxing-fenyi", year: 1634, place: "袁州府·分宜", area: "china", location: [114.68,27.82],
+        title: "宋应星到分宜县学任教", detail: "出任县学教谕后，宋应星在赣西继续整理农工知识，为撰写《天工开物》搜集材料。",
+        source: "中国孔子网 · 宋应星生平", sourceUrl: "https://www.chinakongzi.org/baike/RENWU/QINGDAI/201711/t20171120_147665.htm",
+      },
+      {id: "song-yingxing-tiangong", place: "分宜", chronicleTitle: "宋应星刊行《天工开物》"},
+      {
+        id: "song-yingxing-bozhou", year: 1643, place: "亳州", area: "china", location: [115.78,33.86],
+        title: "宋应星出任亳州知州", detail: "明末战事已波及淮北。离开福建任职后，宋应星再度出仕，到亳州主持地方政务。",
+        source: "中国孔子网 · 宋应星生平", sourceUrl: "https://www.chinakongzi.org/baike/RENWU/QINGDAI/201711/t20171120_147665.htm",
+      },
+    ],
+  },
+  {
+    id: "zheng-chenggong", scope: "huaxia", name: "郑成功", nodes: [
+      {
+        id: "zheng-chenggong-nanjing", year: 1659, place: "江宁府（南京）", area: "china", location: [118.78,32.07],
+        title: "郑成功北伐至南京城下", detail: "郑成功、张煌言的船队溯长江而上。郑军在南京围城失利，撤回厦门，长江下游的清军据点得以保全。",
+        source: "驻香港公署 · 郑成功生平", sourceUrl: "https://quiz.hk.ocmfa.gov.cn/chn/dyjjs/ckzl/jwgs/200611/t20061117_7418821.htm",
+      },
+      {ref: "koxinga-landing-1661"},
+      {ref: "fort-zeelandia-surrenders"},
+    ],
+  },
+  {
+    id: "zheng-banqiao", scope: "huaxia", name: "郑板桥", nodes: [
+      {
+        id: "zheng-banqiao-jinshi", year: 1736, place: "京师·北京", area: "china", location: [116.4,39.92],
+        title: "郑板桥考中进士", detail: "此前以书画谋生的郑燮通过殿试，取得出任地方官的资格。“板桥”是他的号。",
+        source: "北京市文物局 · 郑板桥《衙斋听竹图轴》", sourceUrl: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738090/wwgs/622988/index.html",
+      },
+      {
+        id: "zheng-banqiao-fanxian", year: 1742, place: "范县（今莘县古城镇）", area: "china", location: [115.63,35.93],
+        title: "郑板桥赴范县为知县", detail: "郑板桥离开扬州一带的卖画生活，到山东范县治理县务。当地人的生计此后时常进入他的诗画。",
+        source: "北京市文物局 · 郑板桥《衙斋听竹图轴》", sourceUrl: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738090/wwgs/622988/index.html",
+      },
+      {
+        id: "zheng-banqiao-weixian", year: 1746, place: "潍县", area: "china", location: [119.1,36.71],
+        title: "郑板桥转任潍县知县", detail: "他在潍县处理灾荒救济，也以县署中的风竹作画题诗，将地方官所见的百姓处境写入竹画。",
+        source: "北京市文物局 · 郑板桥《衙斋听竹图轴》", sourceUrl: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738090/wwgs/622988/index.html",
+      },
+    ],
+  },
+  {
+    id: "dai-zhen", scope: "huaxia", name: "戴震", nodes: [
+      {
+        id: "dai-zhen-siku", year: 1773, place: "京师·四库全书馆", area: "china", location: [116.4,39.92],
+        title: "戴震入四库馆任纂修", detail: "纪昀推荐戴震进入新设的四库全书馆。他把考订文字、校核数学典籍的方法带入修书工作。",
+        source: "中国社会科学院 · 戴震", sourceUrl: "https://www.cssn.cn/zjzg/fzdj/202210/t20221026_5554076.shtml",
+      },
+      {
+        id: "dai-zhen-wujing", year: 1774, place: "京师·四库全书馆", area: "china", location: [116.4,39.92],
+        title: "戴震辑出《五经算术》", detail: "戴震在《永乐大典》散见的篇章中辨认数学旧籍，把材料重新编次，辑成《五经算术》。",
+        source: "香港理工大学 · 戴震的知识来源与学思转折", sourceUrl: "https://theses.lib.polyu.edu.hk/bitstream/200/11236/3/5711.pdf#page=213",
+      },
+      {
+        id: "dai-zhen-jiuzhang", year: 1775, place: "京师·四库全书馆", area: "china", location: [116.4,39.92],
+        title: "戴震辑校《九章算术》等古算书", detail: "戴震继续从《永乐大典》中整理出《周髀算经》《九章算术》和《海岛算经》，使这些著作重新以独立文本流传。",
+        source: "香港理工大学 · 戴震的知识来源与学思转折", sourceUrl: "https://theses.lib.polyu.edu.hk/bitstream/200/11236/3/5711.pdf#page=213",
+      },
+    ],
+  },
+  {
+    id: "zhang-jian-industrialist", scope: "huaxia", name: "张謇", nodes: [
+      {
+        id: "zhang-jian-dasheng", year: 1899, place: "通州·唐家闸", area: "china", location: [120.8,32.07],
+        title: "张謇筹办的大生纱厂开车", detail: "经过数年筹资和建设，大生纱厂在唐家闸开工生产。棉花产区的农户、纱厂和纱布市场由此联系起来。",
+        source: "中国机械工程学会 · 大生纱厂", sourceUrl: "https://museum.cmes.org/machinery/mechanism/detail/76639a4310314829b5b2bd158ad0dbf1",
+      },
+      {
+        id: "zhang-jian-normal-school", year: 1903, place: "通州·千佛寺旧址", area: "china", location: [120.87,32.01],
+        title: "张謇创办的通州师范学校开学", detail: "张謇选定通州城东南的千佛寺筹建学校。首届学生入学，开始接受专门面向小学教师的训练。",
+        source: "《江海文化丛书·张謇》", sourceUrl: "https://tsjyb.jsbc.edu.cn/_upload/article/files/75/69/7346c62b453cbd4126bdc45fd5a0/e6056f66-0733-487a-8d60-5167bc85cd19.pdf#page=92",
+      },
+      {
+        id: "zhang-jian-museum", year: 1905, place: "通州·濠南", area: "china", location: [120.87,32.01],
+        title: "张謇创立南通博物苑", detail: "张謇在濠河边创设博物苑，以实物展示自然、历史与艺术，让学校教学有了可以观察和比较的标本。",
+        source: "《南通年鉴》· 南通博物苑", sourceUrl: "https://www.nantong.gov.cn/govdiropen/nj/2019.pdf#page=65",
+      },
+    ],
+  },
+  {
+    id: "zhan-tianyou", scope: "huaxia", name: "詹天佑", nodes: [
+      {
+        id: "zhan-tianyou-yale", year: 1881, place: "纽黑文·耶鲁大学", area: "northamerica", location: [-72.93,41.31],
+        title: "詹天佑完成耶鲁大学工程学业", detail: "作为清政府派往美国的留学生，詹天佑在耶鲁研习土木工程和铁路，毕业当年回到中国。",
+        source: "《人民周刊》· 詹天佑", sourceUrl: "https://paper.people.com.cn/rmzk/html/2017-10/13/content_1810612.htm",
+      },
+      {
+        id: "zhan-tianyou-railway", year: 1905, place: "京师·丰台", area: "china", location: [116.29,39.86],
+        title: "詹天佑主持勘建京张铁路", detail: "京张铁路从丰台一带向张家口延伸。詹天佑带队踏勘关沟山区，为全线选择路线。",
+        source: "《人民周刊》· 詹天佑", sourceUrl: "https://paper.people.com.cn/rmzk/html/2017-10/13/content_1810612.htm",
+      },
+      {
+        id: "zhan-tianyou-zhangjiakou", year: 1909, place: "张家口", area: "china", location: [114.9,40.82],
+        title: "詹天佑主持修建的京张铁路全线通车", detail: "线路越过八达岭抵达张家口。中国工程师主持勘测和施工的这条干线将京师铁路网接到塞外。",
+        source: "《人民周刊》· 詹天佑", sourceUrl: "https://paper.people.com.cn/rmzk/html/2017-10/13/content_1810612.htm",
+      },
+    ],
+  },
+  {
+    id: "qiu-jin", scope: "huaxia", name: "秋瑾", nodes: [
+      {
+        id: "qiu-jin-tokyo", year: 1905, place: "东京", area: "eastasia", location: [139.76,35.68],
+        title: "秋瑾在东京加入中国同盟会", detail: "赴日求学期间，秋瑾参加同盟会，并承担浙江方面的联络工作。",
+        source: "新华社 · 秋瑾", sourceUrl: "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4808793.html",
+      },
+      {
+        id: "qiu-jin-periodical", year: 1907, place: "上海", area: "china", location: [121.48,31.23],
+        title: "秋瑾在上海创办《中国女报》", detail: "这份妇女刊物讨论女学、职业和婚姻，给女性作者留下以自己的声音参与公共议论的版面。",
+        source: "新华社 · 秋瑾", sourceUrl: "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4808793.html",
+      },
+      {
+        id: "qiu-jin-school", year: 1907, place: "绍兴·大通学堂", area: "china", location: [120.58,30],
+        title: "秋瑾在绍兴主持大通学堂", detail: "创办报刊后，秋瑾回到绍兴，将学堂与浙江革命团体的组织活动联系起来。",
+        source: "上海市民政局 · 秋瑾纪事", sourceUrl: "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html",
+      },
+    ],
+  },
+  {
+    id: "cai-yuanpei", scope: "huaxia", name: "蔡元培", nodes: [
+      {
+        id: "cai-yuanpei-schools", year: 1902, place: "上海", area: "china", location: [121.47,31.23],
+        title: "蔡元培在上海创办爱国学社和爱国女校", detail: "蔡元培参与组织中国教育会，并与同人办学。爱国女校让女子也能接受新式课程。",
+        source: "中国海洋大学档案馆 · 蔡元培", sourceUrl: "https://archives.ouc.edu.cn/2017/0822/c9750a69153/page.htm",
+      },
+      {
+        id: "cai-yuanpei-education", year: 1912, place: "南京", area: "china", location: [118.8,32.05],
+        title: "蔡元培出任临时政府教育总长", detail: "在南京临时政府，他参与制定新教育方针，着手改革清末留下的课程与学校制度。",
+        source: "中国海洋大学档案馆 · 蔡元培", sourceUrl: "https://archives.ouc.edu.cn/2017/0822/c9750a69153/page.htm",
+      },
+      {
+        id: "cai-yuanpei-pku", year: 1917, place: "北京·北京大学", area: "china", location: [116.41,39.93],
+        title: "蔡元培到北京大学履任校长", detail: "他延聘不同学派的教师，主张教授参与治校，将大学的重心放在学术研究上。",
+        source: "北京大学图书馆 · 蔡元培", sourceUrl: "https://lib.pku.edu.cn/portal/bggk/bgjs/lishiyange/caiyuanpei",
+      },
+    ],
+  },
+  {
+    id: "lu-xun", scope: "huaxia", name: "鲁迅", nodes: [
+      {
+        id: "lu-xun-sendai", year: 1904, place: "仙台·医学专门学校", area: "eastasia", location: [140.86,38.26],
+        title: "周树人入仙台医学专门学校", detail: "日后以鲁迅为笔名的周树人来到仙台学医，结识教授解剖学的藤野严九郎。",
+        source: "日本东北大学史料馆 · 鲁迅和东北大学", sourceUrl: "https://www.archives.tohoku.ac.jp/luxun/cn/",
+      },
+      {
+        id: "lu-xun-madman", year: 1918, place: "北京·绍兴会馆", area: "china", location: [116.38,39.89],
+        title: "鲁迅发表《狂人日记》", detail: "周树人在北京写成这篇白话小说，发表于《新青年》。他首次将“鲁迅”作为自己的笔名。",
+        source: "故宫博物院 · 鲁迅", sourceUrl: "https://www.dpm.org.cn/lemmas/241203.html",
+      },
+      {
+        id: "lu-xun-left-league", year: 1930, place: "上海·中华艺术大学", area: "china", location: [121.48,31.27],
+        title: "鲁迅参加中国左翼作家联盟成立大会", detail: "在上海，鲁迅与其他作家共同发起左联，在成立大会上谈论作家的社会责任和文学工作。",
+        source: "日本东北大学史料馆 · 鲁迅和东北大学", sourceUrl: "https://www.archives.tohoku.ac.jp/luxun/cn/",
+      },
+    ],
+  },
+  {
+    id: "soong-ching-ling", scope: "huaxia", name: "宋庆龄", nodes: [
+      {
+        id: "soong-shanghai-hospital", year: 1932, place: "上海", area: "china", location: [121.47,31.24],
+        title: "宋庆龄在上海组织伤兵救护", detail: "一二八事变后，宋庆龄到前线慰问十九路军，筹办国民伤兵医院，向社会募集救护资源。",
+        source: "全国政协 · 宋庆龄", sourceUrl: "https://www.cppcc.gov.cn/2011/06/27/ARTI1309159173171135.shtml",
+      },
+      {
+        id: "soong-defence-league", year: 1938, place: "香港·九龙", area: "china", location: [114.17,22.31],
+        title: "宋庆龄在香港发起保卫中国同盟", detail: "保盟联系海外团体，募集并转运医疗物资，使战区的医院和救济机构得到国际援助。",
+        source: "宋庆龄故居 · 宋庆龄在香港", sourceUrl: "https://www.sql.org.cn/yjdt/5447.html",
+      },
+      {
+        id: "soong-cppcc", year: 1949, place: "北平·中南海怀仁堂", area: "china", location: [116.38,39.91],
+        title: "宋庆龄参加政协第一届全体会议", detail: "她应邀从上海北上，在会议上当选为中央人民政府副主席。",
+        source: "全国政协 · 宋庆龄", sourceUrl: "https://www.cppcc.gov.cn/2011/06/27/ARTI1309159173171135.shtml",
+      },
+    ],
+  },
+  {
+    id: "tao-xingzhi", scope: "huaxia", name: "陶行知", nodes: [
+      {
+        id: "tao-xingzhi-xiaozhuang", year: 1927, place: "南京·晓庄", area: "china", location: [118.83,32.12],
+        title: "陶行知创办晓庄试验乡村师范", detail: "师生走进村庄，把劳动、社会调查同教学结合在一起，尝试培养能在农村长期工作的教师。",
+        source: "中国民主同盟 · 陶行知", sourceUrl: "https://www.zkmm.gov.cn/Item/Show.asp?d=4186&m=1",
+      },
+      {
+        id: "tao-xingzhi-shanhai", year: 1932, place: "上海·大场", area: "china", location: [121.41,31.3],
+        title: "陶行知创办山海工学团", detail: "工学团把学习与生产劳动结合起来，并鼓励学会读书的孩子再把所学教给身边的人。",
+        source: "中国民主同盟 · 陶行知", sourceUrl: "https://www.zkmm.gov.cn/Item/Show.asp?d=4186&m=1",
+      },
+      {
+        id: "tao-xingzhi-yucai", year: 1939, place: "合川·草街", area: "china", location: [106.4,29.99],
+        title: "陶行知创办育才学校", detail: "抗战期间，陶行知等人在合川草街安置和教育流离失所的儿童，让他们既能学习文化课程，也能发展音乐、美术等专长。",
+        source: "重庆市档案馆 · 陶行知的教育救亡故事", sourceUrl: "https://jda.cq.gov.cn/web/article/web/content_1462816505140899840.html",
+      },
+    ],
+  },
+  {
+    id: "lin-huiyin", scope: "huaxia", name: "林徽因", nodes: [
+      {
+        id: "lin-huiyin-penn", year: 1927, place: "费城·宾夕法尼亚大学", area: "northamerica", location: [-75.19,39.95],
+        title: "林徽因在宾夕法尼亚大学完成学业", detail: "当时建筑系限制女性入读。林徽因在美术系取得学位，同时修读建筑课程，为日后的设计与实测工作积累训练。",
+        source: "清华大学 · 林徽因与建筑教育", sourceUrl: "https://www.tsinghua.edu.cn/info/1182/111612.htm",
+      },
+      {
+        id: "lin-huiyin-foguang", year: 1937, place: "五台·佛光寺东大殿", area: "china", location: [113.39,38.87],
+        title: "林徽因、梁思成等考察佛光寺东大殿", detail: "营造学社调查队测绘殿宇，林徽因辨读梁下题记。题记与石经幢纪年互证，使唐代木构的年代得到确认。",
+        source: "清华大学出版社 · 林徽因生平", sourceUrl: "https://www.tup.tsinghua.edu.cn/bookscenter/bookauthorbrief?id=10705901",
+      },
+      {
+        id: "lin-huiyin-emblem", year: 1950, place: "北京·清华园", area: "china", location: [116.32,40],
+        title: "林徽因参加国徽设计", detail: "林徽因与清华营建系同人参与国徽设计，讨论构图、纹样与色彩，将建筑和工艺美术经验用于国家象征的设计。",
+        source: "清华校友总会 · 林徽音先生年谱", sourceUrl: "https://www.tsinghua.org.cn/info/1952/37752.htm",
+      },
+    ],
+  },
+  {
+    id: "liang-sicheng", scope: "huaxia", name: "梁思成", nodes: [
+      {
+        id: "liang-sicheng-northeastern", year: 1928, place: "奉天（今沈阳）·东北大学", area: "china", location: [123.43,41.84],
+        title: "梁思成在东北大学创办建筑系", detail: "梁思成回国后在东北大学主持建筑系工作，开设设计和建筑史等课程。",
+        source: "清华大学 · 梁思成与中国建筑史", sourceUrl: "https://www.tsinghua.edu.cn/info/1925/75833.htm",
+      },
+      {ref: "lin-huiyin-foguang"},
+      {
+        id: "liang-sicheng-tsinghua", year: 1946, place: "北平·清华园", area: "china", location: [116.32,40],
+        title: "梁思成在清华创办建筑系", detail: "抗战结束后，梁思成返回清华园，主持建筑系教学，把设计训练同中国建筑史及古建调查结合起来。",
+        source: "清华大学 · 百年梁思成", sourceUrl: "https://www.tsinghua.edu.cn/info/2030/78707.htm",
+      },
+    ],
+  },
+  {
+    id: "mei-lanfang", scope: "huaxia", name: "梅兰芳", nodes: [
+      {
+        id: "mei-lanfang-change", year: 1915, place: "北京·吉祥园", area: "china", location: [116.41,39.92],
+        title: "梅兰芳首演《嫦娥奔月》", detail: "这一出古装新戏把戏曲身段、舞蹈与新的舞台灯光结合起来，成为梅兰芳探索京剧表演的一次尝试。",
+        source: "中国文联 · 梅兰芳年谱", sourceUrl: "https://www.cflac.org.cn/rwsy/wysmr/zgysmr/201305/t20130513_189376.html",
+      },
+      {
+        id: "mei-lanfang-tokyo", year: 1919, place: "东京·帝国剧场", area: "eastasia", location: [139.76,35.68],
+        title: "梅兰芳首次访日演出", detail: "梅兰芳应东京帝国剧场之邀率剧团访日，以《天女散花》等剧目向日本观众介绍京剧。",
+        source: "中国文联 · 梅兰芳年谱", sourceUrl: "https://www.cflac.org.cn/rwsy/wysmr/zgysmr/201305/t20130513_189376.html",
+      },
+      {
+        id: "mei-lanfang-newyork", year: 1930, place: "纽约·百老汇", area: "northamerica", location: [-73.98,40.76],
+        title: "梅兰芳在纽约公演京剧", detail: "在首次访美巡演中，梅兰芳把京剧带上纽约舞台。剧团为当地观众准备了英文说明，以便理解程式动作。",
+        source: "中国文联 · 梅兰芳年谱", sourceUrl: "https://www.cflac.org.cn/rwsy/wysmr/zgysmr/201305/t20130513_189376.html",
+      },
+      {
+        id: "mei-lanfang-return", year: 1945, place: "上海·美琪大戏院", area: "china", location: [121.46,31.23],
+        title: "梅兰芳重返上海舞台", detail: "抗战胜利后，他与俞振飞在美琪大戏院合作演出昆曲《断桥》《游园惊梦》，结束多年停演。",
+        source: "中国文联 · 梅兰芳年谱", sourceUrl: "https://www.cflac.org.cn/rwsy/wysmr/zgysmr/201305/t20130513_189376.html",
+      },
+    ],
+  },
+  {
+    id: "hua-luogeng", scope: "huaxia", name: "华罗庚", nodes: [
+      {
+        id: "hua-luogeng-tsinghua", year: 1931, place: "北平·清华园", area: "china", location: [116.32,40],
+        title: "华罗庚进入清华大学数学系工作", detail: "华罗庚自学数学，在论文里指出一种五次方程解法的错误。熊庆来注意到这篇文章，将他延请到清华。",
+        source: "中国科学院 · 华罗庚的数学研究", sourceUrl: "https://www.cas.cn/xzfc/202206/t20220608_4837332.shtml",
+      },
+      {
+        id: "hua-luogeng-cambridge", year: 1936, place: "剑桥·剑桥大学", area: "europe", location: [0.12,52.21],
+        title: "华罗庚赴剑桥研究数论", detail: "他在剑桥研究华林问题等解析数论课题，陆续发表论文，与英国数学界建立交流。",
+        source: "中国科学院 · 华罗庚的数学研究", sourceUrl: "https://www.cas.cn/xzfc/202206/t20220608_4837332.shtml",
+      },
+      {
+        id: "hua-luogeng-kunming", year: 1938, place: "昆明·西南联合大学", area: "china", location: [102.7,25.05],
+        title: "华罗庚回国任教西南联大", detail: "从英国回国后，华罗庚在昆明一边授课一边继续研究素数，抗战期间写成《堆垒素数论》。",
+        source: "中国科学院 · 华罗庚的数学研究", sourceUrl: "https://www.cas.cn/xzfc/202206/t20220608_4837332.shtml",
+      },
+    ],
+  },
+  {
+    id: "wu-chien-shiung", scope: "huaxia", name: "吴健雄", nodes: [
+      {
+        id: "wu-chien-shiung-nanjing", year: 1934, place: "南京·中央大学", area: "china", location: [118.8,32.06],
+        title: "吴健雄从中央大学物理系毕业", detail: "在南京接受系统的物理训练后，她开始从事实验研究，随后前往美国深造。",
+        source: "美国国家公园管理局 · 吴健雄生平", sourceUrl: "https://home.nps.gov/people/dr-chien-shiung-wu-the-first-lady-of-physics.htm",
+      },
+      {
+        id: "wu-chien-shiung-berkeley", year: 1940, place: "伯克利·加州大学", area: "northamerica", location: [-122.26,37.87],
+        title: "吴健雄在伯克利获得物理学博士学位", detail: "她在加州大学从事实验核物理研究，并在此完成博士论文。",
+        source: "加州大学伯克利分校 · 吴健雄", sourceUrl: "https://ue.berkeley.edu/node/826",
+      },
+      {
+        id: "wu-chien-shiung-parity", year: 1956, place: "华盛顿·美国国家标准局旧址", area: "northamerica", location: [-77.065,38.94],
+        title: "吴健雄与合作者检验宇称守恒", detail: "实验发现弱相互作用中的物理过程可区分左右。结果在次年公布，为现代粒子物理提供了重要的实验证据。",
+        source: "美国物理学会 · 吴健雄实验史迹", sourceUrl: "https://www.aps.org/funding-recognition/historic-sites/nbs",
+      },
+    ],
+  },
+  {
+    id: "yuan-longping", scope: "huaxia", name: "袁隆平", nodes: [
+      {
+        id: "yuan-longping-anjiang", year: 1953, place: "黔阳·安江农校", area: "china", location: [110.15,27.31],
+        title: "袁隆平到安江农校任教", detail: "从西南农学院毕业后，袁隆平在湖南安江教授作物育种，并在学校的实验田观察水稻。",
+        source: "怀化市人民政府 · 安江农校", sourceUrl: "https://www.huaihua.gov.cn/huaihua/c101115/201911/4397fd8ded8646a9a6fc7a014849f1cd.shtml",
+      },
+      {
+        id: "yuan-longping-rice", year: 1964, place: "安江农校·实习农场", area: "china", location: [110.15,27.31],
+        title: "袁隆平在稻田找到雄性不育植株", detail: "这株稻成为他研究水稻杂交的重要材料。此后他继续在周边田间寻找同类植株并记录结果。",
+        source: "湖南省粮食和物资储备局 · 袁隆平大事年表", sourceUrl: "https://lshwzcbj.hunan.gov.cn/xxgk/gzdt/zwdt/200706/t20070601_3268615.html",
+      },
+      {
+        id: "yuan-longping-center", year: 1984, place: "长沙·马坡岭", area: "china", location: [113.09,28.21],
+        title: "袁隆平主持湖南杂交水稻研究中心", detail: "湖南杂交水稻研究中心成立，袁隆平出任主任，研究人员在这里开展育种与合作交流。",
+        source: "湖南省粮食和物资储备局 · 袁隆平大事年表", sourceUrl: "https://lshwzcbj.hunan.gov.cn/xxgk/gzdt/zwdt/200706/t20070601_3268615.html",
+      },
+      {
+        id: "yuan-longping-irri", year: 1992, place: "菲律宾·洛斯巴尼奥斯", area: "eastasia", location: [121.25,14.17],
+        title: "袁隆平率团参加国际杂交水稻研讨会", detail: "袁隆平与中国代表团来到国际水稻研究所，把国内杂交水稻研究进展带到国际同行的讨论中。",
+        source: "湖南省粮食和物资储备局 · 袁隆平大事年表", sourceUrl: "https://lshwzcbj.hunan.gov.cn/xxgk/gzdt/zwdt/200706/t20070601_3268615.html",
+      },
+    ],
+  },
+  {
+    id: "tu-youyou", scope: "huaxia", name: "屠呦呦", nodes: [
+      {
+        id: "tu-youyou-institute", year: 1955, place: "北京·中医研究院", area: "china", location: [116.43,39.94],
+        title: "屠呦呦进入中医研究院工作", detail: "从北京医学院药学系毕业后，她开始从事中药研究，后来主持抗疟药物研究组。",
+        source: "科技部 · 屠呦呦生平", sourceUrl: "https://www.most.gov.cn/ztzl/tyy/rwjs/201510/t20151006_121867.html",
+      },
+      {
+        id: "tu-youyou-qinghao", year: 1971, place: "北京·中医研究院", area: "china", location: [116.43,39.94],
+        title: "屠呦呦团队取得青蒿抗疟实验进展", detail: "在此之前，多轮实验未能得出稳定的结果。1971年，研究组在青蒿研究上取得突破，推动了后续临床研究。",
+        source: "科技日报 · 青蒿素研究历程", sourceUrl: "https://www.most.gov.cn/ztzl/tyy/mtbd/201510/t20151006_121875.html",
+      },
+      {
+        id: "tu-youyou-nanjing", year: 1972, place: "南京", area: "china", location: [118.79,32.04],
+        title: "屠呦呦在南京报告青蒿抗疟结果", detail: "她在全国抗疟研究协作会议上报告前一年的发现，使其他地区的合作团队得以继续验证。",
+        source: "科技部 · 屠呦呦生平", sourceUrl: "https://www.most.gov.cn/ztzl/tyy/rwjs/201510/t20151006_121867.html",
+      },
+      {
+        id: "tu-youyou-who", year: 1981, place: "北京", area: "china", location: [116.4,39.91],
+        title: "屠呦呦在国际会议介绍青蒿素研究", detail: "在世界卫生组织参与召开的会议上，她报告青蒿素的化学研究，向国际同行介绍中国科研团队的工作。",
+        source: "上海市关心下一代工作委员会 · 屠呦呦", sourceUrl: "https://www.shlgbj.gov.cn/gx/article/2692",
+      },
+    ],
+  },
+  {
+    id: "bing-xin", scope: "huaxia", name: "冰心", nodes: [
+      {
+        id: "bing-xin-chenbao", year: 1919, place: "北京", area: "china", location: [116.39,39.91],
+        title: "冰心开始在《晨报》发表作品", detail: "谢婉莹在五四运动后发表《二十一日听审的感想》及小说《两个家庭》，开始关注家庭与社会改革。",
+        source: "中国侨联 · 冰心传略", sourceUrl: "https://www.chinaql.org/n1/2021/0730/c437203-32176148.html",
+      },
+      {
+        id: "bing-xin-readers", year: 1923, place: "上海", area: "china", location: [121.49,31.24],
+        title: "冰心赴美前给小读者写通信", detail: "从北京南下、在上海候船以及随后横渡太平洋期间，她陆续写信给国内儿童读者，这些文字后来编入《寄小读者》。",
+        source: "清华大学校史馆 · 冰心与《寄小读者》", sourceUrl: "https://xsg.tsinghua.edu.cn/info/1004/2917.htm",
+      },
+      {
+        id: "bing-xin-wellesley", year: 1926, place: "韦尔斯利·韦尔斯利学院", area: "northamerica", location: [-71.31,42.29],
+        title: "冰心在韦尔斯利学院完成学业", detail: "冰心在美国研习文学，取得硕士学位后回国任教，并继续面向儿童写作。",
+        source: "韦尔斯利学院 · 冰心", sourceUrl: "https://www1.wellesley.edu/ealc/alum-corner/chinese-alumnae-corner/bing-xin-1926",
+      },
+      {
+        id: "bing-xin-tokyo", year: 1949, place: "东京·东京大学", area: "eastasia", location: [139.76,35.71],
+        title: "冰心在东京大学讲授中国新文学", detail: "旅日期间，冰心向日本学生介绍中国现代文学，在课堂上延续她的写作和中日文化交流工作。",
+        source: "烟台市芝罘区 · 冰心", sourceUrl: "https://www.zhifu.gov.cn/art/2024/5/11/art_51893_1989762.html",
+      },
+    ],
+  },
+  {
+    id:'empress-lu-zhi', name:'吕雉', scope:'huaxia', nodes:[
+      {
+        id:'lu-zhi-regency', year:-188, place:'长安', area:'china', location:[108.86,34.30],
+        title:'吕雉临朝称制', detail:'惠帝去世，继位的少帝年幼。吕雉以皇太后的身份主持朝政，朝廷的诏令由她颁行。',
+        source:'班固《汉书》· 高后纪', sourceUrl:'https://zh.wikisource.org/zh-hans/漢書/卷003'
+      },
+      {
+        id:'lu-zhi-penal-edict', year:-187, place:'长安', area:'china', location:[108.86,34.30],
+        title:'吕雉下诏废除三族罪和妖言令', detail:'惠帝生前曾提议废除这两项法令，未及定案。吕雉在临朝后的第一个春天颁诏施行。',
+        source:'班固《汉书》· 高后纪', sourceUrl:'https://zh.wikisource.org/zh-hans/漢書/卷003'
+      },
+      {
+        id:'lu-zhi-merit-register', year:-186, place:'长安', area:'china', location:[108.86,34.30],
+        title:'吕雉命议定开国列侯的朝班', detail:'吕雉要求按功劳确定列侯上朝时的位次。陈平、周勃等与列侯议定之后，奏请把记录藏入高庙，以便后人承袭。',
+        source:'班固《汉书》· 高后纪', sourceUrl:'https://zh.wikisource.org/zh-hans/漢書/卷003'
+      },
+      {
+        id:'lu-zhi-palace-guards', year:-180, place:'长安', area:'china', location:[108.86,34.30],
+        title:'吕雉临终前把京师军权交给吕氏', detail:'吕雉病重，命吕禄统北军、吕产掌南军。她去世后，大臣与刘氏宗室夺取兵权，迎代王刘恒入京。',
+        source:'司马迁《史记》· 吕太后本纪', sourceUrl:'https://zh.wikisource.org/zh-hans/史記/卷009'
+      }
+    ]
+  },
+  {
+    id:'emperor-wen-of-han', name:'汉文帝刘恒', scope:'huaxia', nodes:[
+      {
+        id:'liu-heng-accession', year:-180, place:'长安', area:'china', location:[108.86,34.30],
+        title:'刘恒从代国入京即位', detail:'吕氏失势后，陈平、周勃等迎代王刘恒入长安。刘恒在代王邸接受帝位，当晚进入未央宫。',
+        source:'班固《汉书》· 文帝纪', sourceUrl:'https://zh.wikisource.org/zh-hans/漢書/卷004'
+      },
+      {
+        id:'liu-heng-criticism', year:-178, place:'长安', area:'china', location:[108.86,34.30],
+        title:'汉文帝下诏除去诽谤妖言之罪', detail:'汉文帝指出，以议论君上治罪，会使臣民隐去实情，皇帝也无从得知过失。他下诏撤去这项罪名。',
+        source:'班固《汉书》· 文帝纪', sourceUrl:'https://zh.wikisource.org/zh-hans/漢書/卷004'
+      },
+      {id:'liu-heng-penal-reform',place:'长安',chronicleTitle:'缇萦上书后，汉文帝改革肉刑'},
+      {
+        id:'liu-heng-land-tax', year:-167, place:'长安', area:'china', location:[108.86,34.30],
+        title:'汉文帝下诏免除田租', detail:'文帝以劝农为由，免去按耕地收成征收的田租。同一年的诏令还要求给孤寡者发放布帛和丝絮。',
+        source:'班固《汉书》· 文帝纪', sourceUrl:'https://zh.wikisource.org/zh-hans/漢書/卷004'
+      }
+    ]
+  },
+  {
+    id:'emperor-guangwu-liu-xiu', name:'汉光武帝刘秀', scope:'huaxia', nodes:[
+      {ref:'kunyang-23'},
+      {
+        id:'liu-xiu-luoyang', year:25, place:'洛阳 · 南宫', area:'china', location:[112.63,34.72],
+        title:'刘秀定都洛阳', detail:'刘秀在河北称帝，建元建武。同年他进入洛阳，在南宫却非殿驻跸，确定这里为汉朝都城。',
+        source:'范晔《后汉书》· 光武帝纪上', sourceUrl:'https://zh.wikisource.org/zh-hans/後漢書/卷1上'
+      },
+      {ref:'yiyang-chimei-27'},
+      {
+        id:'liu-xiu-land-tax', year:30, place:'洛阳', area:'china', location:[112.63,34.73],
+        title:'刘秀恢复田租三十税一', detail:'军队屯田已有积粮，刘秀下诏结束战时按收成十分取一的税率，各郡国恢复按三十分之一征收田租。',
+        source:'范晔《后汉书》· 光武帝纪下', sourceUrl:'https://zh.wikisource.org/zh-hans/後漢書/卷1下'
+      }
+    ]
+  },
+  {
+    id:'cai-lun', name:'蔡伦', scope:'huaxia', nodes:[
+      {
+        id:'cai-lun-imperial-workshops', year:97, place:'洛阳', area:'china', location:[112.63,34.73],
+        title:'蔡伦在尚方监督器物制造', detail:'蔡伦以尚方令主持宫廷作坊的制作。永元九年，他监造的宫廷器物以做工精密著称，后来成为工匠仿效的式样。',
+        source:'范晔《后汉书》· 蔡伦传', sourceUrl:'https://zh.wikisource.org/zh-hans/後漢書/卷78'
+      },
+      {id:'cai-lun-paper',place:'洛阳',chronicleTitle:'蔡伦向朝廷呈报造纸法'},
+      {
+        id:'cai-lun-marquis', year:114, place:'洛阳', area:'china', location:[112.63,34.73],
+        title:'蔡伦受封龙亭侯', detail:'邓太后因蔡伦长期在宫廷任职，封他为龙亭侯，食邑三百户。“蔡侯纸”一名取自他的侯爵称号。',
+        source:'范晔《后汉书》· 蔡伦传', sourceUrl:'https://zh.wikisource.org/zh-hans/後漢書/卷78'
+      },
+      {
+        id:'cai-lun-dongguan', year:117, place:'洛阳 · 东观', area:'china', location:[112.63,34.72],
+        title:'蔡伦主持东观校书', detail:'汉安帝召刘珍等学者到宫廷藏书处东观，核对经传文字及汉代典章，命蔡伦监督这项校勘工作。',
+        source:'范晔《后汉书》· 蔡伦传', sourceUrl:'https://zh.wikisource.org/zh-hans/後漢書/卷78'
+      }
+    ]
+  },
+  {
+    id:'kumarajiva', name:'鸠摩罗什', scope:'huaxia', nodes:[
+      {
+        id:'kumarajiva-kucha', year:384, place:'龟兹（今库车）', area:'china', location:[82.94,41.73],
+        title:'龟兹陷落，鸠摩罗什被俘', detail:'前秦将领吕光攻下龟兹，鸠摩罗什落入军中。后来他随军东行，长期滞留河西的姑臧，在那里学习汉语。',
+        source:'《环球人物》· 鸠摩罗什的译经生涯', sourceUrl:'https://paper.people.com.cn/hqrw/html/2015-07/16/content_1663310.htm'
+      },
+      {id:'kumarajiva-changan',place:'长安',chronicleTitle:'鸠摩罗什抵长安，主持佛经汉译'},
+      {
+        id:'kumarajiva-dazhidulun', year:405, place:'长安', area:'china', location:[108.88,34.29],
+        title:'鸠摩罗什译成《大智度论》', detail:'鸠摩罗什与长安译场的僧人完成百卷《大智度论》，由僧叡作序。汉地读者由此得以系统研习般若经典的义理。',
+        source:'陕西省佛教协会 · 钱伯泉《鸠摩罗什对长安佛教文化的贡献》', sourceUrl:'https://www.shanxifojiao.com.cn/index.php?a=index&aid=499&c=View&m=home'
+      },
+      {
+        id:'kumarajiva-lotus-sutra', year:406, place:'长安', area:'china', location:[108.88,34.29],
+        title:'鸠摩罗什译出《妙法莲华经》', detail:'鸠摩罗什译出《妙法莲华经》，并向各地来学的僧众讲解经义。这部汉译《法华经》后来成为天台宗所依的重要经典。',
+        source:'陕西省佛教协会 · 钱伯泉《鸠摩罗什对长安佛教文化的贡献》', sourceUrl:'https://www.shanxifojiao.com.cn/index.php?a=index&aid=499&c=View&m=home'
+      }
+    ]
+  },
+  {
+    id:'yijing-buddhist-pilgrim', name:'义净', scope:'huaxia', nodes:[
+      {
+        id:'yijing-embarks', year:671, place:'广州', area:'china', location:[113.26,23.13],
+        title:'义净乘海船从广州求法', detail:'义净得到居士资助，在广州搭上一艘波斯商船。西行途中，他在苏门答腊的室利佛逝停留了半年。',
+        source:'法国国家图书馆 · 义净', sourceUrl:'https://heritage.bnf.fr/france-chine/zh-hans/yijing-635-713'
+      },
+      {
+        id:'yijing-leaves-nalanda', year:685, place:'那烂陀寺', area:'southasia', location:[85.44,25.14],
+        title:'义净结束在那烂陀寺的研习', detail:'义净在那烂陀寺求学多年，随后携梵文经本踏上归程。他经东印度港口出海，再次前往室利佛逝。',
+        source:'法国国家图书馆 · 义净', sourceUrl:'https://heritage.bnf.fr/france-chine/zh-hans/yijing-635-713'
+      },
+      {
+        id:'yijing-srivijaya-texts', year:691, place:'室利佛逝（今巨港一带）', area:'eastasia', location:[104.76,-2.99],
+        title:'义净在室利佛逝写成求法著作', detail:'义净写成《南海寄归内法传》和《大唐西域求法高僧传》，分别记述印度及南海各地的寺院生活与东亚僧人求法的行迹。这两部书随后由僧人大津带回中国。',
+        source:'中印人文交流百科全书 · 义净', sourceUrl:'https://www.mea.gov.in/images/pdf/India-ChinaEncyclopedia_Vol-1.pdf#page=320'
+      },
+      {
+        id:'yijing-luoyang-return', year:695, place:'神都洛阳', area:'china', location:[112.46,34.68],
+        title:'义净携经抵达洛阳', detail:'义净回国后在东都洛阳受到武则天迎接。他带回数百部经本，此后与译场僧人合作，将梵文典籍译为汉文。',
+        source:'法国国家图书馆 · 义净', sourceUrl:'https://heritage.bnf.fr/france-chine/zh-hans/yijing-635-713'
+      }
+    ]
+  }
 ];

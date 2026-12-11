@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="./globe/sidebar.css?v=3a9f081c">
 <link rel="stylesheet" href="./globe/year-dial.css?v=b587af46">
 <link rel="stylesheet" href="./globe/theme.css?v=0e68127a">
-<link rel="stylesheet" href="./globe/channels.css?v=8487f53f">
+<link rel="stylesheet" href="./globe/channels.css?v=806383b5">
 <script defer src="./globe/milestones.js?v=106d2dc8" type="application/x-atlas-script"></script>
 <script defer src="./globe/civilization-events.js?v=b3a98c32" type="application/x-atlas-script"></script>
-<script defer src="./globe/war-tracks.js?v=a4fcb805" type="application/x-atlas-script"></script>
-<script defer src="./globe/person-tracks.js?v=533edab2" type="application/x-atlas-script"></script>
-<script defer src="./globe/channel-catalog.js?v=0d30bbba" type="application/x-atlas-script"></script>
-<script defer src="./globe/channels.js?v=da28efd4" type="application/x-atlas-script"></script>
+<script defer src="./globe/war-tracks.js?v=4077f82e" type="application/x-atlas-script"></script>
+<script defer src="./globe/person-tracks.js?v=c979c427" type="application/x-atlas-script"></script>
+<script defer src="./globe/channel-catalog.js?v=2a54b403" type="application/x-atlas-script"></script>
+<script defer src="./globe/channels.js?v=23fd3355" type="application/x-atlas-script"></script>
 <script defer src="./atlas-data.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/annual-boundaries.js?v=bd7cbc6c" type="application/x-atlas-script"></script>
 <script defer src="./globe/qin-boundaries.js?v=564a0021" type="application/x-atlas-script"></script>
@@ -113,8 +113,15 @@
 </main>
 <dialog id="channelDialog" aria-labelledby="channelTitle">
   <div class="dialog-head"><h2 id="channelTitle" tabindex="-1">频道目录</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
-  <div id="channelIndexTabs" role="group" aria-label="浏览频道"><button type="button" data-index-kind="war">战争</button><button type="button" data-index-kind="person">人物</button></div>
-  <div id="channelIndexBody"></div>
+  <div id="channelIndexTabs" role="group" aria-label="浏览频道">
+    <button type="button" data-index-kind="war" aria-controls="channelIndexBody" aria-pressed="true"><i class="channelSymbol war" aria-hidden="true"></i>战争</button>
+    <button type="button" data-index-kind="person" aria-controls="channelIndexBody" aria-pressed="false"><i class="channelSymbol person" aria-hidden="true"></i>人物</button>
+  </div>
+  <div id="channelIndexScopes" role="group" aria-label="目录分区">
+    <button type="button" data-index-scope="huaxia" aria-controls="channelIndexBody" aria-pressed="true">华夏<span class="channelScopeCount"></span></button>
+    <button type="button" data-index-scope="world" aria-controls="channelIndexBody" aria-pressed="false">世界<span class="channelScopeCount"></span></button>
+  </div>
+  <div id="channelIndexBody" role="region" aria-label="华夏战争目录"></div>
 </dialog>
 <dialog id="timeDialog" aria-labelledby="timeTitle">
   <div class="dialog-head"><h2 id="timeTitle" tabindex="-1">选择年份</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
