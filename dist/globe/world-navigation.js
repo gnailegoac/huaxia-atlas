@@ -44,7 +44,7 @@
     const [w,s,e,n]=box;
     // The Pacific window crosses the date line. Its western edge follows
     // Australia and New Guinea rather than pulling all of the Philippines in.
-    if(area==='oceania' && lon>0 && ((lon<130 && lat> -10) || (lon<145 && lat>11)))return false;
+    if(area==='oceania' && lon>0 && ((lon<130 && lat> -10) || (lon<144 && lat>11)))return false;
     return lat>=s && lat<=n && (w<=e ? lon>=w && lon<=e : lon>=w || lon<=e);
   }
   const rows = [

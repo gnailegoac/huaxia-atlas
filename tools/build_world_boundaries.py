@@ -78,7 +78,7 @@ ALIASES = {
     "Uyghur Khaganate": ["回鹘","回纥"], "Kara-Khitans": ["西辽"], "Chagatai Khanate": ["察合台汗国"],
     "Qocho Kingdom": ["高昌回鹘"], "Yenisei Kyrgyz": ["黠戛斯"],
 }
-GROUP_NOTE = "图源合绘了多个政治中心；外缘为该组势力的概略分布。"
+GROUP_NOTE = "这一分区包括多个政治中心。"
 NOTES = {
     name: GROUP_NOTE for name in ("Sumerian City-States","Mayan City-States","Later Mayan City-States",
        "Greek City-States","Pyu City-States","Warring States Japan","Holy Roman Empire Minor States",
@@ -86,10 +86,10 @@ NOTES = {
        "Thuringian states","Scandinavian minor kingdoms","Mahajanapadas")
 }
 NOTES["English Colonial Empire"] = NOTES["Portuguese Colonies"] = NOTES["Spanish Empire"] = (
-    "殖民图源概括据点及其声索范围；内陆实际控制与原住民政权的边界多有缺载。"
+    "图中包括殖民据点及其声索的地区。"
 )
-NOTES["Kimek-Kipchak confederation"] = "部族联盟约在11世纪中叶解体；此后草原权力转移，原图的范围不再沿用。"
-NOTES["Macedonian Empire"] = "亚历山大东征时，埃及与东方新征服区按马其顿统治校订；行军与占领的先后使战线只能概括。"
+NOTES["Kimek-Kipchak confederation"] = "部族联盟约在11世纪中叶解体。"
+NOTES["Macedonian Empire"] = "亚历山大东征期间，埃及和东方新征服的地区归入马其顿。"
 ISLANDS = [
     ("Saudeleur Dynasty", "绍德勒王朝", 1200, 1500, [(158.20,6.87),(158.33,6.85)],
      "https://whc.unesco.org/en/list/1503/","联合国教科文组织 · 南马都尔",
@@ -217,15 +217,15 @@ def build(archive, land):
         ("Mamluk Dynasty",""):{"chronologySourceUrl":DELHI},
         ("Abbasid Caliphate",""):{"chronologySourceUrl":CALIPHATE},
         ("Fatimid Caliphate",""):{"chronologySourceUrl":CAIRO,
-            "scopeNote":"969年法蒂玛王朝进入埃及并创建开罗；该年埃及的战线缺乏对应分期轮廓。"},
+            "scopeNote":"969年，法蒂玛王朝进入埃及并创建开罗。"},
         ("Inca Empire",""):{"chronologySourceUrl":PERU,
-            "scopeNote":"1533年11月西班牙军队进入库斯科。此后安第斯各方实控范围未沿用征服前的图形。"},
+            "scopeNote":"1533年11月，西班牙军队进入库斯科。"},
         ("Macedonian Empire",""):{"chronologySourceUrl":EGYPT},
         ("Early Lý Dynasty",""):{
             "overlayLocal":True, "scopeNote":"万春国在红河流域立国。隋军于602年重新占领该地。",
             "chronologySourceUrl":"https://scov.gov.vn/dat-nuoc-con-nguoi/tom-tat-bien-nien-su-vn/vii.-nha-tien-ly-va-nha-trieu-58-nam-544-602-quoc-hieu-van-xuan-kinh-do-long-bien.html"},
         ("Kathmandu",""):{
-            "overlayLocal":True, "scopeNote":"范围为加德满都谷地的马拉政权核心；晚期谷地分属几个王国，图源合绘。",
+            "overlayLocal":True, "scopeNote":"马拉政权以加德满都谷地为核心，后期谷地分属几个王国。",
             "chronologySourceUrl":"https://academic.oup.com/book/56088/chapter-abstract/442703846"},
     }
 
@@ -308,7 +308,7 @@ def build(archive, land):
                     suffix="west" if local_name else "khanates"
                     label=local_name or "蒙古诸汗国（合绘）"
                     special[(name,suffix)]={"scopeNote":"东亚专题与全球图层在本期专题图的西界衔接。"
-                            + ("轮廓补充蒙古西部范围。" if local_name else "图源合绘西方诸汗国，内部疆界缺考。")}
+                            + ("轮廓补充蒙古西部范围。" if local_name else "西方诸汗国在图中合绘。")}
                 if name=="Roman Empire" and a < -27:
                     # Actium (31 BCE) is the source's boundary. Octavian became
                     # Augustus in 27 BCE; retain the territorial evidence.

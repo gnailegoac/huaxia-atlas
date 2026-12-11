@@ -109,12 +109,12 @@ test('attested officers carry dated polity-specific sources and distinct roles',
   }
 });
 
-test('disputed consular years and Venetian vacancies remain explicit',()=>{
+test('contested years show the republic without assigning an annual consul, and Venice keeps its vacancies',()=>{
   const contested=new Set([-375,-374,-373,-372,-371,-333,-324,-309,-301]);
   for(let year=-500;year<=-28;year++){
     const info=facts(year,'Roman Republic');
     if (contested.has(year)) {
-      assert.match(info.rulerStatus,/分歧/);
+      assert.equal(info.rulerStatus,'共和政体');
       assert.ok(!info.authorityRows?.some(r=>r.annual));
     } else assert.ok(info.authorityRows.some(r=>r.annual),String(year));
   }

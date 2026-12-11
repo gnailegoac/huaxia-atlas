@@ -7,391 +7,391 @@
     {
       year: -1700000, title: '奥杜威峡谷的早期阿舍利石器', regions: [], area: 'africa', location: [35.35, -2.99],
       detail: '东非的制作者从石块两面打下石片，塑出手斧一类的大型工具。考古学家可以从石器与剥落的石片重建制作步骤。',
-      dateNote: '含石器的地层约有170万年历史。取公元前170万年表示这一遗址的年代，精度只到十万年。',
+      approximate: true,
       source: '《科学报告》· 奥杜威早期阿舍利石器', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4671088/',
     },
     {
       year: -1000000, title: '旺德沃克洞穴留下早期用火证据', regions: [], area: 'africa', location: [23.55, -27.85],
       detail: '南部非洲洞穴深处的沉积物中保存着烧过的骨片和植物灰烬，让人们得以追溯火何时进入早期人类的活动空间。',
-      dateNote: '含灰烬的地层距今约100万年，地图取公元前100万年。遗存无法确定人类开始取火的年份。',
+      approximate: true,
       source: '美国国家科学院院刊 · 旺德沃克洞穴', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3356665/',
     },
     {
       year: -313000, title: '北非留下早期智人化石', regions: [], area: 'africa', location: [-8.87, 31.85],
       detail: '摩洛哥杰贝尔伊尔胡德的人骨兼有接近现代人的面部和较古老的颅形。这批化石让研究者把非洲西北部也纳入智人起源的地理图景。',
-      dateNote: '遗址测年为距今约31.5万年，误差约3.4万年。折算取公元前31.3万年，代表这批化石的年代。',
+      approximate: true,
       source: '《自然》· 杰贝尔伊尔胡德化石与智人的起源', sourceUrl: 'https://www.nature.com/articles/nature22336',
     },
     {
       year: -71000, title: '布隆博斯洞穴的赭石线条画', regions: [], area: 'africa', location: [21.22, -34.43],
       detail: '南非洞穴出土的一块石片上，赭石画出的交叉线超出了残片边缘。这件小小的遗物保存了早期人类有意绘制抽象图案的痕迹。',
-      dateNote: '石片来自距今约7.3万年的地层，折合约公元前7.1万年。',
+      approximate: true,
       source: '《自然》· 布隆博斯洞穴的线条画', sourceUrl: 'https://www.nature.com/articles/s41586-018-0514-3',
     },
     {
       year: -63000, title: '澳大利亚北部的早期人类营地', regions: [], area: 'oceania', location: [132.89, -12.49],
       detail: '马杰德贝贝岩棚的早期地层保存了磨石、赭石和石制工具，为追踪人类何时进入澳大利亚提供了实物证据。',
-      dateNote: '发掘团队把最早一层定在距今约6.5万年，折合约公元前6.3万年。澳大利亚初次定居的年代仍有讨论。',
+      approximate: true,
       source: '《自然》· 澳大利亚北部的早期居住', sourceUrl: 'https://www.nature.com/articles/nature22968',
     },
     {
       year: -49200, title: '苏拉威西洞壁上的人物与野猪', regions: [], area: 'eastasia', location: [119.67, -5.03],
       detail: '苏拉威西南部的画者把三个貌似人形的形象与一头野猪画在一起。这组洞绘是冰期东南亚用图像描绘互动场景的证据。',
-      dateNote: '覆盖颜料的矿物至少已有5.12万年。地图取约公元前4.92万年，画本身至少同样古老，很可能绘于更早的时候。',
+      approximate: true,
       source: '格里菲斯大学 · 苏拉威西卡兰普昂洞绘', sourceUrl: 'https://news.griffith.edu.au/2024/07/04/cave-painting-in-indonesia-is-the-oldest-known-picture-story/',
     },
     {
       year: -48000, title: '智人向欧亚大陆的一轮大规模扩散', regions: [], area: 'africa', location: [37, 17],
       detail: '在此前多次走出非洲之后，一批智人及其后裔在欧亚大陆持续扩展，逐步定居于气候迥异的地区。',
-      dateNote: '研究以距今约5万年概括这轮扩散，折算取公元前4.8万年。走出非洲有过多次，迁徙的次数、路线与各地人群的关系仍有争议。镜头定位非洲东北部。',
+      approximate: true,
       source: '芝加哥洛约拉大学 · 智人如何迁出非洲', sourceUrl: 'https://news.luc.edu/stories/research/how-were-early-humans-able-to-migrate-out-of-africa/',
     },
     {
       year: -39000, title: '芒戈湖畔的火葬', regions: [], area: 'oceania', location: [143.05, -33.73],
       detail: '芒戈湖畔一位女性的遗骨经过焚烧后被安葬。遗骨和埋葬方式保存了澳大利亚原住民祖先早期葬仪的证据。',
-      dateNote: '遗骨距今约4万至4.2万年，折合约公元前3.8万至4万年，取约前3.9万年。',
+      approximate: true,
       source: '澳大利亚国家博物馆 · 芒戈女士', sourceUrl: 'https://www.nma.gov.au/defining-moments/resources/mungo-lady',
     },
     {
       year: -38000, title: '施瓦本山地的冰期骨笛', regions: [], area: 'europe', location: [10.19, 48.56],
       detail: '人们选取中空的鸟类长骨，钻孔制成可以吹奏的笛子。相邻洞穴出土的多件乐器，让冰期欧洲的音乐传统有了可以研究的实物。',
-      dateNote: '福格尔赫德洞穴的骨笛约距今4万年，折算取公元前3.8万年。',
+      approximate: true,
       source: '蒂宾根大学 · 福格尔赫德洞穴的骨笛', sourceUrl: 'https://uni-tuebingen.de/universitaet/aktuelles-und-publikationen/pressemitteilung/musikinstrument-aus-der-eiszeit/',
     },
     {
       year: -34500, title: '肖维洞穴的冰期壁画', regions: [], area: 'europe', location: [4.42, 44.39],
       detail: '人们用木炭、赭石和刻痕描绘正在奔跑或相互追逐的动物，也把手掌的印迹留在洞壁上。洞穴保存了早期人类构图和表现运动的手法。',
-      dateNote: '测年显示洞穴有多个使用阶段。最早一阶段约距今3.65万年，折算取公元前3.45万年，各幅图像的绘制时间有别。',
+      approximate: true,
       source: '法国文化部 · 肖维洞穴的奥瑞纳文化艺术', sourceUrl: 'https://archeologie.culture.gouv.fr/chauvet/en/aurignacian-cave-art',
     },
     {
       year: -20000, title: '北美白沙古湖畔留下人类足迹', regions: [], area: 'northamerica', location: [-106.3, 32.8],
       detail: '在今天的新墨西哥州，人们从潮湿的古湖边走过，足迹被沉积物逐层封住。测年表明，冰期最盛时北美大陆内陆已有人类活动。',
-      dateNote: '多种方法将足迹地层定在距今约2.3万至2.1万年，即约公元前2.1万至1.9万年，取其中间值。',
+      approximate: true,
       source: '美国地质调查局 · 白沙足迹的独立测年', sourceUrl: 'https://www.usgs.gov/publications/independent-age-estimates-resolve-controversy-ancient-human-footprints-white-sands',
     },
     {
       year: -17550, from: -18050, to: -17050, title: '仙人洞的采集狩猎者烧制陶器', regions: [], area: 'china', location: [117.17, 28.74],
       detail: '江西仙人洞居民用黏土烧制容器。遗址里的陶片说明，在稻作农业出现之前，流动生活的人群已经掌握了制陶技术。',
-      dateNote: '陶片地层以1950年为基点，距今约1.9万至2万年，折合约前18050至前17050年，地图取中点。',
+      approximate: true,
       source: '《科学》· 仙人洞陶器的地层测年', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/22745428/',
     },
     {
       year: -12200, title: '莱茵河畔的人与家犬合葬墓', regions: [], area: 'europe', location: [7.17, 50.71],
       detail: '奥伯卡塞尔的墓葬里，两个人与家犬葬在一起。幼犬病后仍存活数周的迹象，使研究者推测人类曾在它生病期间给过照料。',
-      dateNote: '墓葬约距今1.42万年，折算取公元前1.22万年。人类驯养犬的过程还要往前追溯。',
+      approximate: true,
       source: '伦敦大学学院 · 重新研究奥伯卡塞尔的家犬', sourceUrl: 'https://www.ucl.ac.uk/human-evolution/news/2018/feb/archaeologists-re-examine-famous-14000-year-old-dog-bonn-oberkassel-germany',
     },
     {
       year: -9600, title: '哥贝克力石阵的早期公共建筑', regions: [], area: 'westasia', location: [38.922, 37.223],
       detail: '狩猎采集者合力竖起带动物浮雕的巨型石柱。遗址表明，在西亚农业村落普及以前，人们已能组织大型公共工程。',
-      dateNote: '建筑分期约公元前9600至前8200年，地图取这一序列的起点。',
+      approximate: true,
       source: '联合国教科文组织 · 哥贝克力遗址', sourceUrl: 'https://whc.unesco.org/en/list/1572/',
     },
     {
       year: -9250, title: '幼发拉底河畔的谷物加工村落', regions: [], area: 'westasia', location: [38.213, 36.389],
       detail: '杰尔夫艾哈迈尔的村民用成组磨石集中加工谷物。遗址保存了野生谷物成为主食、驯化谷物尚未普及阶段的证据。',
-      dateNote: '考古测年约公元前9500至前9000年，地图取区间中点。',
+      approximate: true,
       source: '《古物》 · 叙利亚新石器时代的大规模谷物加工', sourceUrl: 'https://www.willcoxpages.fr/pdf/Willcox%202012%20and%20Stordeur%20Antiquity.pdf#page=1',
     },
     {
       year: -8400, title: '幼发拉底河上游村落种植驯化的小麦', regions: [], area: 'westasia', location: [38.14, 38.42],
       detail: '农业村落遗址里的麦粒和麦壳已经显出人工选择留下的特征。代代留种让适合收割的谷物越来越常见，小麦逐渐成为西亚农耕的主粮。',
-      dateNote: '早期驯化小麦遗存约距今1.05万至1.02万年。按校正年代折合约公元前8550至前8250年，取中点前8400年。',
+      approximate: true,
       source: '《当代人类学》· 近东农业的起源', sourceUrl: 'https://www.journals.uchicago.edu/doi/10.1086/659307',
     },
     {
       year: -8400, title: '亚马孙低地开始栽培木薯', regions: [], area: 'southamerica', location: [-65.3, -14.85],
       detail: '在玻利维亚的莫霍斯平原，人们利用季节性淹水草原中的高地栽培木薯和南瓜。早期植物遗存表明，热带低地也是南美作物驯化的重要地区。',
-      dateNote: '木薯证据距今约10350年，南瓜约10250年。地图取较早的木薯年代，约公元前8400年。',
+      approximate: true,
       source: '《自然》· 亚马孙低地的早期栽培', sourceUrl: 'https://www.nature.com/articles/s41586-020-2162-7',
     },
     {
       year: -8200, title: '扎格罗斯山地的早期山羊饲养', regions: [], area: 'westasia', location: [47.48, 34.28],
       detail: '甘吉达雷遗址的山羊骨骼与古基因组显示，当地人已选择性地管理羊群。食物供给开始从追猎野羊扩展到持续饲养牲畜。',
-      dateNote: '到约公元前8200年已有管理羊群的证据，驯化过程开始得更早。',
+      approximate: true,
       source: '美国国家科学院院刊 · 扎格罗斯山羊的驯化', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8237664/',
     },
     {
       year: -7450, title: '长江下游的上山文化留下早期稻作遗存', regions: [], area: 'china', location: [119.98, 29.46],
       detail: '浙江的上山文化遗址出土了拌着稻壳的陶片，石器上也留下加工稻谷的痕迹。多个地层的植物遗存让人们得以追踪野生稻成为栽培作物的过程。',
-      dateNote: '研究者把上山遗存中稻作与早期驯化的部分证据追至距今约9400年，折合约公元前7450年。不同遗址和判据给出的起点有别。',
+      approximate: true,
       source: '美国国家科学院院刊 · 上山文化遗址的稻作遗存', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5488950/',
     },
     {
       year: -7400, title: '恰塔霍裕克形成大型农耕聚落', regions: [], area: 'westasia', location: [32.826, 37.667],
       detail: '安纳托利亚的农耕居民把泥砖房联排建造，从屋顶进入室内。多层叠压的房屋留下了大型定居社区世代组织生活的记录。',
-      dateNote: '东丘居住层约公元前7400至前6200年，地图取早期居住层的起点。',
+      approximate: true,
       source: '联合国教科文组织 · 恰塔霍裕克', sourceUrl: 'https://whc.unesco.org/en/list/1405/',
     },
     {
       year: -6750, title: '巴尔萨斯河流域的早期玉米', regions: [], area: 'northamerica', location: [-99.59, 18.12],
       detail: '墨西哥西南部岩棚的石器和沉积物保存了玉米淀粉粒与植硅体，为追溯这项美洲主粮的栽培史提供了证据。',
-      dateNote: '该层的校正年代距1950年约8700年，折合约公元前6750年。',
+      approximate: true,
       source: '《美国国家科学院院刊》· 巴尔萨斯河流域早期玉米', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/19307570/',
     },
     {
       year: -6000, title: '安第斯高原驯化马铃薯', regions: [], area: 'andes', location: [-69.4, -15.9],
       detail: '的的喀喀湖一带的居民驯化马铃薯，使寒凉高地拥有可靠的块茎作物。这项主粮后来从安第斯传入世界各地。',
-      dateNote: '粮农组织将驯化追溯到约八千年前，地图以约公元前6000年代表这个长期过程。',
+      approximate: true,
       source: '联合国粮农组织 · 马铃薯的历史', sourceUrl: 'https://www.fao.org/newsroom/story/the-potatos-travel-through-ages-and-continents/en',
     },
     {
       year: -5800, from: -6200, to: -5400, title: '兴隆沟聚落种植黍', regions: [], area: 'china', location: [120.7, 42.3],
       detail: '兴隆沟聚落留下成批炭化黍粒。这种耐旱谷物为北方旱地农耕提供了主粮，与长江流域的稻作形成不同的农业传统。',
-      dateNote: '遗址聚落年代约为前6200至前5400年，地图取中点前5800年。',
+      approximate: true,
       source: '伦敦大学学院 · 东亚早期农业的考古证据', sourceUrl: 'https://discovery.ucl.ac.uk/id/eprint/10052010/1/Stevens_Fuller_Agricultural%20Bases%20in%20East%20Asia%20final%20ms.pdf#page=6',
     },
     {
       year: -5050, from: -5200, to: -4900, title: '梅尔格尔留下早期南亚农牧聚落的墓地', regions: [], area: 'southasia', location: [67.62, 29.39],
       detail: '在通往印度河平原的山口附近，梅尔格尔居民从事农牧并营建聚落。对墓葬重新测年，为比较伊朗高原与南亚平原农耕传播的时间提供了依据。',
-      dateNote: '新测年将无陶新石器墓地的使用起点置于约前5200至前4900年，取中点前5050年。这是墓地年代，当地农业起源仍有争论。',
+      approximate: true,
       source: '《科学报告》· 梅尔格尔新石器时代人牙釉质测年', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/40234596/',
     },
     {
       year: -5000, title: '巴尔干村落留下早期炼铜遗迹', regions: [], area: 'europe', location: [21.41, 44.31],
       detail: '贝洛沃德遗址的炉渣记录了从矿石中提取铜的冶炼活动。获得金属的新方法扩展了人们制作饰物和工具的材料来源。',
-      dateNote: '炉渣所在的考古年代约为公元前5000年。',
+      approximate: true,
       source: '伦敦大学学院考古研究所 · 欧亚冶金术的兴起', sourceUrl: 'https://www.ucl.ac.uk/social-historical-sciences/archaeology/research/research-directory/material-worlds/rise-metallurgy-eurasia',
     },
     {
       year: -4800, from: -4950, to: -4650, title: '天螺山留下稻驯化过程的证据', regions: [], area: 'china', location: [121.36, 30.02],
       detail: '长江下游天螺山出土的稻穗基部中，成熟后仍不易脱落的比例逐渐上升。农人反复收割和播种，在几百年间改变了稻的性状。',
-      dateNote: '研究比较距1950年约6900至6600年的遗存，折合约前4950至前4650年，地图取中点。',
+      approximate: true,
       source: '《科学》· 长江下游稻小穗基部与水稻驯化', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/19299619/',
     },
     {
       year: -4750, from: -5000, to: -4490, title: '新几内亚高地的土墩农业', regions: [], area: 'oceania', location: [144.33, -5.78],
       detail: '库克沼泽保存了人工堆土栽植和种植香蕉的证据。当地居民把湿地改造成农地，发展出独立的高地农业。',
-      dateNote: '土墩遗迹的校正年代距1950年约6950至6440年，即约公元前5000至4490年，取约前4750年。',
+      approximate: true,
       source: '《科学》· 新几内亚高地早期农业', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/12817084/',
     },
     {
       year: -4600, title: '贡迪杰马拉人修筑捕鳗水道', regions: [], area: 'oceania', location: [141.88, -38.07],
       detail: '澳大利亚布吉比姆的居民借玄武岩地形修水道、筑石堰，引导短鳍鳗进入陷阱。这套长期维护的设施使季节性的鱼获更稳定。',
-      dateNote: '遗产地最早的设施可追溯到约6600年前，地图取约公元前4600年。',
+      approximate: true,
       source: '联合国教科文组织 · 布吉比姆文化景观', sourceUrl: 'https://whc.unesco.org/en/list/1577/',
     },
     {
       year: -4500, title: '撒哈拉牧民加工乳品', regions: [], area: 'africa', location: [10.35, 24.87],
       detail: '塔卡科里岩棚出土的陶器残留乳脂。牧民除了食用牲畜的肉，已经能在牲畜存活时持续取得食物。',
-      dateNote: '乳脂证据属于公元前第五千纪，地图以约前4500年代表。',
+      approximate: true,
       source: '《自然》· 撒哈拉的早期乳品', sourceUrl: 'https://www.nature.com/articles/nature11186',
     },
     {
       year: -3750, scope: '华夏大事', title: '黄河中游的庙底沟彩陶纹样向各地传播', regions: [], area: 'yellow', location: [111.17, 34.77],
       detail: '仰韶文化的村落在陶器上绘出花瓣和曲线纹样。相似的图案出现在甘青、辽西和长江流域的遗址，使人们能追踪远隔数百里的社群怎样交换器物和制陶传统。',
-      dateNote: '庙底沟类型盛行于距今约6000至5500年，取这一阶段中部、约公元前3750年代表纹样的传播。镜头定位三门峡庙底沟遗址。',
+      approximate: true,
       source: '新华社 · 庙底沟彩陶与史前文化交流', sourceUrl: 'https://www.xinhuanet.com/ci/20250207/861e5445f50a468083098b49c77772ab/c.html',
     },
     {
       year: -3400, title: '布罗诺齐采陶器上的车轮', regions: [], area: 'europe', location: [20.35, 50.37],
       detail: '波兰南部一件陶器上刻着四轮车图像，为史前欧洲以轮车运输货物和物资留下了早期实物证据。',
-      dateNote: '陶器所在考古分期约公元前3500或前3400至前3300年，地图取前3400年。',
+      approximate: true,
       source: '波兰科学院考古与民族学研究所 · 布罗诺齐采车纹陶器', sourceUrl: 'https://rcin.org.pl/Content/98587/WA308_120427_P357_Bronocice-Funnel_I.pdf#page=2',
     },
     {
       year: -3350, title: '亚马孙上游居民加工可可', regions: [], area: 'southamerica', location: [-79.13, -4.63],
       detail: '厄瓜多尔东南部的器物留存可可淀粉粒、可可碱和古代DNA。这些证据把人类利用可可的早期历史追溯到亚马孙上游。',
-      dateNote: '遗存距今约5300年，地图取约公元前3350年。',
+      approximate: true,
       source: '《自然·生态与演化》· 亚马孙上游的早期可可', sourceUrl: 'https://www.nature.com/articles/s41559-018-0697-x',
     },
     {
       year: -3300, from: -3700, to: -2900, title: '东苏丹留下高粱驯化证据', regions: [], area: 'africa', location: [35.9, 14.8],
       detail: '苏丹东部的陶片保存了谷穗留下的压痕。野生和驯化性状并存，让人看见非洲重要耐旱粮食高粱逐步成为栽培作物的过程。',
-      dateNote: '相关陶片约为公元前3700至2900年，取约前3300年。',
+      approximate: true,
       source: '《现代人类学》· 苏丹东部的高粱驯化', sourceUrl: 'https://www.journals.uchicago.edu/doi/10.1086/693898',
     },
     {
       year: -3300, scope: '华夏大事', title: '红山文化在牛河梁营建祭祀中心', regions: [], area: 'china', location: [119.53, 41.34],
       detail: '辽西不同地点的祭坛、积石冢和玉器构成一片共同使用的礼仪中心。墓的规模与随葬品差异，留下了当地社会组织和身份分化的证据。',
-      dateNote: '牛河梁晚期红山遗存约距今5500至5000年，地图取约公元前3300年代表这一阶段。',
+      approximate: true,
       source: '世界遗产中心 · 红山文化遗址预备名单', sourceUrl: 'https://whc.unesco.org/en/tentativelists/5804/',
     },
     {
       year: -3250, title: '阿拜多斯墓中的早期书写', regions: [], area: 'nile', location: [31.91, 26.18],
       detail: '埃及阿拜多斯墓葬中的小标签带有符号，其中一些被解读为地名的读音。文字早在王朝建立前就已用于记录物品及其来处。',
-      dateNote: '阿拜多斯U-j墓的标签约在公元前3250年，部分符号的释读仍有讨论。',
+      approximate: true,
       source: '牛津大学出版社 · 早期埃及文字', sourceUrl: 'https://academic.oup.com/edited-volume/43506/chapter/364131674',
     },
     {
       year: -3200, title: '乌鲁克的早期文字', regions: ['苏美尔诸城邦'], area: 'westasia', location: [45.64, 31.32],
       detail: '两河流域的记账者把物品和数量刻在泥板上，使仓储与分配有了可以保存、核对的记录。',
-      dateNote: '考古材料只能定到约公元前3200年，地图用这个约数代表早期文字形成的时期。',
+      approximate: true,
       source: '大英博物馆 · 两河流域的文字', sourceUrl: 'https://www.britishmuseum.org/sites/default/files/2019-09/Visit_Mesopotamia_KS2b.pdf#page=5',
     },
     {
       year: -3100, title: '上下埃及形成统一王国', regions: [], area: 'nile', location: [31.25, 29.85],
       detail: '尼罗河谷与三角洲逐步归于同一王权。对上下埃及的共同统治，此后长期成为法老王权的核心象征。',
-      dateNote: '埃及统一通常约定在公元前3100年前后，政权整合经历了多个阶段。',
+      approximate: true,
       source: '大都会艺术博物馆 · 尼罗河畔的古埃及', sourceUrl: 'https://resources.metmuseum.org/resources/metpublications/pdf/Life_Along_the_Nile_Three_Egyptians_of_Ancient_Thebes_The_Metropolitan_Museum_of_Art_Bulletin_v_60_no_1_Summer_2002.pdf#page=5',
     },
     {
       year: -3000, title: '班图语族人群从中西非扩散', regions: [], area: 'africa', location: [9.9, 6],
       detail: '从今天喀麦隆与尼日利亚一带出发，讲班图语的人群逐步扩散至非洲中部、东部和南部。他们与沿途社群交流，深刻改变了非洲的语言分布。',
-      dateNote: '研究将扩散的起点置于约四千至六千年前，地图取约公元前3000年。后续迁徙延续数千年。',
+      approximate: true,
       source: '《自然》· 班图语族人群扩散的遗传研究', sourceUrl: 'https://www.nature.com/articles/s41586-023-06770-6',
     },
     {
       year: -2800, from: -3300, to: -2300, title: '良渚以稻作和水利支撑早期城市', regions: [], area: 'china', location: [120.01, 30.4],
       detail: '长江下游的稻作聚落修筑水坝和城垣，城内外墓葬呈现明显等级差异。遗址保存了东亚早期国家组织粮食、工程和礼仪的证据。',
-      dateNote: '良渚古城遗存跨约前3300至前2300年，取其中点示意这段城市文明。',
+      approximate: true,
       source: '联合国教科文组织 · 良渚古城遗址', sourceUrl: 'https://whc.unesco.org/en/list/1592',
     },
     {
       year: -2600, title: '印度河流域进入成熟城市阶段', regions: [], area: 'southasia', location: [72.86, 30.63],
       detail: '哈拉帕等城市采用尺寸相近的烧砖，远隔各地的商人使用同一套立方体石砝码。共同的建造和称量标准把多个城市连接起来。',
-      dateNote: '成熟哈拉帕阶段通常定为约前2600至前1900年。地图取约略起点，各地进入城市阶段的早晚有别。',
+      approximate: true,
       source: '考古学家乔纳森·基诺耶 · 哈拉帕世界的度量', sourceUrl: 'https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=5',
     },
     {
       year: -2578, from: -2589, to: -2566, title: '胡夫在吉萨营建大金字塔', regions: [], area: 'nile', location: [31.134, 29.98],
       detail: '吉萨的巨大石砌陵墓把测量、采石、运输和劳力组织汇集在一项王室工程中，成为古王国建造能力最鲜明的遗存之一。',
-      dateNote: '埃及古迹部门将胡夫在位时间约定为公元前2589至2566年。地图取在位中段，竣工的具体年份未定。',
+      approximate: true,
       source: '埃及旅游和文物部 · 古王国', sourceUrl: 'https://egymonuments.gov.eg/historical-periods/old-kingdom/',
     },
     {
       year: -2500, title: '克尔马成为上努比亚的城市中心', regions: [], area: 'nile', location: [30.42, 19.6],
       detail: '尼罗河中游的克尔马成为努比亚王国的中心。它连接河谷、非洲内陆和埃及，展示了尼罗河上游独立发展的城市与王权。',
-      dateNote: '克尔马文化及其城市兴起于约公元前2500年，地图取其早期年代。',
+      approximate: true,
       source: '联合国驻苏丹机构 · 克尔马遗址', sourceUrl: 'https://sudan.un.org/sites/default/files/2019-10/180520_WH%20sites%20Final%20en_0.pdf#page=44',
     },
     {
       year: -2400, title: '卡拉尔的金字塔与下沉广场', regions: [], area: 'andes', location: [-77.52, -10.89],
       detail: '秘鲁苏佩河谷的居民营建台基、金字塔和下沉广场。在安第斯太平洋岸，多个聚落已经能共同调动人力开展公共工程。',
-      dateNote: '卡拉尔遗址约属公元前3000至1800年，地图取中段约前2400年代表城市发展。',
+      approximate: true,
       source: '联合国教科文组织 · 卡拉尔圣城', sourceUrl: 'https://whc.unesco.org/en/list/1269',
     },
     {
       year: -2300, title: '萨尔贡建立阿卡德帝国', regions: ['阿卡德帝国'], area: 'westasia', location: [44.4, 33.1],
       detail: '萨尔贡征服两河流域多座城邦，把苏美尔语区与阿卡德语区纳入同一王权，成为当地跨城邦帝国治理的重要先例。',
-      dateNote: '萨尔贡的绝对年代随年代体系而异，地图依该馆取约公元前2300年，位置指向两河流域中部。',
+      approximate: true,
       source: '大都会艺术博物馆 · 最早的城市艺术', sourceUrl: 'https://www.metmuseum.org/exhibitions/listings/2003/art-of-the-first-cities',
     },
     {
       year: -2250, title: '萨赫勒村落种植珍珠粟', regions: [], area: 'africa', location: [-0.4, 17.15],
       detail: '马里的蒂莱姆西河谷出土了驯化珍珠粟的遗存。这种耐旱作物使撒哈拉以南草原的农户可以利用降水稀少的土地。',
-      dateNote: '河谷村落年代约为公元前2500至2000年，地图取中段约前2250年。',
+      approximate: true,
       source: '《非洲考古评论》· 非洲高粱与珍珠粟的驯化和传播', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6394749/',
     },
     {
       year: -2200, title: '欧亚草原的家马开始大范围传播', regions: [], area: 'centralasia', location: [44.5, 48.5],
       detail: '伏尔加河与顿河下游一带的马群受到更密集的人工繁育。这个家马谱系随后迅速扩展，改变了欧亚大陆人员和货物长距离移动的方式。',
-      dateNote: '古马基因组把这一轮集中繁育和扩散定在约公元前2200年。这个年代与更早的局部驯养是两回事。',
+      approximate: true,
       source: '《自然》· 家马繁育与欧亚大陆的交通', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/38843826/',
     },
     {
       year: -2200, from: -2300, to: -2100, scope: '华夏大事', title: '陶寺聚落形成早期都邑', regions: [], area: 'china', location: [111.49, 35.88],
       detail: '汾河流域的陶寺出现宫殿区、墓地和分工明确的生产空间。居民把人力与物资集中到大型聚落，留下了中原早期城市组织的实物证据。',
-      dateNote: '陶寺早期约为公元前2300至前2100年，取中点前2200年代表都邑初步形成的阶段。',
+      approximate: true,
       source: '《遗产科学》· 陶寺聚落与社会分工', sourceUrl: 'https://www.nature.com/articles/s40494-025-02178-9',
     },
     {
       year: -2150, from: -2250, to: -2050, title: '南岛语人群从台湾渡海至菲律宾北部', regions: [], area: 'eastasia', location: [121.7, 18.2],
       detail: '随渡海而来的稻作、陶器和语言，与群岛原有居民的传统交汇。此后南岛语族的分布沿海岛扩展，最终横跨印度洋和太平洋。',
-      dateNote: '考古综述将这段迁徙的开始置于距1950年约4200至4000年，折合约前2250至前2050年，地图取中点。',
+      approximate: true,
       source: '《牛津考古学与语言手册》· 南岛语族的考古语言学', sourceUrl: 'https://reich.hms.harvard.edu/sites/reich.hms.harvard.edu/files/inline-files/Chapter25_OHAL_AustronesianArchaeolinguistics.pdf#page=1',
     },
     {
       year: -1900, title: '卡内什商站的跨境商账', regions: [], area: 'westasia', location: [35.64, 38.85],
       detail: '来自亚述的商人在安纳托利亚经营商站，把商队的投入、支出和结算写在泥板上。这些账目记录了早期跨地区贸易如何运作。',
-      dateNote: '这件泥板约属公元前20至前19世纪，地图取前1900年作为代表。',
+      approximate: true,
       source: '大都会艺术博物馆 · 商队账目泥板', sourceUrl: 'https://www.metmuseum.org/art/collection/search/325851',
     },
     {
       year: -1850, title: '西奈及埃及的早期字母铭文', regions: ['埃及中王国'], area: 'westasia', location: [33.46, 29.035],
       detail: '使用闪米特语言的人从埃及图形文字中取形，用少量符号表示自己语言的语音。后世地中海字母传统可以追溯到这一发展。',
-      dateNote: '不同铭文与学者的断代有别，部分早期材料可追至公元前19世纪，地图取该世纪中叶。',
+      approximate: true,
       source: '《古物》 · 古代近东的早期字母文字', sourceUrl: 'https://www.cambridge.org/core/journals/antiquity/article/early-alphabetic-writing-in-the-ancient-near-east-the-missing-link-from-tel-lachish/C73F769B7CF3A7E4E2607958A096B7D8',
     },
     {
       year: -1750, title: '汉谟拉比的判例刻上石碑', regions: ['巴比伦尼亚'], area: 'westasia', location: [44.42, 32.54],
       detail: '巴比伦国王把涉及借贷、婚姻、继承和伤害赔偿等事项的判例刻在石碑上。石碑保存了两河社会如何按身份和情境裁断纠纷。',
-      dateNote: '卢浮宫将立碑年代定在约公元前1750年。',
+      approximate: true,
       source: '卢浮宫 · 汉谟拉比法碑', sourceUrl: 'https://www.louvre.fr/en/the-code-of-hammurabi',
     },
     {
       year: -1650, from: -1800, to: -1500, scope: '华夏大事', title: '二里头都邑形成宫殿区与作坊区', regions: [], area: 'yellow', location: [112.69, 34.69],
       detail: '洛阳盆地的二里头居民用干道划分宫殿、祭祀与手工业区，在都邑集中生产青铜礼器。这样的空间布局与礼器组合，成为理解商周王都制度来历的重要线索。',
-      dateNote: '二里头文化延续约三百年，通常断在公元前1800至前1500年前后。取约前1650年代表都邑发展阶段，宫殿和作坊是陆续建成的。',
+      approximate: true,
       source: '中国社会科学院考古研究所 · 二里头文化的历史位置', sourceUrl: 'https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552684.shtml',
     },
     {
       year: -1550, title: '莱因德纸草书记录数学解题法', regions: [], area: 'nile', location: [32.61, 25.72],
       detail: '埃及书吏把分数、四则运算和面积、体积问题写在纸草上，逐题列出算法。几千年后，人们仍能依步骤复原课堂上的计算。',
-      dateNote: '大英博物馆将现存抄本约定为公元前1550年。书吏称自己参考了更早的文本。',
+      approximate: true,
       source: '大英博物馆 · 莱因德数学纸草书', sourceUrl: 'https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=73',
     },
     {
       year: -1500, title: '航海者在马里亚纳群岛定居', regions: [], area: 'oceania', location: [145.77, 15.1],
       detail: '航海者越过大片远离大陆的海面，在塞班等岛屿建立聚落。陶器与测年资料保留了西太平洋早期远洋定居的线索。',
-      dateNote: '多处遗址支持约公元前1500年的早期定居层，地图以塞班岛定位。',
+      approximate: true,
       source: '《放射性碳》· 马里亚纳群岛早期定居', sourceUrl: 'https://www.cambridge.org/core/journals/radiocarbon/article/abs/peopling-of-oceania-clarifying-an-initial-settlement-horizon-in-the-mariana-islands-at-1500-bc/3A9582AB4984097E408BC8FABFC447DF',
     },
     {
       year: -1450, title: '波弗蒂角的渔猎采集者营建大型土方工程', regions: [], area: 'northamerica', location: [-91.41, 32.64],
       detail: '密西西比河下游的人们筑起同心弧形土垄与土丘，用于居住和仪式。这些工程表明，渔猎采集社群也能长期组织大规模协作。',
-      dateNote: '工程修建和使用的年代距1950年约3700至3100年，即约公元前1750至1150年，取其中段。',
+      approximate: true,
       source: '联合国教科文组织 · 波弗蒂角大型土方遗址', sourceUrl: 'https://whc.unesco.org/en/list/1435/',
     },
     {
       year: -1350, from: -1500, to: -1200, title: '《梨俱吠陀》的赞歌在南亚西北口传', regions: [], area: 'southasia', location: [73, 31],
       detail: '诗人与祭司以早期梵语吟诵祭祀赞歌，师徒以口耳相授保存语音和诗句。这些篇章成为吠陀宗教传统的核心文献。',
-      dateNote: '赞歌形成和传承历时数代。采用约前1500至前1200年的估计，取前1350年代表。',
+      approximate: true,
       source: '马诺马尼亚姆·孙达拉纳尔大学 · 古印度史', sourceUrl: 'https://www.msuniv.ac.in/images/distance%20education/learning%20materials/ug%20pg/pg//ma_history_english/II%20Year%20-%20DKH23-The%20History%20of%20Ancient%20India-1707.pdf#page=13',
     },
     {
       year: -1320, title: '乌鲁布伦沉船保存了青铜时代的跨海货物', regions: [], area: 'westasia', location: [29.68, 36.13],
       detail: '安纳托利亚近海的沉船载着铜锭、锡锭、玻璃和奢侈品，同一船舱的货物把青铜冶炼与东地中海远距离交换联系起来。',
-      dateNote: '发掘团队对沉船的断代为约公元前1320年，上下约15年。',
+      approximate: true,
       source: '航海考古研究所 · 乌鲁布伦沉船', sourceUrl: 'https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/',
     },
     {
       year: -1250, title: '晚商王室在甲骨上记录占卜', regions: ['商'], area: 'china', location: [114.31, 36.13],
       detail: '殷墟的卜人用文字记录战争、收成、祭祀等问题，有时也刻下事后的结果。这批档案保存了早期汉字和可以连续追踪的商王室活动。',
-      dateNote: '大量有字甲骨可追溯到武丁时期，前1250年是约数，无法确定第一片记事甲骨的年份。',
+      approximate: true,
       source: '全国哲学社会科学工作办公室 · 武丁以前甲骨文的考古证据', sourceUrl: 'https://www.nopss.gov.cn/n1/2019/1104/c219457-31435721.html',
     },
     {
       year: -1200, title: '乌加里特毁灭与东地中海贸易网络解体', regions: [], area: 'westasia', location: [35.79, 35.6],
       detail: '叙利亚海岸的商港乌加里特遭毁，宫廷文书记录中断。同时期多个王国与港口相继衰落，曾经横跨东地中海的青铜时代贸易体系随之瓦解。',
-      dateNote: '港口的毁坏通常定于约公元前1200年前后。地图采用该约年，各城遭遇变故的时间并不相同。',
+      approximate: true,
       source: '大都会艺术博物馆 · 乌加里特', sourceUrl: 'https://www.metmuseum.org/essays/ugarit',
     },
     {
       year: -1200, title: '殷墟作坊大规模铸造青铜礼器', regions: ['商'], area: 'china', location: [114.32, 36.12],
       detail: '殷墟的铸工把陶范分块制作、合拢浇铸，制成用于祭祀和宴飨的成套礼器。铸造遗址与王室墓葬让人们看见晚商工艺分工和祖先祭祀的规模。',
-      dateNote: '殷墟早期的铸铜业在武丁前后迅速发展。地图取约公元前1200年代表这一阶段，铸造工艺在此之前已出现。',
+      approximate: true,
       source: '史密森尼亚洲艺术博物馆 · 安阳，古代王都', sourceUrl: 'https://asia.si.edu/whats-on/exhibitions/anyang-chinas-ancient-city-of-kings/',
     },
     {
       year: -1100, title: '圣洛伦索成为奥尔梅克中心', regions: [], area: 'northamerica', location: [-94.77, 17.75],
       detail: '墨西哥湾岸的圣洛伦索聚集权力与仪式活动。巨大的玄武岩头像与聚落规模，让人看到中部美洲早期政治中心的组织能力。',
-      dateNote: '圣洛伦索的鼎盛期约在公元前1200至1000年，地图取约前1100年。',
+      approximate: true,
       source: '牛津大学出版社 · 奥尔梅克文明', sourceUrl: 'https://academic.oup.com/edited-volume/61667/chapter-abstract/540831556',
     },
     {
       year: -1100, from: -1201, to: -1012, scope: '华夏大事', title: '古蜀人在三星堆集中埋藏大型礼器', regions: [], area: 'sichuan', location: [104.2, 31],
       detail: '成都平原的古蜀人把青铜人像、面具、象牙等埋入坑中。当地工匠以多段铸造再连接的办法塑造大型形象，留下与同时期中原不同的礼仪和铸铜传统。',
-      dateNote: '三、四、六、八号坑的埋藏年代大致落在公元前1201至前1012年。取整为约前1100年，所指是埋藏时期，器物可能更早制成。',
+      approximate: true,
       source: '新华社 · 四川省文物考古研究院公布三星堆祭祀坑测年', sourceUrl: 'https://www.xinhuanet.com/tech/20250927/3e52191c21cf474eac05047a5fef5c30/c.html',
     },
     {
       year: -1046, title: '周人取代商王朝，发展天命观', regions: [], area: 'china', location: [113.9, 35.31],
       detail: '周人把统治权的转移解释为天命随君主德行而变。这个观念使后世可以用君主是否善治来论证王朝兴替。',
-      dateNote: '西周开端有不同推年，常用前1046年，也有年表取约前1050年。',
+      approximate: true,
       source: '史密森学会亚洲艺术博物馆 · 周朝与天命', sourceUrl: 'https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-dynasty/zhou-dynasty/',
     },
     {
       year: -950, title: '拉皮塔航海者在西波利尼西亚定居', regions: [], area: 'oceania', location: [-175.17, -21.16],
       detail: '携带印纹陶器传统的航海者从美拉尼西亚向东，在斐济、汤加和萨摩亚等群岛定居，奠定西波利尼西亚人群与文化发展的基础。',
-      dateNote: '主要扩散阶段约在公元前1100至800年。地图取中段约前950年，并以汤加定位。',
+      approximate: true,
       source: '新西兰百科全书 · 太平洋迁徙', sourceUrl: 'https://teara.govt.nz/en/pacific-migrations/print',
     },
     {
       year: -900, title: '查文成为跨越安第斯山地的祭祀中心', regions: [], area: 'andes', location: [-77.18, -9.59],
       detail: '查文德万塔尔的石建神庙吸引各地朝圣者。仪式与图像借由来往人群传播，使不同流域的社群共享宗教象征。',
-      dateNote: '遗址约在公元前1500至300年间发展，地图取约前900年代表其长期影响。',
+      approximate: true,
       source: '联合国教科文组织 · 查文考古遗址', sourceUrl: 'https://whc.unesco.org/en/list/330/',
     },
     {
@@ -402,43 +402,43 @@
     {
       year: -825, from: -850, to: -801, title: '从朝鲜半岛传入的水田稻作在九州扎根', regions: [], area: 'eastasia', location: [129.97, 33.43],
       detail: '九州北部的聚落留下水田、收割用石刀和炭化稻米。当地人与渡海而来的人群共同发展水田农业，这套生产方式后来向日本列岛更多地区传播。',
-      dateNote: '依据研究中唐津一带早期炭化稻粒的测年，取前9世纪后半叶的中段约前825年。日本各地引入水田的时间不同。',
+      approximate: true,
       source: '日本考古学协会 · 弥生时代水稻农业的扩展', sourceUrl: 'https://api.lib.kyushu-u.ac.jp/opac_download_md/2236690/2236690.pdf#page=12',
     },
     {
       year: -814, title: '腓尼基人在突尼斯湾建立迦太基', regions: [], area: 'africa', location: [10.32, 36.85],
       detail: '来自推罗的腓尼基人在北非海岸建立港城。迦太基后来成为西地中海贸易网络的中心，布匿语言与习俗沿航线传播。',
-      dateNote: '建城一般定在公元前9世纪末。地图沿用传统建城年公元前814年，考古资料只能确定大致时期。',
+      approximate: true,
       source: '联合国教科文组织 · 迦太基考古遗址', sourceUrl: 'https://whc.unesco.org/en/list/37/',
     },
     {
       year: -770, scope: '华夏大事', title: '周平王东迁洛邑', regions: [], area: 'china', location: [112.42, 34.67],
       detail: '周王室将统治中心移到洛邑。诸侯此后更常自行结盟、征伐，周天子仍保有礼制地位，支配诸侯的能力逐渐削弱。',
-      dateNote: '沿用传统纪年的公元前770年。出土文献与传世记载对东迁的过程和时间仍有不同解释。',
+      approximate: true,
       source: '中国国家博物馆 · 春秋战国时期', sourceUrl: 'https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail3.html',
     },
     {
       year: -750, title: '希腊字母留下可断代的铭文', regions: ['古希腊诸城邦'], area: 'europe', location: [23.72, 37.97],
       detail: '希腊书写者改造腓尼基字母，用部分符号记录元音。这个字母系统后来通过意大利半岛的书写传统影响拉丁字母。',
-      dateNote: '最早一批断代可靠的铭文来自公元前8世纪，地图取前750年作为代表。',
+      approximate: true,
       source: '《古物》· 希腊字母的早期历史', sourceUrl: 'https://www.cambridge.org/core/journals/antiquity/article/early-history-of-the-greek-alphabet-new-evidence-fromeretria-and-methone/DBFA7B52DBCDB48AA5B47D05FC4FB03A',
     },
     {
       year: -625, title: '小亚细亚出现金银合金铸币', regions: ['吕底亚'], area: 'westasia', location: [28.04, 38.48],
       detail: '吕底亚及邻近希腊城邦使用带戳记的金银合金币。成批铸造、带标记的货币给称量贵金属之外的交易提供了新工具。',
-      dateNote: '现有证据指向公元前7世纪晚期，地图取前625年。',
+      approximate: true,
       source: '萨尔迪斯考古项目 · 萨尔迪斯的铸币', sourceUrl: 'https://www.sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis',
     },
     {
       year: -600, from: -700, to: -500, title: '早期《奥义书》讨论自我、业与再生', regions: [], area: 'southasia', location: [85.35, 26.2],
       detail: '在吠陀师徒的口头问答中，人应如何认识自我、行动怎样影响再生成为反复辩论的问题。这些论辩为后来的印度教哲学提供了经常援引的文本。',
-      dateNote: '《广林奥义书》《歌者奥义书》等早期文本通常定为约前700至前500年。取中点前600年，地图指向北印度思想活动的区域。',
+      approximate: true,
       source: '网络哲学百科全书 · 《奥义书》', sourceUrl: 'https://iep.utm.edu/upanisad/',
     },
     {
       year: -600, scope: '华夏大事', title: '周代诗歌汇成后世的《诗经》', regions: [], area: 'yellow', location: [112.45, 34.69],
       detail: '各地的歌谣、朝廷宴飨之诗和祭祀乐歌汇入同一诗集。后来读书人从中学习言辞、礼仪和比兴手法，历代诗人也反复借用其中的意象。',
-      dateNote: '篇章作于不同时期，学者常以约公元前600年估计诗集大体成形的时间。地图以周代中原示意，编者和编定地点未能确指。',
+      approximate: true,
       source: '哈佛大学 · 宇文所安《中国文学选集》', sourceUrl: 'https://sowen.scholars.harvard.edu/sites/g/files/omnuum3386/files/sowen/files/owen_stephen_-_an_anthology_of_chinese_literature_-_beginnings_to_1911.pdf#page=54',
     },
     {
@@ -449,13 +449,13 @@
     {
       year: -586, title: '耶路撒冷第一圣殿被毁', regions: ['新巴比伦帝国'], area: 'westasia', location: [35.235, 31.778],
       detail: '新巴比伦王国攻下耶路撒冷并毁坏圣殿，部分犹大人被迁往巴比伦。流亡与归返的记忆此后深刻影响犹太人的宗教生活。',
-      dateNote: '现代纪年常作公元前587或前586年，地图取前586年。',
+      approximate: true,
       source: '大都会艺术博物馆 · 东地中海与叙利亚年表', sourceUrl: 'https://www.metmuseum.org/toah/ht/04/wae.html',
     },
     {
       year: -550, title: '诺克社群冶炼铁器', regions: [], area: 'africa', location: [8.02, 9.5],
       detail: '今天尼日利亚中部的诺克遗址保存了早期冶铁证据。铁可以制成坚韧的工具，成为西非农耕与手工业的重要材料。',
-      dateNote: '大都会艺术博物馆认为，诺克的用铁可能早至公元前六世纪。地图取约前550年。',
+      approximate: true,
       source: '大都会艺术博物馆 · 西非的铁器时代', sourceUrl: 'https://www.metmuseum.org/it/essays/the-age-of-iron-in-west-africa',
     },
     {
@@ -471,37 +471,37 @@
     {
       year: -527, title: '耆那教以大雄涅槃纪念宗教传承', regions: ['摩揭陀'], area: 'southasia', location: [85.54, 25.09],
       detail: '耆那教尊大雄为第二十四位渡津者，传习不伤害生命、节制占有等准则。他的涅槃成为耆那教纪年的起点，也是僧俗社群共同纪念的节点。',
-      dateNote: '白衣派传统以约前527年为涅槃年，天衣派作前510年，部分现代研究推至前425年左右。地图采用白衣派传统纪年。',
+      approximate: true,
       source: '耆那教文献与艺术项目 Jainpedia · 历史年表', sourceUrl: 'https://jainpedia.org/resources/chronology/',
     },
     {
       year: -508, title: '克利斯提尼改革雅典公民制度', regions: ['古希腊诸城邦'], area: 'europe', location: [23.723, 37.975],
       detail: '雅典按居住地重新组织公民，把不同地区编入十个新部落。公民参加议事和轮流任职由此有了新的制度基础。',
-      dateNote: '改革发生在雅典纪年公元前508／前507年度，地图取前508年。',
+      approximate: true,
       source: '大都会艺术博物馆 · 古希腊艺术与历史年表', sourceUrl: 'https://www.metmuseum.org/de/-/media/files/learn/for-educators/publications-for-educators/greek.pdf#page=16',
     },
     {
       year: -500, title: '乌帕诺河谷的早期聚落网络兴起', regions: [], area: 'southamerica', location: [-78.12, -2.08],
       detail: '厄瓜多尔的乌帕诺河谷出现成片聚落。后来的居民以平直道路连接高台、广场和农田，在亚马孙山麓形成绵延数十公里的交通网。',
-      dateNote: '发掘将这一阶段的开端定在约公元前500年，聚落延续到公元300至600年间。网络的各处并非同时建造。',
+      approximate: true,
       source: '《科学》· 亚马孙上游的聚落与道路', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/38207020/',
     },
     {
       year: -479, title: '孔子去世，门人传习其言行', regions: ['鲁'], area: 'china', location: [116.99, 35.6],
       detail: '孔子在鲁地授徒，讨论仁、礼以及从政者应怎样待人。其门人与后学逐代传述，这些言行汇为《论语》，进入东亚的教育与政治传统。',
-      dateNote: '前479年是传统年谱记载的卒年，《论语》各部分的形成跨越数代。',
+      approximate: true,
       source: '斯坦福哲学百科全书 · 孔子', sourceUrl: 'https://plato.stanford.edu/entries/confucius/',
     },
     {
       year: -450, title: '罗马《十二铜表法》成形', regions: ['罗马共和国'], area: 'europe', location: [12.49, 41.89],
       detail: '罗马的成文法把诉讼、财产和家庭等规则写成公众可以援引的条文，成为后来罗马法学长期参照的基础。',
-      dateNote: '传统纪年把编纂置于公元前451至前450年，地图取最后一批条文的年份。',
+      approximate: true,
       source: '圣路易斯华盛顿大学法律评论 · 《十二铜表法》', sourceUrl: 'https://journals.library.wustl.edu/lawreview/article/3298/galley/20131/download/#page=1',
     },
     {
       year: -450, title: '释迦牟尼在恒河流域传法', regions: [], area: 'southasia', location: [83, 25.38],
       detail: '释迦牟尼与弟子从苦及其止息出发，讨论人应如何修行。弟子口传这些教导，逐渐形成传播至南亚、中亚、东亚和东南亚的佛教传统。',
-      dateNote: '佛陀生卒有不同推算，采用学界常用的约前450年作为活跃年代，定位恒河流域。',
+      approximate: true,
       source: '斯坦福哲学百科全书 · 佛陀', sourceUrl: 'https://plato.stanford.edu/entries/buddha/',
     },
     {
@@ -512,7 +512,7 @@
     {
       year: -387, title: '柏拉图在雅典创办学园', regions: ['古希腊诸城邦'], area: 'europe', location: [23.703, 37.995],
       detail: '柏拉图在雅典设立学园，把哲学讨论、数学研究与师生长期共同学习结合起来，亚里士多德后来也在这里求学。',
-      dateNote: '学园创办时间通常估在公元前387年前后。',
+      approximate: true,
       source: '圣安德鲁斯大学数学史档案 · 柏拉图学园', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Societies/Plato/',
     },
     {
@@ -523,7 +523,7 @@
     {
       year: -350, from: -400, to: -301, title: '波你尼用成体系的规则描述梵语', regions: [], area: 'southasia', location: [72.24, 34.1],
       detail: '波你尼把词的形成与音变写成可以依次运用的规则。《八章书》使梵语的构词方式可以准确传授，成为南亚语法学的基础。',
-      dateNote: '语法学家的生活年代有争议，此处采用前4世纪说，取约前350年。',
+      approximate: true,
       source: '麦吉尔大学 · 波你尼与形式语法', sourceUrl: 'https://www.cs.mcgill.ca/~jcheung/teaching/fall-2016/comp599/lectures/lecture10.pdf#page=7',
     },
     {
@@ -539,7 +539,7 @@
     {
       year: -320, scope: '华夏大事', title: '孟子向梁惠王论仁政', regions: ['魏'], area: 'china', location: [114.33, 34.8],
       detail: '孟子在大梁劝魏王把百姓的生计放在争利和征战之前。《孟子》保留了这些问答，后世讨论君主责任与民生时反复援引。',
-      dateNote: '《孟子》未载会见之年，据梁惠王晚年及梁襄王即位的次序，通常推在公元前320年前后。',
+      approximate: true,
       source: '山东地情档案《孟子志》· 生卒年月与游梁系年', sourceUrl: 'https://shandong-chorography.org/database/zzmj/section/19/article/9/',
     },
     {
@@ -555,61 +555,61 @@
     {
       year: -307, scope: '华夏大事', title: '赵武灵王推行胡服骑射', regions: ['赵'], area: 'china', location: [114.49, 36.59],
       detail: '赵武灵王要求改穿便于骑乘的服装，学习北方人群的骑射技艺。赵国扩大了骑兵的使用，服饰与骑乘习惯也越过了中原和北方人群之间的界限。',
-      dateNote: '依《史记》通行纪年，赵武灵王十九年为公元前307年。《竹书纪年》另记前302年的胡服命令，两次记载的关系有不同解释。',
+      approximate: true,
       source: '《邯郸学院学报》· 赵武灵王改革新探', sourceUrl: 'https://szhd.cbpt.cnki.net/portal/journal/portal/client/paper/3a60bb1de615206e932f93756a14f724',
     },
     {
       year: -300, title: '欧几里得编成《几何原本》', regions: ['托勒密王国'], area: 'nile', location: [29.91, 31.2],
       detail: '亚历山大的欧几里得从定义、公设和公理出发，逐条论证几何与数论命题。这部书把证明组织成可传授、可检验的体系。',
-      dateNote: '欧几里得在亚历山大活动于公元前300年前后，《几何原本》的确切成书年不详。',
+      approximate: true,
       source: '圣安德鲁斯大学数学史档案 · 亚历山大的欧几里得', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Extras/Valdivia_aspects_maths/',
     },
     {
       year: -300, scope: '华夏大事', title: '郭店楚简保存早期《老子》抄本', regions: ['楚'], area: 'china', location: [112.17, 30.48],
       detail: '楚地抄写者把今天可见于《老子》的章句分别编成简册。与这些简册一同出土的儒家著作，为了解先秦士人如何同时读不同学派的书留下了直接证据。',
-      dateNote: '郭店一号楚墓年代约在公元前4世纪末，地图取公元前300年代表这批抄本流传的时期。',
+      approximate: true,
       source: '湖北省文物考古研究院 · 湖北简牍地理', sourceUrl: 'https://www.hbww.org.cn/yjy_mtbd/p/8892.html',
     },
     {
       year: -261, title: '阿育王征服羯陵伽后公开反思战争', regions: ['孔雀王朝'], area: 'southasia', location: [85.84, 20.19],
       detail: '阿育王征服南亚东岸的羯陵伽，后来在石刻诏书中写下对杀戮、迁徙和家庭离散的悔意，把遵循正法置于征服领土之上。诏文在王朝多地刻石传布。',
-      dateNote: '石刻以即位后的年序记战争，换算年代有分歧。地图采用约前261年。诏文成刻稍晚。地图定位羯陵伽战事所涉地区。',
+      approximate: true,
       source: '牛津《印度史》· 阿育王与第十三道石刻诏书', sourceUrl: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Asia/India/_Texts/OXFHOI/2/2%2A.html',
     },
     {
       year: -254, from: -256, to: -251, title: '都江堰把岷江水引入成都平原', regions: ['秦'], area: 'china', location: [103.61, 31],
       detail: '蜀郡守李冰主持分流岷江，利用地势把水引入灌渠，同时排洪排沙。持续维护的渠系使成都平原大面积农田能稳定取水。',
-      dateNote: '一般系于秦昭王末年，约前256至前251年，地图以约前254年代表兴建时期。',
+      approximate: true,
       source: '中国水利百科全书 · 都江堰', sourceUrl: 'https://www.shuizhishi.cn/c/2020-04-09/519980.shtml',
     },
     {
       year: -250, title: '尼日尔河内三角洲出现杰内杰诺聚落', regions: [], area: 'africa', location: [-4.56, 13.89],
       detail: '杰内杰诺利用河流、农田与牧场间的交流发展起来。它后来成为西非内陆重要的城市与贸易中心。',
-      dateNote: '遗址最早的居住证据约为公元前250年，城市在后来的数百年里扩大。',
+      approximate: true,
       source: '联合国教科文组织 · 杰内古城', sourceUrl: 'https://whc.unesco.org/en/list/116/',
     },
     {
       year: -250, from: -300, to: -200, title: '圣巴托洛壁画留下玛雅文字与历日', regions: [], area: 'northamerica', location: [-89.4, 17.54],
       detail: '危地马拉圣巴托洛的壁画残片保存了多位书写者留下的文字。其中的“七鹿”把数字与日名组合起来，为中部美洲260天仪式历的早期使用提供了直接证据。',
-      dateNote: '图文所在建筑阶段约为公元前300至200年，取约前250年。',
+      approximate: true,
       source: '《科学进展》· 圣巴托洛早期玛雅历法', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/35417231/',
     },
     {
       year: -249, title: '阿育王在蓝毗尼立柱纪念佛陀', regions: ['孔雀王朝'], area: 'southasia', location: [83.28, 27.47],
       detail: '孔雀王朝的阿育王到访蓝毗尼，柱铭记下王的巡礼和对当地村落的待遇。铭刻使早期佛教圣地与王室护持都有了现场可读的实物证据。',
-      dateNote: '柱铭用阿育王在位年数纪年，取世界遗产名录采用的换算年份前249年。',
+      approximate: true,
       source: '联合国教科文组织 · 蓝毗尼与阿育王石柱', sourceUrl: 'https://whc.unesco.org/en/list/666/',
     },
     {
       year: -246, scope: '华夏大事', title: '秦国开凿郑国渠', regions: ['秦'], area: 'china', location: [108.6, 34.62],
       detail: '韩国水工郑国在关中引泾水灌田，引水和淤灌使渭北大片土地能够稳定耕作。此后历代修渠仍沿用这一带的引泾灌溉条件。',
-      dateNote: '《泾惠渠志》将开渠系于公元前246年，《蒲城县志》记为前237年。地图采用前一说。',
+      approximate: true,
       source: '陕西地方志 · 《泾惠渠志》', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/dqcs/201706/P020240925365205471358.pdf#page=48',
     },
     {
       year: -240, title: '埃拉托色尼估算地球周长', regions: ['托勒密王国'], area: 'nile', location: [29.92, 31.2],
       detail: '埃拉托色尼比较亚历山大城和赛伊尼夏至时的日照角度，再利用两地距离，推算出整个地球的周长。',
-      dateNote: '据后世记载重建，测量约在公元前240年。',
+      approximate: true,
       source: '圣安德鲁斯大学数学史档案 · 埃拉托色尼', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/SH/eratosthenes_sh.pdf#page=3',
     },
     {
@@ -655,13 +655,13 @@
     {
       year: -150, title: '库施王国书写麦罗埃语', regions: ['库施'], area: 'nile', location: [33.73, 16.94],
       detail: '尼罗河中游的人们以一套有23个符号的文字记录自己的语言，既有碑铭体，也有适于书写的草体。字母音值今已可读，这门语言的含义仍未完全破解。',
-      dateNote: '伦敦大学学院将现存文字的起源约定为公元前二世纪，地图取约前150年。',
+      approximate: true,
       source: '伦敦大学学院 · 麦罗埃文字', sourceUrl: 'https://www.ucl.ac.uk/museums-static/digitalegypt/nubia/mwriting.html',
     },
     {
       year: -138, from: -139, to: -138, title: '张骞从长安首次出使西域', regions: ['西汉'], area: 'china', location: [108.86, 34.35],
       detail: '汉武帝派张骞寻求大月氏结盟。此行带回了中亚诸国的信息，随后往来的使团与商旅使汉朝和中亚的联系更加密切。',
-      dateNote: '不同年表将首次出发换算为前139年或前138年，采用世界遗产评估所用的前138年。',
+      approximate: true,
       source: '国际古迹遗址理事会 · 丝绸之路遗产评估', sourceUrl: 'https://whc.unesco.org/archive/2014/whc14-38com-inf8B1-en.pdf#page=233',
     },
     {
@@ -702,7 +702,7 @@
     {
       year: -91, title: '司马迁基本写成《史记》', regions: ['西汉'], area: 'china', location: [108.86, 34.35],
       detail: '司马迁把古今史事分入本纪、年表、书、世家和列传，让读者既能按时代也能按人物追索历史。这种组织史书的方式影响了历代正史。',
-      dateNote: '约前91年书稿已基本完成。各篇写定和后人补写的时间并不相同。',
+      approximate: true,
       source: '陕西省地方志 · 西汉征和二年纪事', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf#page=60',
     },
     {
@@ -712,13 +712,13 @@
     },
     {
       year: -60, scope: '华夏大事', title: '西汉设置西域都护', regions: ['西域都护府', '西汉'], area: 'china', location: [84.35, 41.8],
-      detail: '郑吉出任西域都护，汉廷以乌垒为据点，统筹西域的屯田、驿路与诸国往来。地图定位在今新疆轮台一带，古城的确切位置仍在考证。',
+      detail: '郑吉出任西域都护，汉廷以乌垒为据点，统筹西域的屯田、驿路与诸国往来。',
       source: '国家民族事务委员会 · 西域都护府', sourceUrl: 'https://www.neac.gov.cn/seac/c103064/202101/1144132.shtml',
     },
     {
       year: -50, from: -100, to: -1, title: '斯里兰卡僧团把巴利三藏写成文字', regions: ['阿努拉德普勒'], area: 'southasia', location: [80.62, 7.5],
       detail: '上座部佛教僧团把历代合诵的经、律、论写下来。此后抄本与诵读并行，斯里兰卡与东南亚的僧院以这些文本研习和传戒。',
-      dateNote: '据斯里兰卡编年传统发生于前1世纪。地图取世纪中段约前50年，定位传统记述的岛内中部。',
+      approximate: true,
       source: '《中世纪斯里兰卡的宗教、性别与政治》· 上座部经典', sourceUrl: 'https://muse.jhu.edu/book/142149/pdf/download#page=57',
     },
     {
@@ -734,13 +734,13 @@
     {
       year: 30, title: '耶稣在耶路撒冷被钉十字架', regions: ['罗马帝国'], area: 'westasia', location: [35.23, 31.778],
       detail: '罗马统治下的耶路撒冷处死了耶稣。他的追随者对其受难与复活的信仰，成为基督教传讲和礼仪的核心。',
-      dateNote: '具体年份无法确定，学者常讨论公元30年和33年，地图取30年。',
+      approximate: true,
       source: '爱丁堡大学 · 耶稣受难年代研究', sourceUrl: 'https://www.pure.ed.ac.uk/ws/files/10489469/Dating_the_Death_of_Jesus_Memory_and_the_Religious_Imagination.pdf#page=2',
     },
     {
       year: 50, title: '《厄立特里亚海航行记》记录印度洋商路', regions: ['罗马帝国'], area: 'africa', location: [34.24, 26.15],
       detail: '一位用希腊语写作的埃及商人列出红海、东非、阿拉伯与印度沿岸的港口、商品和航期。地图定位在书中记述的红海商港米奥斯霍尔莫斯。',
-      dateNote: '研究者一般将此书定于公元1世纪中叶，地图取公元50年表示其成书时期。',
+      approximate: true,
       source: '华盛顿大学丝绸之路项目 · 《厄立特里亚海航行记》', sourceUrl: 'https://depts.washington.edu/silkroad/texts/periplus/periplus.html',
     },
     {
@@ -756,7 +756,7 @@
     {
       year: 100, title: '犍陀罗和秣菟罗兴起人形佛像传统', regions: ['贵霜帝国'], area: 'southasia', location: [71.58, 34.02],
       detail: '南亚西北的犍陀罗与恒河流域的秣菟罗各自形成以人像表现佛陀的方式。造像成为寺院礼拜和讲述佛传的重要媒介，并沿陆上商路传入中亚和东亚。',
-      dateNote: '早期人形佛像的年代与先后仍有争论。取约100年代表公元1世纪前后逐渐成形的造像传统，地图定位犍陀罗。',
+      approximate: true,
       source: '大都会艺术博物馆 · 古代东西方艺术与犍陀罗雕像', sourceUrl: 'https://resources.metmuseum.org/resources/metpublications/pdf/The_Year_One_Art_of_the_Ancient_World_East_and_West.pdf#page=159',
     },
     {
@@ -772,7 +772,7 @@
     {
       year: 142, scope: '华夏大事', title: '蜀地形成早期天师道社群', regions: ['东汉'], area: 'sichuan', location: [103.46, 30.64],
       detail: '张道陵及其后继者在蜀地组织奉道社群，以共同戒律和仪式联结信众。汉末至魏晋，信众的迁徙把这些信仰和组织方式带到更多地区。',
-      dateNote: '142年来自天师道关于张道陵受命的传统纪年。社群逐步形成，实际创立年份难以核定，地图以蜀地示意。',
+      approximate: true,
       source: '斯坦福哲学百科全书 · 道教与天师道', sourceUrl: 'https://plato.stanford.edu/entries/daoism-religion/',
     },
     {
@@ -783,7 +783,7 @@
     {
       year: 150, title: '托勒密编著《地理学》', regions: ['罗马帝国'], area: 'nile', location: [29.91, 31.2],
       detail: '亚历山大的托勒密把大量地点用经纬度列成表，并给出把球面绘到平面的方法。后世制图者据此重新绘制与修正世界地图。',
-      dateNote: '《地理学》约在公元150年前后写成，原稿未存。',
+      approximate: true,
       source: '美国国会图书馆 · 托勒密地图集', sourceUrl: 'https://guides.loc.gov/ptolemaic-atlases',
     },
     {
@@ -804,13 +804,13 @@
     {
       year: 200, title: '霍普韦尔社群修筑观象土垣', regions: [], area: 'northamerica', location: [-83.01, 39.37],
       detail: '俄亥俄河流域分散居住的社群修筑巨大的圆形、方形和八角形土垣。某些轴线对应太阳与月亮的运行，表明建造者长期观测天象、精于测量。',
-      dateNote: '这些土方工程属于公元1至400年间的传统，地图以约200年代表。',
+      approximate: true,
       source: '联合国教科文组织 · 霍普韦尔仪式土方工程', sourceUrl: 'https://whc.unesco.org/en/list/1689/',
     },
     {
       year: 206, scope: '华夏大事', title: '张仲景编撰《伤寒杂病论》', regions: [], area: 'china', location: [112.54, 33],
       detail: '传为张仲景所撰的医书把辨别病证、选择治法和使用方剂联系在一起。其内容后来经整理分别传为《伤寒论》和《金匮要略》，长期为中医临床教学所用。',
-      dateNote: '原书已散佚，一般系于东汉建安年间。取约206年代表成书时期，地图定位作者家乡南阳一带，写作地点待考。',
+      approximate: true,
       source: '中国药科大学 · 《伤寒杂病论》简介', sourceUrl: 'https://news.cpu.edu.cn/b7/13/c249a177939/page.htm',
     },
     {
@@ -821,7 +821,7 @@
     {
       year: 212, title: '罗马公民权扩及帝国自由民', regions: ['罗马帝国'], area: 'europe', location: [12.49, 41.89],
       detail: '卡拉卡拉以敕令将罗马公民权扩大到帝国几乎所有自由居民，改变了公民与行省居民长期分立的法律格局。',
-      dateNote: '通常系于公元212年，世界记忆名录将纸草所存法令系于212至213年，地图取212年。',
+      approximate: true,
       source: '联合国教科文组织世界记忆名录 · 安东尼努斯敕令', sourceUrl: 'https://www.unesco.org/en/memory-world/constitutio-antoniniana',
     },
     {
@@ -852,7 +852,7 @@
     {
       year: 313, from: 312, to: 313, title: '粟特商人的信札记录横跨中亚的商路', regions: ['西晋'], area: 'china', location: [94.15, 40.35],
       detail: '在敦煌以西发现的信札中，一名粟特商人把货物和沿途动乱的消息寄给撒马尔罕的伙伴。信件留下丝路商业如何靠异地家庭和同业维系的实证。',
-      dateNote: '根据其中关于洛阳陷落的消息推断，第二封古信札写于312或313年左右，地图取313年，定位出土地。',
+      approximate: true,
       source: '史密森学会亚洲艺术博物馆 · 粟特古信札', sourceUrl: 'https://sogdians.si.edu/ancient-letters/',
     },
     {
@@ -863,7 +863,7 @@
     {
       year: 330, title: '阿克苏姆国王接受基督教', regions: ['阿克苏姆王国'], area: 'africa', location: [38.72, 14.13],
       detail: '埃扎纳接受基督教后，阿克苏姆王室和货币逐渐采用十字架等基督教符号。非洲之角形成了延续至今的基督教传统。',
-      dateNote: '埃扎纳改宗通常定在公元330年前后，具体年份不详。',
+      approximate: true,
       source: '大都会艺术博物馆 · 阿克苏姆的纪念建筑与石碑', sourceUrl: 'https://www.metmuseum.org/essays/monumental-architecture-and-stelae-of-the-aksumite-empire',
     },
     {
@@ -884,7 +884,7 @@
     {
       year: 366, title: '敦煌莫高窟开始营建', regions: ['前凉'], area: 'china', location: [94.81, 40.04],
       detail: '敦煌的僧人和供养人在崖壁开窟、塑像、绘制佛经故事。往后近千年的洞窟记录了印度、中亚与中原艺术沿商路相遇的过程。',
-      dateNote: '传统纪年把开窟追溯至366年，现存洞窟是历代陆续营建的结果。',
+      approximate: true,
       source: '联合国教科文组织 · 莫高窟', sourceUrl: 'https://whc.unesco.org/en/list/440',
     },
     {
@@ -900,7 +900,7 @@
     {
       year: 400, title: '特奥蒂瓦坎成为中部美洲大都会', regions: ['特奥蒂瓦坎'], area: 'northamerica', location: [-98.84, 19.69],
       detail: '太阳金字塔和月亮金字塔之间，成片住宅与手工业作坊容纳来自不同地区的人口。城市的贸易与文化影响从墨西哥高原延伸至玛雅地区。',
-      dateNote: '博物馆以约公元400年描述其鼎盛规模，地图采用这一代表年。',
+      approximate: true,
       source: '大都会艺术博物馆 · 特奥蒂瓦坎', sourceUrl: 'https://www.metmuseum.org/de/essays/teotihuacan',
     },
     {
@@ -911,19 +911,19 @@
     {
       year: 450, title: '骆驼商队扩大跨撒哈拉贸易', regions: [], area: 'africa', location: [-9.3, 18.76],
       detail: '北非商旅使用骆驼穿越沙漠。到此后几个世纪，盐运往萨赫勒，黄金向地中海流通，沙漠边缘的城镇和王国从贸易中壮大。',
-      dateNote: '骆驼商旅扩大活动约在公元5世纪，地图取世纪中叶450年，定位撒哈拉沙漠西部的商路沿线。',
+      approximate: true,
       source: '大都会艺术博物馆 · 跨撒哈拉黄金贸易', sourceUrl: 'https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century',
     },
     {
       year: 450, from: 401, to: 500, title: '那烂陀成为跨地区的佛教学术中心', regions: ['笈多王朝'], area: 'southasia', location: [85.44, 25.14],
       detail: '摩揭陀的那烂陀将寺院、讲堂和师徒共同生活的空间连在一起。南亚以及更远地区的学生前来求学，形成延续数百年的僧院教育传统。',
-      dateNote: '作为大型僧院学术机构的发展始于公元5世纪，取约450年代表这一阶段。',
+      approximate: true,
       source: '联合国教科文组织 · 那烂陀大寺遗址', sourceUrl: 'https://whc.unesco.org/en/list/1502',
     },
     {
       year: 460, from: 460, to: 461, scope: '华夏大事', title: '北魏在平城西郊开凿云冈大像窟', regions: ['北魏'], area: 'china', location: [113.13, 40.11],
       detail: '昙曜主持在武州山开窟造像，形成今天云冈石窟的早期五窟。中亚、南亚的佛像图式在北魏都城附近被重塑，成为北方石窟艺术的重要范本。',
-      dateNote: '史籍把昙曜主持开窟系于北魏和平初年，约460至461年。地图取460年，五座石窟分别动工和完成的时间难以逐年确定。',
+      approximate: true,
       source: '山西大同大学云冈文化研究中心 · 云冈早期石窟的年代', sourceUrl: 'https://ygwh.sxdtdx.edu.cn/news-show-167.html',
     },
     {
@@ -949,7 +949,7 @@
     {
       year: 500, title: '莫切社群引水灌溉秘鲁海岸', regions: [], area: 'andes', location: [-78.99, -8.13],
       detail: '莫切人开渠，把安第斯山中流下的河水引入干旱的滨海平原。灌溉农业供养多个谷地的政治与手工业中心。',
-      dateNote: '莫切文化繁盛于约公元200至800年，地图以约500年代表这套持续扩展的灌溉体系。',
+      approximate: true,
       source: '大都会艺术博物馆 · 秘鲁北岸的莫切社会', sourceUrl: 'https://www.metmuseum.org/art/collection/search/307472',
     },
     {
@@ -965,13 +965,13 @@
     {
       year: 538, from: 538, to: 552, title: '百济遣使向日本朝廷赠送佛像与经典', regions: ['百济'], area: 'eastasia', location: [126.91, 36.28],
       detail: '百济王派使节向大和朝廷赠送佛像与佛典。此后寺院、造像工艺和佛教仪式逐步进入列岛的宫廷与地方社会。地图定位使节出发地百济都城泗沘。',
-      dateNote: '不同纪年传统将这次宫廷使节往来系于538年或552年，采用前一说。',
+      approximate: true,
       source: '大都会艺术博物馆 · 日本500至1000年纪年', sourceUrl: 'https://www.metmuseum.org/ja/toah/ht/06/eaj.html',
     },
     {
       year: 539, from: 533, to: 544, scope: '华夏大事', title: '贾思勰编纂《齐民要术》', regions: ['东魏'], area: 'china', location: [118.74, 36.88],
       detail: '贾思勰汇集黄河中下游的耕作经验，从保墒、选种到养畜和酿造，记下许多过去靠口授传习的操作。后来的读者得以系统查考北方农家的生产方法。',
-      dateNote: '该书一般系于公元533至544年间，地图取中段约539年，定位书中经验所来自的山东地区。',
+      approximate: true,
       source: '《中国科学报》· 《齐民要术》的编撰和流传', sourceUrl: 'https://news.sciencenet.cn/dz/upload/2025/1/202512231919500.pdf#page=1',
     },
     {
@@ -982,7 +982,7 @@
     {
       year: 550, scope: '华夏大事', title: '西魏在关中整合府兵体系', regions: ['西魏'], area: 'china', location: [108.9, 34.26],
       detail: '宇文泰将关中军队编入由柱国、大将军等分级统领的体系，朝廷得以调发分驻各处的兵力。北周、隋、唐继续改造这套制度，府兵成为隋和唐初征兵与宿卫的重要来源。',
-      dateNote: '军队编制经过多次调整才形成，研究常以西魏大统十六年即550年前后代表形成阶段。',
+      approximate: true,
       source: '《文史哲》· 西魏北周府兵体系', sourceUrl: 'https://www.lhp.sdu.edu.cn/__local/4/8E/94/0699A4D4CBBD0E63F33E1994BA4_B68911F8_1CF8289.pdf#page=100',
     },
     {
@@ -1008,7 +1008,7 @@
     {
       year: 610, title: '穆罕默德开始传述启示', regions: [], area: 'westasia', location: [39.86, 21.46],
       detail: '据伊斯兰传统，穆罕默德在麦加附近首次领受启示。此后传述的内容形成《古兰经》，成为穆斯林信仰与礼仪的核心。',
-      dateNote: '公元610年是伊斯兰传统对首次启示的纪年。',
+      approximate: true,
       source: '大都会艺术博物馆 · 伊斯兰教的诞生', sourceUrl: 'https://www.metmuseum.org/essays/the-birth-of-islam',
     },
     {
@@ -1034,7 +1034,7 @@
     {
       year: 628, title: '婆罗摩笈多写下零与负数的运算规则', regions: [], area: 'southasia', location: [72.27, 25],
       politySite: {name: '瞿折罗国', place: '毗罗摩罗', source: '《皇家亚洲学会杂志》· 毗罗摩罗的查帕王朝', sourceUrl: 'https://doi.org/10.1017/S0035869X00036868'},
-      detail: '查帕王朝统治时期，婆罗摩笈多完成《婆罗摩修正体系》。成书地点通常系于瞿折罗国的毗罗摩罗（今印度宾马尔）。他以财产和债务比喻正负数，写出零参与加、减、乘法的规则。',
+      detail: '查帕王朝统治时期，婆罗摩笈多完成《婆罗摩修正体系》。他以财产和债务比喻正负数，写出零参与加、减、乘法的规则。',
       source: '圣安德鲁斯大学数学史档案 · 婆罗摩笈多', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/',
     },
     {
@@ -1075,7 +1075,7 @@
     {
       year: 682, from: 682, to: 683, title: '室利佛逝在苏门答腊留下古马来文碑铭', regions: ['三佛齐'], area: 'eastasia', location: [104.76, -2.99],
       detail: '巨港附近的吉杜干武吉碑记述了统领率众出行。它以古马来语记录王权活动，使后人能从当地文字追索海峡贸易强国室利佛逝的早期历史。',
-      dateNote: '塞迦纪年末位字迹有异读。旧释605年，对应公元683年。另释604年，对应公元682年。地图采用后一说。',
+      approximate: true,
       source: '印度尼西亚斯里维加亚大学历史教育学刊 · 吉杜干武吉碑的纪年', sourceUrl: 'https://jc.ejournal.unsri.ac.id/index.php/criksetra/article/download/7/8#page=10',
     },
     {
@@ -1086,7 +1086,7 @@
     {
       year: 700, title: '蒂瓦纳库兴盛于的的喀喀湖流域', regions: [], area: 'andes', location: [-68.67, -16.55],
       detail: '高原城市蒂瓦纳库成为安第斯南部的政治与宗教中心。城中的石雕和建筑样式沿跨地域的联系向外传播。',
-      dateNote: '其势力在约公元500至900年间达到高峰，地图取中段约700年。',
+      approximate: true,
       source: '联合国教科文组织 · 蒂瓦纳库', sourceUrl: 'https://whc.unesco.org/en/list/567/',
     },
     {
@@ -1107,7 +1107,7 @@
     {
       year: 750, from: 601, to: 900, title: '南印度诗人用泰米尔语吟唱虔信诗歌', regions: [], area: 'southasia', location: [79.7, 11.4],
       detail: '湿婆和毗湿奴的信众用泰米尔语歌咏对神的个人情感，并巡游各地寺院。能用本地语言传唱的圣诗扩展了南印度宗教生活的参与方式。',
-      dateNote: '诗人活动跨公元7至9世纪，取中段约750年，位置指泰米尔地区的寺庙传统。',
+      approximate: true,
       source: '英迪拉·甘地国立开放大学 · 南印度虔信传统', sourceUrl: 'https://www.egyankosh.ac.in/bitstream/123456789/22299/5/Unit-22.pdf#page=3',
     },
     {
@@ -1128,7 +1128,7 @@
     {
       year: 779, title: '桑耶寺成为吐蕃僧人受戒之所', regions: ['吐蕃'], area: 'eastasia', location: [91.5, 29.33],
       detail: '赤松德赞支持建立桑耶寺，使僧人能够在吐蕃本地受戒。来自南亚的僧团制度在高原落地，为后来藏传佛教的寺院教育奠定基础。',
-      dateNote: '传统文献把寺院建成系于779年，不同史料对营建和落成时间的记述有出入。',
+      approximate: true,
       source: '加州大学出版社 · 西藏佛教寺院的组织', sourceUrl: 'https://webfiles.ucpress.edu/oa/9780520969537_WEB.pdf#page=46',
     },
     {
@@ -1139,7 +1139,7 @@
     {
       year: 780, scope: '华夏大事', title: '陆羽在湖州撰修《茶经》', regions: ['唐'], area: 'china', location: [120.09, 30.88],
       detail: '陆羽把各地种茶、采制、选水、煎饮的经验写成三卷书。从日常饮料到专门讨论的技艺，后人有了共同的词汇来品评茶、水与器具。',
-      dateNote: '《茶经》经过多年撰写和修订。地图取通常推定的约780年代表成书时期，初稿和早期传抄本更早。',
+      approximate: true,
       source: '天门市人民政府 · 《茶经》成书年月及地点', sourceUrl: 'https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1931972.shtml',
     },
     {
@@ -1150,13 +1150,13 @@
     {
       year: 800, from: 701, to: 900, title: '爪哇营建婆罗浮屠', regions: ['马打兰王国'], area: 'eastasia', location: [110.2, -7.61],
       detail: '爪哇工匠把大乘佛教的宇宙观化成一座可以步行巡礼的石造建筑。信众沿回廊阅读浮雕故事，再登上布满佛塔的圆形平台。',
-      dateNote: '建筑分期营建于8至9世纪，取两世纪交界的约800年。',
+      approximate: true,
       source: '联合国教科文组织 · 婆罗浮屠寺庙群', sourceUrl: 'https://whc.unesco.org/en/list/592',
     },
     {
       year: 825, title: '花拉子米系统论述代数学', regions: ['阿拔斯王朝'], area: 'westasia', location: [44.37, 33.34],
       detail: '花拉子米在巴格达用文字说明怎样整理和解一元方程，并将方法用于分配遗产和丈量土地。书名中的“还原”成为 algebra 一词的来源。',
-      dateNote: '此书献给在位时间为813至833年的哈里发马蒙，地图取约825年。',
+      approximate: true,
       source: '圣安德鲁斯大学数学史档案 · 花拉子米', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/',
     },
     {
@@ -1167,7 +1167,7 @@
     {
       year: 850, title: '加纳王国进入跨撒哈拉贸易的文字记录', regions: ['迦纳帝国'], area: 'africa', location: [-7.96, 15.76],
       detail: '阿拉伯文献开始记述西非的“加纳”，这个名字既指统治者，也指其统治之地。商队联系萨赫勒与北非，使该地黄金贸易进入更广阔的网络。',
-      dateNote: '有关加纳的阿拉伯文记述出现于九世纪，取约850年。其都城的确切位置仍有讨论，地图定位王国腹地。',
+      approximate: true,
       source: '牛津大学出版社 · 加纳帝国', sourceUrl: 'https://academic.oup.com/edited-volume/61663/chapter-abstract/553497129',
     },
     {
@@ -1177,7 +1177,7 @@
     },
     {
       year: 868, title: '敦煌藏经洞留存有明确刻印日期的《金刚经》', regions: [], area: 'china', location: [94.81, 40.04],
-      detail: '卷末题记写明王玠为父母敬造并普施此经。雕版使同一部带插图的长卷得以复制分发。地图定位经卷发现地敦煌，刻印地点未详。',
+      detail: '卷末题记写明王玠为父母敬造并普施此经。雕版使这部长卷和插图能一同印制、分发。这件经卷后来出土于敦煌藏经洞。',
       source: '牛津大学 · 868年刻印的《金刚经》', sourceUrl: 'https://www.cabinet.ox.ac.uk/worlds-earliest-dated-printed-book-868-0',
     },
     {
@@ -1213,7 +1213,7 @@
     {
       year: 950, title: '亚洲稻米出现在马达加斯加港口', regions: [], area: 'africa', location: [48.3, -13.42],
       detail: '马希拉卡早期地层中的粮食遗存以亚洲稻米为主。透过这些炭化稻粒，可以看到跨印度洋航海者不仅带来货品，也带来了作物和饮食习惯。',
-      dateNote: '马希拉卡港约建于十世纪，稻米见于已检测的最早地层。地图取约950年。',
+      approximate: true,
       source: '《美国国家科学院院刊》· 亚洲作物与马达加斯加', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4914162/',
     },
     {
@@ -1234,7 +1234,7 @@
     {
       year: 988, title: '基辅罗斯大规模接受基督教', regions: ['基辅罗斯'], area: 'europe', location: [30.52, 50.46],
       detail: '弗拉基米尔大公推动基辅民众受洗，罗斯与君士坦丁堡之间的教会、文字与艺术联系随之加强。',
-      dateNote: '988年是基辅集体受洗的传统纪年，各地接受基督教历时更久。',
+      approximate: true,
       source: '剑桥大学出版社 · 基辅教会的历史渊源', sourceUrl: 'https://www.cambridge.org/core/services/aop-cambridge-core/content/view/53CD7BB0643EF8F815AFD0296D9B4B4C/S0956618X23000066a.pdf/div-class-title-all-roads-lead-to-new-rome-the-canonical-origins-and-status-of-the-orthodox-and-greek-catholic-churches-of-ukraine-div.pdf#page=15',
     },
     {
@@ -1255,7 +1255,7 @@
     {
       year: 1015, title: '伊本·海赛姆撰写《光学之书》', regions: ['法蒂玛王朝'], area: 'nile', location: [31.26, 30.05],
       detail: '伊本·海赛姆在埃及把几何证明和实验结合起来，研究光如何进入眼睛并形成视觉。著作译成拉丁语后影响了欧洲的光学研究。',
-      dateNote: '成书年无法精确确定。地图取联合国教科文组织在2015年纪念成书千年所据的约1015年。',
+      approximate: true,
       source: '联合国教科文组织 · 伊本·海赛姆与现代光学', sourceUrl: 'https://www.unesco.org/en/articles/international-year-light-ibn-al-haytham-pioneer-modern-optics-celebrated-unesco',
     },
     {
@@ -1271,7 +1271,7 @@
     {
       year: 1025, title: '伊本·西那编成《医典》', regions: [], area: 'westasia', location: [48.52, 34.8],
       detail: '伊本·西那把医学原理、药物和疾病整理为可供查阅与授课的体系。《医典》传入拉丁语世界后，长期用于医学教学。',
-      dateNote: '全书成于约1025年，地图定位作者在伊朗西部活动的地区。',
+      approximate: true,
       source: '牛津大学博德利图书馆 · 《医典》', sourceUrl: 'https://bodwhatson.web.ox.ac.uk/sites/default/files/bodwhatson/documents/media/mim-canon-medicine.pdf#page=1',
     },
     {
@@ -1292,13 +1292,13 @@
     {
       year: 1045, from: 1041, to: 1048, title: '毕昇创制泥活字', regions: ['北宋'], area: 'china', location: [114, 33],
       detail: '毕昇把单字刻在胶泥上，烧硬后排版，拆版便可重新组合。印下一页时，同一批字还能再用。',
-      dateNote: '《梦溪笔谈》仅记“庆历中”（1041—1048年）。地图取区间中点，四舍五入为1045年，视图定位北宋境内。',
+      approximate: true,
       source: '《古籍定级标准》· 泥活字', sourceUrl: 'https://zwgk.mct.gov.cn/zfxxgkml/hybz/202012/W020220112567019830164.pdf#page=6',
     },
     {
       year: 1050, title: '大津巴布韦兴起', regions: [], area: 'africa', location: [30.93, -20.27],
       detail: '南部非洲的石城逐渐成为王国中心。内陆的黄金等货物沿贸易路线运向印度洋，远方的商品也来到石墙围合的城里。',
-      dateNote: '大津巴布韦约奠基于十一世纪，地图取约1050年。石城和贸易中心在后世继续发展。',
+      approximate: true,
       source: '联合国教科文组织 · 大津巴布韦', sourceUrl: 'https://whc.unesco.org/en/list/364',
     },
     {
@@ -1309,7 +1309,7 @@
     {
       year: 1065, title: '查科峡谷的普韦布洛区域中心达到鼎盛', regions: [], area: 'northamerica', location: [-107.96, 36.06],
       detail: '今天美国西南的查科峡谷保存了普韦布洛先民的多层大屋。道路把峡谷与周边聚落连在一起，人们沿路往来贸易、参加仪式。',
-      dateNote: '查科社会鼎盛于约1020至1110年，取中段约1065年。',
+      approximate: true,
       source: '联合国教科文组织 · 查科文化', sourceUrl: 'https://whc.unesco.org/en/list/353/',
     },
     {
@@ -1330,13 +1330,13 @@
     {
       year: 1088, title: '博洛尼亚的法学师生群体兴起', regions: ['神圣罗马帝国'], area: 'europe', location: [11.34, 44.49],
       detail: '学生汇集博洛尼亚学习罗马法，并逐步组成自主管理的团体。这种由师生共同组织教学与团体事务的形式成为欧洲大学的一种原型。',
-      dateNote: '1088年是校方采用的象征性创始年，师生群体在较长时期内形成。',
+      approximate: true,
       source: '博洛尼亚大学 · 大学的起源', sourceUrl: 'https://www.unibo.it/en/university/who-we-are/our-history/nine-centuries-of-history/the-birth-of-the-studium-and-the-commune',
     },
     {
       year: 1088, title: '沈括记录指南针和磁偏角', regions: ['北宋'], area: 'china', location: [119.42, 32.19],
       detail: '沈括在《梦溪笔谈》中记录磁针能指南，也注意到针尖与正南稍有偏离。这一区别说明凭磁针辨向时，磁南与地理南并不完全重合。',
-      dateNote: '《梦溪笔谈》约成于1088年，此处以成书约年代标记观测记录。',
+      approximate: true,
       source: '剑桥大学出版社 · 中国磁罗盘的发展', sourceUrl: 'https://assets.cambridge.org/97805213/15609/excerpt/9780521315609_excerpt.pdf#page=9',
     },
     {
@@ -1347,7 +1347,7 @@
     {
       year: 1100, title: '卡霍基亚成为密西西比河流域的大城', regions: [], area: 'northamerica', location: [-90.06, 38.65],
       detail: '河流交汇处的居民围绕广场修筑巨型台丘，城市与周围的农业村落紧密相连。它是墨西哥以北美洲重要的早期城市中心。',
-      dateNote: '卡霍基亚的鼎盛期约在1050至1150年，地图取中段约1100年。',
+      approximate: true,
       source: '联合国教科文组织 · 卡霍基亚土墩遗址', sourceUrl: 'https://whc.unesco.org/en/list/198',
     },
     {
@@ -1358,7 +1358,7 @@
     {
       year: 1125, from: 1101, to: 1150, title: '高棉王朝在吴哥营建吴哥窟', regions: ['高棉帝国'], area: 'eastasia', location: [103.87, 13.41],
       detail: '苏利耶跋摩二世营建供奉毗湿奴的巨型寺院，长廊浮雕把印度史诗和高棉王廷并列呈现。这座建筑后来又成为上座部佛教的礼拜场所。',
-      dateNote: '主体营建于12世纪上半叶，以约1125年代表施工时期。',
+      approximate: true,
       source: '柬埔寨吴哥古迹保护管理局 · 吴哥窟', sourceUrl: 'https://apsaraauthority.gov.kh/2021/06/14/angkor-wat/',
     },
     {
@@ -1379,7 +1379,7 @@
     {
       year: 1150, from: 1001, to: 1300, title: '蒲甘佛塔群见证上座部佛教在缅甸扎根', regions: ['蒲甘王国'], area: 'eastasia', location: [94.86, 21.17],
       detail: '伊洛瓦底江畔的君主和信众广建寺塔，把土地、财富与劳力投入宗教功德。蒲甘形成的大规模布施与建寺传统在缅甸延续至今。',
-      dateNote: '此处标记11至13世纪的建寺兴盛期，取中段约1150年。',
+      approximate: true,
       source: '联合国教科文组织 · 蒲甘', sourceUrl: 'https://whc.unesco.org/en/list/1588',
     },
     {
@@ -1420,7 +1420,7 @@
     {
       year: 1235, title: '曼登宪章的口述传统', regions: [], area: 'africa', location: [-8.42, 11.94],
       detail: '据曼登人的口述传统，王国建立者与贤者在库鲁坎富加集会，以共同章程约定社会关系与和平。各代传承人通过口述和仪式保存这些规则。',
-      dateNote: '联合国教科文组织将集会约定在十三世纪前期。1235年用作时代定位，口述传承无法确定颁布年。',
+      approximate: true,
       source: '联合国教科文组织 · 曼登宪章', sourceUrl: 'https://ich.unesco.org/en/RL/manden-charter-proclaimed-in-kouroukan-fouga-00290',
     },
     {
@@ -1431,13 +1431,13 @@
     {
       year: 1248, from: 1237, to: 1248, title: '高丽僧俗重刻大藏经', regions: ['高丽'], area: 'eastasia', location: [128.1, 35.8],
       detail: '高丽召集刻工，把经、律、论等文献校勘后刻上约八万块木版。这些木版保存了东亚佛教文献的大型校订本，今天仍收藏在海印寺。',
-      dateNote: '世界遗产名录将刊雕期定为1237至1248年，地图取末年。部分史料把完成时间系于1251年，视图定位木版现存地海印寺。',
+      approximate: true,
       source: '联合国教科文组织 · 海印寺藏经板殿', sourceUrl: 'https://whc.unesco.org/en/list/737',
     },
     {
       year: 1250, title: '拉利贝拉的岩凿教堂群', regions: ['扎格维王朝'], area: 'africa', location: [39.05, 12.03],
       detail: '埃塞俄比亚的工匠向岩层下凿，以整块岩体开出教堂和通道。这组象征“新耶路撒冷”的圣地成为埃塞俄比亚基督徒的朝圣中心。',
-      dateNote: '联合国教科文组织将教堂群定在十三世纪。各座营建时间有别，地图取约1250年。',
+      approximate: true,
       source: '联合国教科文组织 · 拉利贝拉岩凿教堂', sourceUrl: 'https://whc.unesco.org/en/list/18',
     },
     {
@@ -1453,7 +1453,7 @@
     {
       year: 1275, from: 1250, to: 1300, title: '东波利尼西亚航海者定居新西兰', regions: [], area: 'oceania', location: [173.5, -41],
       detail: '航海者跨越南太平洋，在新西兰开辟聚落。他们的后代在群岛上形成了毛利文化。',
-      dateNote: '考古研究将最早定居放在1250—1300年之间。地图取中点1275年，视图定位新西兰群岛。',
+      approximate: true,
       source: '新西兰百科全书 · 毛利人的到来与定居', sourceUrl: 'https://teara.govt.nz/en/history/page-1',
     },
     {
@@ -1474,13 +1474,13 @@
     {
       year: 1296, from: 1295, to: 1297, scope: '华夏大事', title: '黄道婆在松江乌泥泾传授棉纺织技艺', regions: ['元'], area: 'china', location: [121.45, 31.11],
       detail: '黄道婆从崖州来到乌泥泾，把棉纤维加工和织造方法教给当地妇女。家庭作坊织出的棉布销往外地，松江逐渐发展为全国重要的棉纺织中心。',
-      dateNote: '元人王逢记载黄道婆于元贞年间返回乌泥泾。取1295至1297年之间的1296年定位，传授与推广延续多年。',
+      approximate: true,
       source: '上海市民族和宗教事务局 · 黄道婆与棉纺织技艺', sourceUrl: 'https://mzzj.sh.gov.cn/2021xwzx_rdyw/20240417/f1da584a541a416eaf37112698877f51.html',
     },
     {
       year: 1300, title: '基尔瓦成为印度洋贸易枢纽', regions: [], area: 'africa', location: [39.52, -8.96],
       detail: '斯瓦希里海岸商人从基尔瓦转运非洲内地的黄金和象牙，并输入亚洲的瓷器等商品。东非港市由此参与印度洋贸易。',
-      dateNote: '基尔瓦的海上贸易在十三至十四世纪达到高峰，地图取约1300年。',
+      approximate: true,
       source: '联合国教科文组织 · 基尔瓦基斯瓦尼与松戈姆纳拉遗址', sourceUrl: 'https://whc.unesco.org/en/list/144',
     },
     {
@@ -1501,7 +1501,7 @@
     {
       year: 1325, title: '墨西加人建立特诺奇蒂特兰', regions: [], area: 'northamerica', location: [-99.13, 19.43],
       detail: '墨西加人在特斯科科湖中的岛上建立城市，后来通过堤道和引水设施扩张。这座湖城成为统治墨西哥中部的权力中心。',
-      dateNote: '多数传统记载将建城系于“二屋年”，通常对应1325年。这是传承纪年，具体年份有争议。',
+      approximate: true,
       source: '墨西哥国家人类学与历史研究所 · 特诺奇蒂特兰的建城', sourceUrl: 'https://deas.inah.gob.mx/pdf/publicaciones/publicaciones/publicacion%2839963%29-3447.pdf#page=44',
     },
     {
@@ -1512,13 +1512,13 @@
     {
       year: 1350, title: '南马都尔建起海上石城', regions: ['绍德勒王朝'], area: 'oceania', location: [158.33, 6.84],
       detail: '波纳佩岛的居民用玄武岩和珊瑚石筑成上百座人工岛。宫殿、神庙与墓地之间靠水道往来，这座海上城市成为绍德勒王朝的仪式中心。',
-      dateNote: '主要石建遗迹建于约1200至1500年，地图取中段约1350年。',
+      approximate: true,
       source: '联合国教科文组织 · 南马都尔', sourceUrl: 'https://whc.unesco.org/en/list/1503',
     },
     {
       year: 1350, title: '泰诺人在波多黎各营建卡瓜纳仪式中心', regions: [], area: 'northamerica', location: [-66.78, 18.3],
       detail: '泰诺人在卡瓜纳修建以竖石围成的球场和广场，让分散的社群在此集会、举行球赛与仪式。这些场地保留了欧洲人到来前加勒比岛民的公共生活。',
-      dateNote: '卡瓜纳遗址的建设属于约1200至1500年的卡帕阶段，地图取中段约1350年。',
+      approximate: true,
       source: '美国国家公园管理局 · 卡瓜纳国家历史地标档案', sourceUrl: 'https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_NJ/93001619_NHL.pdf#page=59',
     },
     {
@@ -1529,7 +1529,7 @@
     {
       year: 1375, from: 1350, to: 1400, title: '汤加统治中心迁至拉帕哈', regions: ['汤加酋邦'], area: 'oceania', location: [-175.12, -21.18],
       detail: '统治者在拉帕哈修建巨石包砌的墓台。来自不同群岛的石制工具汇集于此，显出汤加通过航海维持的政治和交换关系。',
-      dateNote: '研究将迁至拉帕哈的时间定在约1350至1400年，地图取约1375年。',
+      approximate: true,
       source: '《美国国家科学院院刊》· 汤加石器与跨岛联系', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4115531/',
     },
     {
@@ -1555,7 +1555,7 @@
     {
       year: 1400, title: '马六甲港兴起', regions: [], area: 'eastasia', location: [102.25, 2.2],
       detail: '马六甲扼守印度洋通往南海的海峡。新兴港市为不同语言和信仰的商人提供集散地，贸易网络也帮助马来语和伊斯兰文化传播。',
-      dateNote: '马六甲建城年代有异说，采用研究中常见的约1400年，港口的兴盛跨越整个15世纪。',
+      approximate: true,
       source: '《全球研究季刊》· 15世纪马六甲与海上秩序', sourceUrl: 'https://academic.oup.com/isagsq/article/2/4/ksac072/6947856',
     },
     {
@@ -1586,19 +1586,19 @@
     {
       year: 1450, title: '奇穆都城昌昌达到鼎盛', regions: ['奇穆王国'], area: 'andes', location: [-79.08, -8.11],
       detail: '秘鲁北岸的昌昌以土坯筑起宫殿、作坊和仓库。长距离运河把河水引入城外田地，支持奇穆王国在荒漠海岸维持庞大都城。',
-      dateNote: '奇穆王国鼎盛于十五世纪、被印加征服以前，地图取约1450年。',
+      approximate: true,
       source: '联合国教科文组织 · 昌昌考古区', sourceUrl: 'https://whc.unesco.org/en/list/366/',
     },
     {
       year: 1450, title: '印加整合安第斯道路网', regions: ['印加帝国'], area: 'andes', location: [-71.97, -13.52],
       detail: '印加人在前人走过的道路上继续修建、拓宽路线，使库斯科与海岸、高原和山地相连。驿站、仓储与道路共同支撑通信、贸易及对广阔疆域的治理。',
-      dateNote: '安第斯道路网在十五世纪达到最大规模，路线扩建历经多代，约1450年为代表年。',
+      approximate: true,
       source: '联合国教科文组织 · 印加道路网', sourceUrl: 'https://whc.unesco.org/en/list/1459',
     },
     {
       year: 1450, title: '拉帕努伊人在祭台上竖立祖先石像', regions: [], area: 'oceania', location: [-109.28, -27.13],
       detail: '拉帕努伊各社群开凿、搬运被称作摩艾的巨石像，并竖立在仪式台基上。祖先形象与海岸聚落一同构成了东波利尼西亚独特的文化景观。',
-      dateNote: '不同祭台与石像的年代并不相同，约1450年代表这一延续数百年的造像传统。',
+      approximate: true,
       source: '联合国教科文组织 · 拉帕努伊国家公园', sourceUrl: 'https://whc.unesco.org/en/list/715',
     },
     {
@@ -1609,7 +1609,7 @@
     {
       year: 1455, title: '古腾堡《圣经》在美因茨印行', regions: ['神圣罗马帝国诸小邦'], area: 'europe', location: [8.27, 50],
       detail: '美因茨印坊以金属活字成批排印大部头《圣经》，显示这种印刷方式能复制整部书籍，推动欧洲书籍生产扩大。',
-      dateNote: '现存印本一般断代为1454至1455年，1455年3月的书信已证实有印页售出。',
+      approximate: true,
       source: '美国国会图书馆 · 古腾堡《圣经》', sourceUrl: 'https://guides.loc.gov/gutenberg',
     },
     {
@@ -1640,13 +1640,13 @@
     {
       year: 1500, title: '廷巴克图成为西非学术中心', regions: ['桑海帝国'], area: 'africa', location: [-3, 16.77],
       detail: '围绕桑科雷等清真寺和学校，师生在尼日尔河与撒哈拉商路交会处讲学、研读和抄写书籍。廷巴克图由此连接了西非与更广阔的伊斯兰学术网络。',
-      dateNote: '廷巴克图的学术活动鼎盛于十五至十六世纪，地图取约1500年。',
+      approximate: true,
       source: '联合国教科文组织 · 廷巴克图', sourceUrl: 'https://whc.unesco.org/en/list/119',
     },
     {
       year: 1500, title: '豪德诺索尼五族结成和平联盟', regions: ['豪德诺索尼联盟'], area: 'northamerica', location: [-76.15, 42.98],
       detail: '大湖以东的五个原住民族在《大和平法》传统下建立共同议事制度。各族保有自己的政治事务，并以大议会处理共同事务。',
-      dateNote: '结盟时间有争议。部分研究定在十五世纪末至十六世纪初，地图取约1500年。奥农达加人的传统将起源追溯得更早。',
+      approximate: true,
       source: '美国国家标准与技术研究院藏考古报告 · 五族联盟', sourceUrl: 'https://www.nist.gov/system/files/documents/2025/12/23/Appendix%202%20-%20Phase%201B%20Work%20Plans.pdf#page=189',
     },
     {
@@ -1695,7 +1695,7 @@
       source: '密歇根大学藏书 · 1543年版《天体运行论》', sourceUrl: 'https://www.early-astronomy-um.org/western_revolutionibus1.php',
     },
     {
-      year: 1543, title: '维萨里出版《人体的构造》', regions: ['威尼斯共和国'], area: 'europe', location: [11.88, 45.41],
+      year: 1543, title: '维萨里出版《人体的构造》', regions: ['旧瑞士邦联'], area: 'europe', location: [7.588, 47.56],
       detail: '在帕多瓦任教的维萨里以亲手解剖的观察为依据，在巴塞尔刊行配有详图的人体解剖著作。读者能够逐层对照骨骼、肌肉、血管与内脏。',
       source: '密歇根大学 · 维萨里与人体解剖图谱', sourceUrl: 'https://exhibitions.kelsey.lsa.umich.edu/art-science-healing/vesalius.php',
     },
@@ -1707,13 +1707,13 @@
     {
       year: 1545, from: 1522, to: 1566, scope: '华夏大事', title: '魏良辅等人在江南革新昆山腔', regions: ['明'], area: 'china', location: [121.13, 31.45],
       detail: '魏良辅等人吸收南北不同唱腔，逐步形成细腻悠长的水磨调。后来梁辰鱼以昆腔演《浣纱记》，这种唱法从清唱走上舞台，影响了京剧等剧种的表演。',
-      dateNote: '唱腔革新通常定在明嘉靖年间（1522至1566年），地图取约1545年代表这一时期，定位魏良辅活动的太仓一带。',
+      approximate: true,
       source: '中国非物质文化遗产网 · 昆曲', sourceUrl: 'https://www.ihchina.cn/project_details/13136.html',
     },
     {
       year: 1555, from: 1540, to: 1570, title: '贝宁王宫的黄铜浮雕记录海外贸易', regions: [], area: 'africa', location: [5.62, 6.34],
       detail: '埃多人铸造行会把葡萄牙商人和用作货币的铜环铸在饰板上，悬挂在贝宁王宫的木柱间。宫廷艺术从非洲人的视角保存了大西洋贸易的早期图像。',
-      dateNote: '大都会艺术博物馆将这件饰板约定在1540至1570年，地图取约1555年。',
+      approximate: true,
       source: '大都会艺术博物馆 · 贝宁王宫的商人饰板', sourceUrl: 'https://www.metmuseum.org/art/collection/search/316486',
     },
     {
@@ -1734,7 +1734,7 @@
     {
       year: 1567, scope: '华夏大事', title: '隆庆初年福建漳州放宽民间海贸', regions: ['明'], area: 'china', location: [117.87, 24.43],
       detail: '福建官府准许商人领照前往获准的东西洋港口贸易。沿海商人由此获得合法出海的航路，漳州月港后来成为福建与东南亚贸易的重要港口。',
-      dateNote: '张燮《东西洋考》记作“隆庆初”。地图取隆庆元年（1567年）为代表年，定位后来兴盛的月港。最初在哪里办理通商，史家仍有不同考证。',
+      approximate: true,
       source: '厦门大学民间历史文献研究中心 · 陈春声《海澄与澄海》', sourceUrl: 'https://crlhd.xmu.edu.cn/info/1037/76202.htm',
     },
     {
@@ -1745,7 +1745,7 @@
     {
       year: 1581, scope: '华夏大事', title: '一条鞭法在明代各地推开', regions: ['明'], area: 'china', location: [113.26, 23.13],
       detail: '地方官逐步合并田赋和差役，把许多原须亲身服役或实物交纳的负担折为银两，使农户的赋役日益与白银市场相连。广东是较早试行的地区之一。',
-      dateNote: '万历九年（1581）是叙述一条鞭法推广常用的代表年。各地从嘉靖年间起陆续试行，实行时间、折银范围和摊派办法均有差别。',
+      approximate: true,
       source: '厦门大学民间历史文献研究中心 · 一条鞭法的地方实践', sourceUrl: 'https://crlhd.xmu.edu.cn/info/1006/54812.htm',
     },
     {
@@ -1804,10 +1804,9 @@
       source: '圣安德鲁斯大学数学史档案 · 约翰·纳皮尔', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Napier/',
     },
     {
-      year: 1615, title: '瓜曼·波马以图文记录安第斯社会', regions: ['西班牙帝国'], area: 'andes', location: [-77.04, -12.05],
-      detail: '安第斯作者瓜曼·波马以西班牙语、克丘亚语和近四百幅插图记下印加社会与西班牙征服，并向国王陈述殖民统治下的劳役和苦难。',
-      dateNote: '研究通常把完成时间放在约1615年，藏馆推测手稿于次年从利马寄出。地图定位利马。',
-      source: '丹麦皇家图书馆 · 瓜曼·波马手稿', sourceUrl: 'https://www.kb.dk/en/find-materials/collections/manuscript-collection/chronicle-guaman-poma',
+      year: 1615, title: '瓜曼·波马以图文记录安第斯社会', regions: ['西班牙帝国'], area: 'andes', location: [-73.873, -14.365],
+      detail: '2月14日，瓜曼·波马从奇保致信腓力三世，告诉国王自己写成了一部编年史。书中近四百幅插图描绘了印加社会，也记录了西班牙殖民统治下的劳役与苦难。',
+      source: '丹麦皇家图书馆 · 世界记忆名录申报书与瓜曼·波马的呈书信', sourceUrl: 'https://media.unesco.org/sites/default/files/webform/mow001/el_primer_nueva_coronica_y_buen_gobierno_nomination_form.pdf#page=5',
     },
     {
       year: 1616, scope: '华夏大事', title: '努尔哈赤在赫图阿拉建立后金', regions: ['后金'], area: 'china', location: [124.83, 41.71],

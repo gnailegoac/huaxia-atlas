@@ -5,7 +5,7 @@
   const polity = 'Republic of Venice';
   const doges = [
     [1100, 1101, '维塔莱·米凯利一世', 'Vitale I Michiel'],
-    [1102, 1117, '奥尔德拉福·法利耶尔', 'Ordelaffo Falier', '按总督府年表，1118年由多梅尼科·米凯利继任。另有研究将交接定于1116年底至1117年初。'],
+    [1102, 1117, '奥尔德拉福·法利耶尔', 'Ordelaffo Falier'],
     [1118, 1128, '多梅尼科·米凯利', 'Domenico Michiel'],
     [1130, 1147, '彼得罗·波拉尼', 'Pietro Polani'],
     [1148, 1155, '多梅尼科·莫罗西尼', 'Domenico Morosini'],
@@ -90,8 +90,7 @@
       source: 'Archontology《威尼斯共和国总督与代理人年表》', sourceUrl: chronology});
   }
   records.push({
-    area: 'world', polity, from: 1129, to: 1129, name: '年末任职者待考', role: '总督职位', office: true,
-    scope: '多梅尼科·米凯利在1129年底至1130年初辞任。其继任者彼得罗·波拉尼最早见于1130年5月的文献。',
+    area: 'world', polity, from: 1129, to: 1129, name: '年末任职者未详', role: '总督职位', office: true,
     source: '《意大利人物传记辞典》多梅尼科·米凯利传',
     sourceUrl: 'https://www.treccani.it/enciclopedia/domenico-michiel_(Dizionario-Biografico)/',
   });

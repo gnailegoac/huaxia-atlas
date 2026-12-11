@@ -99,7 +99,7 @@ test('dated seats have a source and use the same point shown on the globe', () =
     assert.equal(info.capitalPoints[0].name,capital);
     assert.match(info.capitalSourceUrl,/^https:/);
   }
-  assert.match(profile(250,'高句丽').capitalStatus,/争议/);
+  assert.match(profile(250,'高句丽').capitalStatus,/丸都山城与平地都邑/);
   assert.match(profile(-100,'匈奴').capitalStatus,/迁徙/);
 });
 

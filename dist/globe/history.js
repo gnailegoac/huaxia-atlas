@@ -74,13 +74,13 @@
     const notes = window.ANNUAL_BOUNDARY_NOTES.filter(note => note.from <= year && year <= note.to);
     if (!regions.length) {
       return {
-        regions, coverageLabel: year < -1600 ? '考古年代约数 · 疆界无考' : '本年暂无可考疆界',
+        regions, coverageLabel: year < -1600 ? '史前遗址' : '本年尚无疆域记录',
         source:notes.length ? '本期年代依据' : undefined, sourceUrl:notes[0]?.source,
         note: notes.map(n => n.text).join(' ') || '现有资料不能确定这一年当地的政治边界。空白区域不表示无人居住。'
       };
     }
     return {
-      regions, coverageLabel:notes.length?'分期重建 · 部分疆界缺考':'分期重建 · 疆界概略',
+      regions, coverageLabel:'疆域分期',
       note:['按图源标明的起止年逐政权取图。相邻年份可共用同一条边线。', ...notes.map(n=>n.text)].join(' '),
       boundarySource:'Seshat Cliopatria（筛选、年代校核与几何简化）', boundarySourceUrl:dataUrl,
       boundaryLicense:'CC BY 4.0', boundaryLicenseUrl:'https://creativecommons.org/licenses/by/4.0/',

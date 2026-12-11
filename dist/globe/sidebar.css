@@ -109,7 +109,6 @@
   display:inline-block;vertical-align:middle;margin:0 0 2px .6em;padding:1px 4px;
   border:1px solid #aa956448;border-radius:3px;color:var(--accent);font:500 10px/1.3 var(--ui);
 }
-.eventDateNote {margin:4px 0 0;color:var(--muted);font:400 11px/1.6 var(--ui);}
 .eventRegions {display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;margin-top:3px;}
 .eventRegion {padding:3px 0;text-align:left;color:var(--event-gold,#ffd06a);font:550 12px/1.5 var(--ui);}
 .eventRegion::after {content:'›';margin-inline-start:4px;}

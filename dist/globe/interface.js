@@ -167,7 +167,7 @@ function updateDateCaption(){
   const {year:y,boundaryFrom:from,boundaryTo:to}=frame;
   $('eraName').textContent=local?nameOf(frame):y< -10000?'史前':(y<0?'前':'')+Math.ceil(Math.abs(y)/100)+' 世纪';
   $('timeNote').textContent=local?(y>420 && from<to?'概略疆域 · '+from+'–'+to+' 年':frame.coverageLabel):
-    frame.regions.length?'疆域按各政权的图源年份显示':frame.places.length?'遗址与地名 · 疆界缺考':'本年尚无收录资料';
+    frame.regions.length?'疆域按各政权的图源年份显示':frame.places.length?'遗址与地名':'本年尚无收录资料';
   $('timeNote').hidden=false;
 }
 // Keep the current date, outlines and open polity card together until the
@@ -219,7 +219,7 @@ function commitYear(y){
   yearDial.setYear(y);
   yearControl.setAttribute('aria-valuenow',String(y));
   const events=civilization.atYear(y);
-  yearControl.setAttribute('aria-valuetext',[exactYear(y),...events.map(event=>(event.scope||'文明纪事')+'，'+(event.dateNote?'约年，':'')+event.title)].join('。'));
+  yearControl.setAttribute('aria-valuetext',[exactYear(y),...events.map(event=>(event.scope||'文明纪事')+'，'+(event.approximate?'约年，':'')+event.title)].join('。'));
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
   globe.setFrame(frame);
@@ -268,7 +268,7 @@ function renderYearList(group){
     if(milestone.year===frame.year)row.setAttribute('aria-current','date');
     const date=addLine(row,'span','');
     date.className='milestoneDate';
-    addLine(date,'small',(milestone.dateNote?'约':'')+(milestone.year<0?'公元前':'公元'));
+    addLine(date,'small',(milestone.approximate?'约':'')+(milestone.year<0?'公元前':'公元'));
     const magnitude=Math.abs(milestone.year);
     const dateLabel=magnitude>=10000 && magnitude%100===0 ? magnitude/10000+'万' : String(magnitude);
     const number=addLine(date,'b',dateLabel);
@@ -278,7 +278,6 @@ function renderYearList(group){
     const heading=addLine(copy,'strong',milestone.title);
     if(milestone.scope)addLine(heading,'span',milestone.scope).className='eventScope';
     addLine(copy,'span',milestone.detail);
-    if(milestone.dateNote)addLine(copy,'small',milestone.dateNote);
     const arrow=addLine(row,'span','›');
     arrow.className='milestoneArrow';arrow.setAttribute('aria-hidden','true');
     row.onclick=async()=>{
@@ -468,7 +467,7 @@ function about(){
     ['NOAA ETOPO 2022','https://www.ncei.noaa.gov/products/etopo-global-relief-model'],
   ])links.append(dataSource(url,label));
   addLine(el,'h3','世界 · '+exactYear(frame.year));
-  addLine(el,'p','各政权独立按图源起止年取图。史前显示可定位的遗址；资料不足的地区留白，城址记录与政治控制区分别判断。');
+  addLine(el,'p','疆域按年末展示，史前遗址使用现代考古名称。');
   const catalog=addLine(el,'p','全球疆域与古地名 ');
   catalog.append(dataSource('https://github.com/Seshat-Global-History-Databank/cliopatria','Cliopatria'),
     dataSource('https://doi.org/10.1038/s41597-025-04516-9','疆域数据论文'),
@@ -483,7 +482,7 @@ function about(){
   if(events.length){
     addLine(el,'h3','文明纪事');
     for(const event of events){
-      const line=addLine(el,'p',(event.scope?'【'+event.scope+'】':'')+event.title+'。'+event.detail+(event.dateNote?' '+event.dateNote:'')+' ');
+      const line=addLine(el,'p',(event.scope?'【'+event.scope+'】':'')+(event.approximate?'约'+exactYear(event.year)+' · ':'')+event.title+'。'+event.detail+' ');
       line.append(dataSource(event.sourceUrl,event.source));
       if(event.politySite)line.append(' · ',dataSource(event.politySite.sourceUrl,event.politySite.source));
     }
@@ -495,7 +494,6 @@ function about(){
   }else if(frame.regions.some(region=>Number.isInteger(region.from))){
     addLine(el,'p','各政权的图源适用期不同，点击其疆域可查看起止年份。');
   }
-  if(frame.note)addLine(el,'p',frame.note);
   if(frame.boundarySourceUrl){
     const p=addLine(el,'p','疆域图层 ');
     p.append(dataSource(frame.boundarySourceUrl,frame.boundarySource||'疆域资料'));
@@ -507,7 +505,6 @@ function about(){
   }
   if(frame.sourceUrl&&frame.sourceUrl!==frame.boundarySourceUrl&&frame.sourceUrl!==frame.placeSourceUrl){const p=addLine(el,'p','本年参考 ');p.append(dataSource(frame.sourceUrl,frame.source||'资料来源'));}
   if(frame.placeSourceUrl){const p=addLine(el,'p','地名依据 ');p.append(dataSource(frame.placeSourceUrl,frame.placeSource||'地名资料'));}
-  addLine(el,'p','按年末选取历史疆域。图源的有效区间可能跨越多年，边界为概略重建。史前遗址沿用现代考古名称。');
   $('aboutDialog').showModal();
 }
 $('aboutOpen').onclick=about;

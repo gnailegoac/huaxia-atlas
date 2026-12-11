@@ -30,7 +30,7 @@
       const year = toYear(index);
       const row = element('div', 'dial-row');
       const events = eventsAt(year);
-      const approximate = events.length > 0 && events.every(event => event.dateNote);
+      const approximate = events.length > 0 && events.every(event => event.approximate);
       row.classList.toggle('dial-event', events.length > 0);
       const prefix = element('span', 'dial-era');
       const number = element('b', 'dial-number');

@@ -265,13 +265,13 @@
   succession('Aztec Triple Alliance','特拉托阿尼',aztecs,1520,[
     [1428,'伊兹科阿特尔'],[1440,'蒙特祖马一世'],[1468,'阿沙亚卡特尔'],[1481,'蒂索克'],
     [1486,'阿维索特尔'],[1502,'蒙特祖马二世'],[1520,'夸乌特莫克'],
-  ],'特诺奇蒂特兰城邦王位；采用戴维斯年表');
+  ],'特诺奇蒂特兰城邦王位');
   const inca=['《Radiocarbon》· 印加帝国扩张与传统王表的年代','https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BE21E3B64D3897E953DCF457D8FC56E4/S0033822200046944a.pdf/reconceiving_the_chronology_of_inca_imperial_expansion.pdf#page=2'];
   succession('Inca Empire','萨帕·印卡',inca,1524,[
     [1438,'帕查库特克'],[1471,'图帕克·印卡·尤潘基'],[1493,'瓦伊纳·卡帕克'],
-  ],'沿用罗氏传统王表，具体公元年代有争议');
+  ]);
   const mali=['美国国家地理学会 · 马里曼萨穆萨','https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/'];
-  tenure('Mali Empire',1312,1336,'穆萨一世','曼萨',mali,'任期采用传统约年；1324 年赴麦加朝觐');
+  tenure('Mali Empire',1312,1336,'穆萨一世','曼萨',mali,'1324 年赴麦加朝觐');
   const songhai=['大都会艺术博物馆 · 桑海帝国年表','https://www.metmuseum.org/toah/ht/08/afu.html'];
   tenure('Songhai Empire',1464,1491,'逊尼·阿里','逊尼',songhai);
   tenure('Songhai Empire',1493,1527,'阿斯基亚·穆罕默德一世','阿斯基亚',songhai);
@@ -287,10 +287,10 @@
     [1545,'迪奥戈一世'],[1561,'贝尔纳多一世'],[1567,'恩里克一世'],[1568,'阿尔瓦罗一世'],
     [1587,'阿尔瓦罗二世'],[1614,'贝尔纳多二世'],[1615,'阿尔瓦罗三世'],[1622,'佩德罗二世'],
     [1624,'加西亚一世'],[1626,'安布罗西奥一世'],
-  ],'取兰德尔斯王表，部分继位年份有异说');
+  ]);
   succession('Kingdom of Kongo','刚果王',kongo,1644,[
     [1632,'阿尔瓦罗四世'],[1636,'阿尔瓦罗六世'],[1641,'加西亚二世'],
-  ],'取兰德尔斯王表，部分继位年份有异说');
+  ]);
   const scotland=['英国王室 · 苏格兰历代君主与在位年份','https://www.royal.uk/sites/default/files/media/bruce_family_tree.pdf'];
   tenure('Kingdom of Scotland',1292,1295,'约翰·巴利奥尔','国王',scotland);
   succession('Kingdom of Scotland','国王',scotland,1644,[
@@ -337,7 +337,7 @@
   const earlyLanka=['M. Dwivedi · 早期南亚史的文献与考古证据','https://cdn.angkordatabase.asia/libs/docs/publications/early-historic-south-asia-geography-climate-and-the-human-landscape/2020_Evidence_for_Early_South_Asia_Indic.pdf#page=13'];
   for(const [from,to,name] of [
     [-250,-211,'天爱帝须'],[-207,-198,'郁帝耶'],[-161,-138,'杜图伽摩尼'],
-  ]) tenure(lanka,from,to,name,'国王',earlyLanka,'古代纪年有异说，按德维韦迪所列约年展示');
+  ]) tenure(lanka,from,to,name,'国王',earlyLanka);
   const lankaTables=['P. Narangoda · 斯里兰卡王朝年代研究附表','https://ir.uwest.edu/files/original/7bc27f6593de1fd38e4765eb2f815a3bb28be265.pdf#page=449'];
   // These are conservative intersections, not proposed accession dates. Compare
   // Narangoda, appendix I, with Codrington, A Short History of Ceylon, table:
@@ -348,7 +348,7 @@
     [540,554,'目犍连二世'],[575,597,'阿伽菩提一世'],[673,673,'阿伽菩提四世'],
     [691,710,'摩那跋摩'],[741,765,'阿伽菩提六世'],[787,791,'摩哂陀二世'],
     [846,850,'塞那一世'],[866,884,'塞那二世'],[912,912,'迦叶波四世'],
-  ]) tenure(lanka,from,to,name,'国王',lankaTables,'多种王表相合的在位时段，继位公历年份有异说');
+  ]) tenure(lanka,from,to,name,'国王',lankaTables);
   tenure(lanka,1001,1015,'摩哂陀五世','国王',['凯拉尼亚大学《考古学》· 阿努拉德普勒王国的终结','https://journals.kln.ac.lk/archaeologia/media/attachments/2022/02/14/archaeologia_2021-des_print_online1_compressed1.pdf#page=45'],'南避鲁诃纳后维持王位，北部已为朱罗控制');
 
   const cham='Chámpa';

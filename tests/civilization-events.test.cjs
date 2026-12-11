@@ -11,7 +11,7 @@ test('civilization events have sources, gazetteer views and drawable contemporar
   let previous = firstYear;
   const seen = new Set();
   for (const event of all) {
-    const {year, title, detail, regions, location, area, source, sourceUrl, dateNote, from, to} = event;
+    const {year, title, detail, regions, location, area, source, sourceUrl, approximate, from, to} = event;
     assert.ok(Number.isInteger(year) && year !== 0 && year >= previous && year <= lastYear, year);
     previous = year;
     assert.ok(title && detail && source);
@@ -26,7 +26,7 @@ test('civilization events have sources, gazetteer views and drawable contemporar
     assert.ok(nearArea(area, ...location), id);
     if (from !== undefined || to !== undefined) {
       assert.ok(Number.isInteger(from) && Number.isInteger(to));
-      assert.ok(from <= year && year <= to && dateNote, id);
+      assert.ok(from <= year && year <= to && approximate, id);
     }
     assert.ok(Array.isArray(regions));
     assert.equal(new Set(regions).size, regions.length);
@@ -40,18 +40,18 @@ test('civilization events have sources, gazetteer views and drawable contemporar
   }
 });
 
-test('an approximate event marks its representative year and explains its dating', () => {
+test('an approximate event marks its representative year and preserves its dating interval', () => {
   const [printing] = atYear(1045);
   assert.deepEqual([printing.from, printing.to], [1041, 1048]);
   assert.match(printing.title, /毕昇/);
-  assert.match(printing.dateNote, /庆历/);
+  assert.equal(printing.approximate, true);
   assert.deepEqual(printing.regions, ['北宋']);
   for (let year = printing.from; year <= printing.to; year++) {
     if (year !== printing.year) assert.ok(!atYear(year).includes(printing));
   }
-  assert.ok(atYear(-3200)[0].dateNote);
-  assert.ok(atYear(1275)[0].dateNote);
-  assert.equal(atYear(-221)[0].dateNote, undefined);
+  assert.ok(atYear(-3200)[0].approximate);
+  assert.ok(atYear(1275)[0].approximate);
+  assert.equal(atYear(-221)[0].approximate, undefined);
   assert.deepEqual(atYear(0), []);
 });
 
@@ -81,7 +81,7 @@ test('deep prehistory and the closing year are reachable, including sites withou
   const stoneTools = atYear(firstYear).find(event => event.title.includes('奥杜威'));
   assert.equal(stoneTools.area, 'africa');
   assert.deepEqual(stoneTools.regions, []);
-  assert.match(stoneTools.dateNote, /170万年/);
+  assert.equal(stoneTools.approximate, true);
   assert.ok(atYear(lastYear).some(event => event.title.includes('北京')));
 });
 
@@ -89,7 +89,8 @@ test('independent works in 1543 keep their own sources and contemporary territor
   const astronomy = atYear(1543).find(event => event.title.includes('天体运行论'));
   const anatomy = atYear(1543).find(event => event.title.includes('人体的构造'));
   assert.deepEqual(astronomy.regions, ['雅盖洛王朝']);
-  assert.deepEqual(anatomy.regions, ['威尼斯共和国']);
+  assert.deepEqual(anatomy.regions, ['旧瑞士邦联']);
+  assert.deepEqual(anatomy.location, [7.588, 47.56]);
   assert.notEqual(astronomy.sourceUrl, anatomy.sourceUrl);
   assert.notDeepEqual(astronomy.location, anatomy.location);
 });
@@ -106,8 +107,8 @@ test('Chinese-history additions keep their scope and dating on each individual e
   const tax = atYear(780).find(event => event.title.includes('两税法'));
   assert.equal(tea.scope, tax.scope);
   assert.equal(tax.scope, '华夏大事');
-  assert.ok(tea.dateNote);
-  assert.equal(tax.dateNote, undefined);
+  assert.ok(tea.approximate);
+  assert.equal(tax.approximate, undefined);
 });
 
 test('same-year Chinese and overseas events retain separate territories', () => {

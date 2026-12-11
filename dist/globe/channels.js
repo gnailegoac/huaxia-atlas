@@ -2,6 +2,7 @@
   'use strict';
   const names = {war:'战争',person:'人物'};
   const date = y => y < 0 ? '前'+Math.abs(y)+'年' : y+'年';
+  const nodeDate = node => (node.approximate ? '约' : '')+date(node.year);
   function el(tag,cls,text) {
     const element = document.createElement(tag);
     if (cls) element.className = cls;
@@ -36,7 +37,7 @@
       const kinds = visibleTracks(node).map(track => track.kind);
       const name = nodeLabel(node);
       const label = labels.get(name)>1 ? name+' · '+node.place : name;
-      return {id:node.id,location:node.location,label:label+(node.locationNote?'（约在此地）':''),war:kinds.includes('war'),
+      return {id:node.id,location:node.location,label,war:kinds.includes('war'),
         person:kinds.includes('person'),chronicle:node.chronicle,selected:node === selected};
     }
     function chooseRoute(node,preferred) {
@@ -67,8 +68,7 @@
         openNode(node,track);
       });
       row.dataset.node = node.id;
-      const where = (node.locationNote ? '约在' : '')+node.place;
-      const meta = index ? [(node.dateNote ? '约' : '')+date(node.year),where,track.kind==='war' && node.phase].filter(Boolean).join(' · ') : nodeLabel(node)+' · '+where;
+      const meta = index ? [nodeDate(node),node.place,track.kind==='war' && node.phase].filter(Boolean).join(' · ') : nodeLabel(node)+' · '+node.place;
       row.append(el('span','channelRowMeta',meta),el('strong','',node.title));
       if (node.chronicle) row.classList.add('hasChronicle');
       return row;
@@ -99,8 +99,7 @@
         content.querySelector('[data-node="'+node.id+'"]')?.focus({preventScroll:true});
       });
       content.append(back);
-      const meta = el('div','channelMeta',[node.dateNote ? '约'+date(node.year) : date(node.year),
-        (node.locationNote ? '约在' : '')+node.place,route.kind==='war' && node.phase].filter(Boolean).join(' · '));
+      const meta = el('div','channelMeta',[nodeDate(node),node.place,route.kind==='war' && node.phase].filter(Boolean).join(' · '));
       if (node.chronicle) meta.append(el('span','channelGold',node.chronicle.scope || '文明纪事'));
       const heading = el('h3','channelTitle',node.title);
       heading.tabIndex=-1;
@@ -126,14 +125,13 @@
         const button = action(step < 0 ? '‹ 上一节点' : '下一节点 ›','',()=>openNode(dest,route));
         button.dataset.step = step;
         button.disabled = !dest;
-        if (dest) button.title = date(dest.year)+' · '+dest.place+' · '+dest.title;
+        if (dest) button.title = nodeDate(dest)+' · '+dest.place+' · '+dest.title;
         nav.append(button);
       }
       content.append(nav,el('p','channelDetail',node.detail));
-      for (const note of [node.dateNote,node.locationNote]) if (note) content.append(el('p','channelNote',note));
       if (node.chronicle?.politySite) {
         const site = node.chronicle.politySite;
-        content.append(el('p','channelNote',site.name+' · '+site.place+'。标记位于城址，本图尚缺当年疆界。'));
+        content.append(el('p','channelNote',site.name+' · '+site.place));
       }
       const source = el('details','regionEvidence');
       source.append(el('summary','','资料依据'));
@@ -174,7 +172,7 @@
       indexBody.replaceChildren();
       for (const track of tracks.filter(t=>t.kind === kind).sort((a,b)=>a.nodes[0].year-b.nodes[0].year)) {
         const first = track.nodes[0], last = track.nodes[track.nodes.length-1];
-        const range = first.year === last.year ? date(first.year) : date(first.year)+' – '+date(last.year);
+        const range = first.year === last.year ? (track.nodes.every(n=>n.approximate)?'约':'')+date(first.year) : nodeDate(first)+' – '+nodeDate(last);
         const row = action('','channelRow indexTrack',()=>indexNodes(track));
         row.dataset.track=track.id;
         row.append(el('strong','',track.name),el('span','channelRowMeta',range+' · '+track.nodes.length+' 个节点'));

@@ -72,6 +72,7 @@ test('early archaeology, overseas polities and dated cities reach the same globe
 test('Pacific presets include both longitudes across the date line',()=>{
   const {nearArea}=window.WORLD_NAVIGATION;
   assert.ok(nearArea('oceania',158.22,6.85));
+  assert.ok(nearArea('oceania',144.65,13.33)); // Guam in the Mariana Islands
   assert.ok(nearArea('oceania',-175.04,-21.18));
   assert.ok(!nearArea('oceania',30,8));
 });

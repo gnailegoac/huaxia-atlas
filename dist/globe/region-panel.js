@@ -94,9 +94,8 @@
         const article = make('article','civilizationNote');
         const title = make('h4','',event.title);
         if (event.scope) title.append(make('span','eventScope',event.scope));
-        if (event.dateNote) title.append(make('span','eventDateKind','约年'));
+        if (event.approximate) title.append(make('span','eventDateKind','约年'));
         article.append(title,make('p','eventDetail',event.detail));
-        if (event.dateNote) article.append(make('p','eventDateNote',event.dateNote));
         const related = make('div','eventRegions');
         if (event.politySite) {
           const site = event.politySite;
@@ -118,7 +117,6 @@
           related.append(button);
         }
         if (related.childElementCount) article.append(related);
-        if (event.politySite) article.append(make('p','eventDateNote','金点标出城址，本图尚缺该政权在这一年的疆界。'));
         section.append(article);
       }
       parent.append(section);
@@ -215,14 +213,12 @@
       const sources = make('div','sourceNotes');
       if (info.authorityRows?.some(r=>r.annual)) {
         sources.append(make('p','','罗马官员按任职年度列名，年内卸任和补任者可在同一张卡片出现。'));
-        if (frame.year < -300) sources.append(make('p','','早期年份采用瓦罗纪年，具体年月和部分人选有争议。'));
       }
       const from = info.boundaryFrom, to = info.boundaryTo;
       sources.append(make('p','',info.coverageLabel));
       if (Number.isInteger(from) && Number.isInteger(to)) {
         sources.append(make('p','','疆域图适用年份　'+yearText(from)+(to === from ? '' : ' 至 '+yearText(to))));
       }
-      if (!selected.world && frame.year > 420 && frame.note) sources.append(make('p','',frame.note));
       if (selected.scopeNote) sources.append(make('p','',selected.scopeNote));
       if (selected.chronologySourceUrl) sources.append(sourceLink('年代与归属校核',selected.chronologySourceUrl));
       if (selected.supplement) sources.append(sourceLink('跨区域疆域补图',selected.supplement.sourceUrl));

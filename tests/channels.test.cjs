@@ -44,3 +44,17 @@ test('the existing 628 gold site and the mathematician share a single event iden
   assert.equal(byYear.get(628).filter(n=>n.chronicle===event).length,1);
   assert.deepEqual(node.location,event.location);
 });
+
+test('the 1532 meetings of Atahualpa stay in visit, capture and ransom order', () => {
+  const events = trackById.get('atahualpa').nodes.filter(node=>node.year===1532);
+  assert.deepEqual(events.map(node=>node.id),['atahualpa-hot-springs','atahualpa-capture','atahualpa-ransom']);
+  assert.notDeepEqual(events[0].location,events[1].location);
+});
+
+test('the Indus battle and the following audience each link the people present', () => {
+  const battle=byId.get('chinggis-indus'), audience=byId.get('chinggis-qiu-chuji');
+  assert.deepEqual(battle.tracks.map(t=>t.id).sort(),['chinggis-khan','jalal-khwarazm','mongol-khwarazm']);
+  assert.deepEqual(audience.tracks.map(t=>t.id).sort(),['chinggis-khan','qiu-chuji']);
+  const path=trackById.get('chinggis-khan').nodes;
+  assert.equal(path[path.indexOf(battle)+1],audience);
+});

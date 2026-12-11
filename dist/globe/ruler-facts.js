@@ -27,10 +27,10 @@
     ...[[1268,1270],[1292,1293],[1314,1315],[1415,1416]].map(([from,to])=>
       ['world','Papal States',from,to,'vacant','依教廷历任名录，此年年末宗座出缺','罗马教廷 · 历任教宗与任期',
         'https://www.vatican.va/content/vatican/en/holy-father.html']),
-    ['world','Roman Republic',-375,-371,'republic','共和政体。传统年表记作未选出最高政务官的时期，持续年数在古代记载中有分歧。','《古典季刊》· 罗马早期缺官期的年代问题',
+    ['world','Roman Republic',-375,-371,'republic','共和政体','《古典季刊》· 罗马早期缺官期的年代问题',
       'https://www.cambridge.org/core/journals/classical-quarterly/article/diodorus-and-the-length-of-the-solitvdo-magistratvvm/E35B3E76E719E38C7CD1BC5C22866245'],
     ...[-333,-324,-309,-301].map(year=>['world','Roman Republic',year,year,'republic',
-      '共和政体。部分古代年表单列为「独裁官年」，不同年表对此年的记载有分歧。','C. S. Mackay｜罗马早期纪年与独裁官年',
+      '共和政体','C. S. Mackay｜罗马早期纪年与独裁官年',
       'https://sites.ualberta.ca/~csmackay/Consuls.List.html']),
     ['world','Roman Republic',-509,-28,'republic','共和政体，无国王','罗马共和国的政制',
       'https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/roman-republic'],
@@ -48,7 +48,7 @@
       'https://www.metmuseum.org/exhibitions/listings/2021/medici-portraits-and-politics/exhibition-galleries'],
     ['local','西汉',6,8,'regency','刘婴被立为皇太子，未即帝位','辛德勇 · 改订西汉新莽纪年表',
       'https://zggds.pku.edu.cn/docs/20200628203020311248.pdf#page=11'],
-    ['world','Achaemenid Empire',-424,-424,'uncertain','阿尔塔薛西斯一世在十二月下旬仍在位，年末交接日期不详','Jona Lendering · 阿契美尼德王表',
+    ['world','Achaemenid Empire',-424,-424,'uncertain','阿尔塔薛西斯一世在十二月下旬仍在位','Jona Lendering · 阿契美尼德王表',
       'https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings'],
     ['local','唐',683,683,'vacant','高宗于十二月去世，中宗于次年一月即位','中央研究院 · 唐高宗去世与中宗即位日期',
       'https://www11.ihp.sinica.edu.tw/storage/w2_file/1471iwFGrCg.pdf#page=17'],
@@ -68,7 +68,7 @@
       'https://www.metmuseum.org/essays/the-phoenicians-1500-300-b-c'],
     ['world','Republic of Ragusa',1375,1644,'republic','共和国，由议会选举执政官','尼拉·隆扎 · 杜布罗夫尼克共和国的选举制度',
       'https://hrcak.srce.hr/file/30910#page=5'],
-    ['world','Teotihuacan',-100,700,'uncertain','考古证据尚不足以确定由一人还是多人统治','Smarthistory · 特奥蒂瓦坎的政治组织',
+    ['world','Teotihuacan',-100,700,'uncertain','未详','Smarthistory · 特奥蒂瓦坎的政治组织',
       'https://smarthistory.org/teotihuacan-2'],
   ];
   function during(rows, year) {
