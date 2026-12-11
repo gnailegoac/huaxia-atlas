@@ -6,10 +6,11 @@
 <meta name="description" content="在可旋转的地球上逐年探索远古至公元1644年的世界历史疆域、政权与当时的地名。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
 <link rel="stylesheet" href="./globe/interface.css?v=95fcc0ca">
-<link rel="stylesheet" href="./globe/sidebar.css?v=2baf48d1">
-<link rel="stylesheet" href="./globe/year-dial.css?v=2cae0344">
-<link rel="stylesheet" href="./globe/theme.css?v=ff90a2bb">
+<link rel="stylesheet" href="./globe/sidebar.css?v=2b160255">
+<link rel="stylesheet" href="./globe/year-dial.css?v=b587af46">
+<link rel="stylesheet" href="./globe/theme.css?v=af8dc5bc">
 <script defer src="./globe/milestones.js?v=6aec8f45" type="application/x-atlas-script"></script>
+<script defer src="./globe/civilization-events.js?v=c8c777f1" type="application/x-atlas-script"></script>
 <script defer src="./atlas-data.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/annual-boundaries.js?v=bd7cbc6c" type="application/x-atlas-script"></script>
 <script defer src="./globe/qin-boundaries.js?v=564a0021" type="application/x-atlas-script"></script>
@@ -38,12 +39,12 @@
 <script defer src="./globe/roman-magistrates.js?v=96c2e452" type="application/x-atlas-script"></script>
 <script defer src="./globe/ruler-facts.js?v=892bbfac" type="application/x-atlas-script"></script>
 <script defer src="./globe/polity-info.js?v=0d005711" type="application/x-atlas-script"></script>
-<script defer src="./globe/year-dial.js?v=842ff6eb" type="application/x-atlas-script"></script>
-<script defer src="./globe/region-panel.js?v=935c625c" type="application/x-atlas-script"></script>
+<script defer src="./globe/year-dial.js?v=c2a3064e" type="application/x-atlas-script"></script>
+<script defer src="./globe/region-panel.js?v=e122767c" type="application/x-atlas-script"></script>
 <script defer src="./assets/geo/globe/hydro.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-physical.js?v=39fdc9d1" type="application/x-atlas-script"></script>
-<script defer src="./globe/globe.js?v=6ad0a8e4" type="application/x-atlas-script"></script>
-<script defer src="./globe/interface.js?v=84649665" type="application/x-atlas-script"></script>
+<script defer src="./globe/globe.js?v=13a7a0e1" type="application/x-atlas-script"></script>
+<script defer src="./globe/interface.js?v=31227c87" type="application/x-atlas-script"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -100,8 +101,8 @@
   <div class="dialog-head"><h2 id="timeTitle" tabindex="-1">选择年份</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
   <form id="timeForm"><label class="sr" for="timeInput">输入年份</label><input id="timeInput" placeholder="输入年份，如 前221 或 1421" autocomplete="off" aria-describedby="timeError"><button type="submit">前往<svg aria-hidden="true"><use href="#i-next"/></svg></button></form>
   <p class="error" id="timeError" role="alert" hidden></p>
-  <div class="milestoneHeader"><div class="milestoneScope"><h3>重大变革</h3><select id="timeScope" aria-label="快捷年份范围"><option value="world">世界</option><option value="china">华夏</option></select></div><div id="timeGroups" role="group" aria-label="快捷年份分组"></div></div>
-  <div id="timeList" aria-label="重大变革年份"></div>
+  <div class="milestoneHeader"><div class="milestoneScope"><h3>快捷年份</h3><div id="timeScope" role="group" aria-label="快捷年份范围"><button type="button" data-scope="events" id="eventYears" aria-controls="timeList">文明纪事</button><button type="button" data-scope="world" aria-controls="timeList">世界变革</button><button type="button" data-scope="china" aria-controls="timeList">华夏变革</button></div></div><div id="timeGroups" role="group" aria-label="快捷年份分组"></div></div>
+  <div id="timeList" aria-label="快捷年份列表"></div>
 </dialog>
 <dialog id="searchDialog"><div class="dialog-head"><h2>查找地名与政权</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><label class="sr" for="searchInput">古名、今名或本年政权</label><input id="searchInput" placeholder="输入古名、今名或本年政权" autocomplete="off"><div class="scroll-list" id="results"></div></dialog>
 <dialog id="layersDialog"><div class="dialog-head"><h2>地球图层</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>

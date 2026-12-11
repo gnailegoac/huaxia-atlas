@@ -81,30 +81,70 @@
       root.classList.toggle('openCompact',open);
       opener.setAttribute('aria-expanded',String(open));
     }
-    function render(message) {
+    function visitRegion(region) {
+      if (!enabled) enableRegions();
+      locate?.(region); select(region); back.focus({preventScroll:true});
+    }
+    function appendEvents(parent, events) {
+      if (!events.length) return;
+      const section = make('section','civilizationNotes');
+      section.setAttribute('aria-label','文明纪事');
+      section.append(make('h3','civilizationHeading','文明纪事'));
+      for (const event of events) {
+        const article = make('article','civilizationNote');
+        const title = make('h4','',event.title);
+        if (event.dateNote) title.append(make('span','eventDateKind','约年'));
+        article.append(title,make('p','eventDetail',event.detail));
+        if (event.dateNote) article.append(make('p','eventDateNote',event.dateNote));
+        const related = make('div','eventRegions');
+        for (const name of event.regions) {
+          const region = frame.regions.find(r => r.name === name);
+          if (!region || region === selected) continue;
+          const button = make('button','eventRegion',name);
+          button.type = 'button';
+          button.setAttribute('aria-label','查看'+name+'的疆域资料');
+          button.dataset.region = name;
+          button.onclick = () => visitRegion(region);
+          related.append(button);
+        }
+        if (related.childElementCount) article.append(related);
+        section.append(article);
+      }
+      parent.append(section);
+    }
+    function render(message, firstEvent) {
       const info = selected && window.polityInfoAt(frame,selected);
+      const events = window.ATLAS_CIVILIZATION_EVENTS.atYear(frame.year);
+      const relatedEvents = selected ? events.filter(e => e.regions.includes(selected.name)) : [];
+      const eventRegions = new Set(events.flatMap(e => e.regions));
       highlight(selected,info?.capitalPoints);
       list.hidden = !!info; details.hidden = !info; back.hidden = !info; count.hidden = !!info;
       heading.textContent = info ? '政权资料' : area==='world' ? '本年疆域' : '附近疆域';
       root.classList.toggle('hasSelection',!!info);
+      opener.setAttribute('aria-label',events.length ? '疆域与文明纪事' : '疆域');
+      opener.classList.toggle('hasEvents',events.length > 0);
       if (!info) {
         details.replaceChildren();
         const regions=frame.regions.filter(r=>!r.label || window.WORLD_NAVIGATION.nearArea(area,...r.label))
           .sort((a,b)=>window.WORLD_NAVIGATION.areaOf(b)-window.WORLD_NAVIGATION.areaOf(a));
         count.textContent = regions.length + ' 个';
         list.replaceChildren();
+        const ordered = events.includes(firstEvent) ? [firstEvent,...events.filter(e=>e!==firstEvent)] : events;
+        appendEvents(list,ordered);
         if (message) list.append(make('p','regionHint',message));
         if (!regions.length) list.append(make('p','regionHint','所选范围内尚无本年疆域资料。'));
         for (const region of regions.slice(0,limit)) {
           const b = make('button','regionRow');
           b.type = 'button';
+          b.dataset.region = region.name;
+          if (eventRegions.has(region.name)) {
+            b.classList.add('eventPolity');
+            b.setAttribute('aria-label',region.name+'，本年有文明纪事');
+          }
           const icon = make('span','regionThumb');
           icon.style.setProperty('--territory',region.color); icon.append(silhouette(region));
           b.append(icon,make('span','regionRowName',region.name),make('span','rowArrow','›'));
-          b.addEventListener('click',() => {
-            if (!enabled) enableRegions();
-            locate?.(region); select(region); back.focus({preventScroll:true});
-          });
+          b.addEventListener('click',() => visitRegion(region));
           list.append(b);
         }
         if (regions.length>limit) {
@@ -114,12 +154,17 @@
         }
         return;
       }
+      list.replaceChildren();
       details.replaceChildren();
       const hero = make('div','regionHero'), title = make('div','regionTitle');
-      title.append(make('p','regionDate',yearText(frame.year)+(selected.world?'':' · '+frame.eraName)),make('h3','',selected.name));
+      title.classList.toggle('eventPolity',relatedEvents.length > 0);
+      const date = make('p','regionDate',yearText(frame.year)+(selected.world?'':' · '+frame.eraName));
+      date.classList.toggle('eventYear',events.length > 0);
+      title.append(date,make('h3','',selected.name));
       const figure = make('div','regionFigure');
       figure.style.setProperty('--territory',selected.color); figure.append(silhouette(selected));
       hero.append(title,figure); details.append(hero);
+      appendEvents(details,relatedEvents);
       const facts = make('dl','regionFacts');
       function fact(label,value,note) {
         if (!value) return;
@@ -172,7 +217,8 @@
       const links = new Set();
       const capitalLinks=(info.seats||info.capitalPoints||[]).map(p=>[p.source,p.sourceUrl]);
       const rulerLinks=[...(info.rulerRows||[]),...(info.authorityRows||[])].map(r=>[r.source,r.sourceUrl]);
-      for (const [text,url] of [[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],...capitalLinks,[info.rulerSource,info.rulerSourceUrl],...rulerLinks]) {
+      const eventLinks=relatedEvents.map(e=>[e.source,e.sourceUrl]);
+      for (const [text,url] of [...eventLinks,[info.boundarySource,info.boundarySourceUrl],[selected.world?null:frame.source,frame.sourceUrl],[info.factsSource,info.factsSourceUrl],[info.capitalSource,info.capitalSourceUrl],...capitalLinks,[info.rulerSource,info.rulerSourceUrl],...rulerLinks]) {
         if (text && url && !links.has(url)) { sources.append(sourceLink(text,url)); links.add(url); }
       }
       evidence.append(sources); details.append(evidence);
@@ -185,8 +231,8 @@
     back.onclick = () => {
       const previous = selected?.name;
       select(null);
-      const buttons = Array.from(list.querySelectorAll('button'));
-      buttons.find(b => b.querySelector('.regionRowName').textContent === previous)?.focus({preventScroll:true});
+      const buttons = Array.from(list.querySelectorAll('button[data-region]'));
+      (buttons.find(b => b.dataset.region === previous) || list.querySelector('button') || opener).focus({preventScroll:true});
     };
     function close() {
       select(null); openCompact(false);
@@ -199,6 +245,12 @@
     };
     return {
       select, close, get selected(){return selected;},
+      showEvents(event) {
+        selected = null;
+        render(undefined,event);
+        root.scrollTop = 0;
+        if (opener.offsetWidth) openCompact(true);
+      },
       setArea(value) {
         if(area===value)return;
         area=value; limit=24;
@@ -218,6 +270,7 @@
         frame = next; selected = match || null;
         const message = previous && !named ? yearText(next.year)+'的图中未单列'+previous.name+'。' : '';
         render(message);
+        if (window.ATLAS_CIVILIZATION_EVENTS.atYear(next.year).length) root.scrollTop = 0;
       }
     };
   };

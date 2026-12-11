@@ -3,6 +3,7 @@ function startAtlasInterface(){
 'use strict';
 const $=id=>document.getElementById(id);
 const {frames,eras,atYear,firstYear,lastYear}=window.GLOBE_HISTORY;
+const civilization=window.ATLAS_CIVILIZATION_EVENTS;
 const nameOf=f=>f.eraName||eras.find(e=>e.id===f.era)?.name||'';
 const exactYear=y=>(y<0?'公元前':'公元')+Math.abs(y)+'年';
 const yearRange=(from,to)=>from===to?exactYear(from):exactYear(from)+'至'+exactYear(to);
@@ -24,7 +25,9 @@ const regionPanel=window.createRegionPanel({
   locate:region=>{
     if(!region.label)return;
     const p=globe.project(...region.label);
-    if(!p.visible || globe.getView().zoom<1.55){
+    const outsideArea=!nearArea(area,...region.label);
+    if(outsideArea){setArea('world');updateLink();}
+    if(outsideArea || !p.visible || p.x<0 || p.x>$('space').clientWidth || p.y<0 || p.y>$('space').clientHeight || globe.getView().zoom<1.55){
       markView(null);globe.focus(...region.label,2.9,true);
     }
   },
@@ -128,7 +131,7 @@ function goView(name, position, animate=true){
 }
 $('areaSelect').onchange=e=>goView(e.target.value||'world');
 const yearControl=$('timeOpen');
-const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear,onChange:applyYear});
+const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear,onChange:applyYear,eventsAt:civilization.atYear});
 let shareTimer;
 function updateLink(){
   if(!frame || !/^https?:$/.test(yearLink.protocol))return;
@@ -189,7 +192,8 @@ function commitYear(y){
   updateDateCaption();
   yearDial.setYear(y);
   yearControl.setAttribute('aria-valuenow',String(y));
-  yearControl.setAttribute('aria-valuetext',exactYear(y));
+  const events=civilization.atYear(y);
+  yearControl.setAttribute('aria-valuetext',[exactYear(y),...events.map(event=>(event.dateNote?'约年纪事，':'文明纪事，')+event.title)].join('。'));
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
   globe.setFrame(frame);
@@ -216,26 +220,33 @@ function renderYearList(group){
   }
   const list=$('timeList');
   list.replaceChildren();
-  for(const milestone of milestones.filter(item=>item.group===group)){
+  const eventsView=milestones===civilization.all;
+  for(const milestone of milestones.filter(item=>eventsView || item.group===group)){
     const row=btn();
     row.type='button';
     row.className='milestoneRow';
+    row.classList.toggle('eventYear',civilization.atYear(milestone.year).length>0);
     row.dataset.year=String(milestone.year);
     if(milestone.year===frame.year)row.setAttribute('aria-current','date');
     const date=addLine(row,'span','');
     date.className='milestoneDate';
-    addLine(date,'small',milestone.year<0?'公元前':'公元');
+    addLine(date,'small',(milestone.dateNote?'约':'')+(milestone.year<0?'公元前':'公元'));
     addLine(date,'b',String(Math.abs(milestone.year)));
     const copy=addLine(row,'span','');
     copy.className='milestoneCopy';
     addLine(copy,'strong',milestone.title);
     addLine(copy,'span',milestone.detail);
+    if(milestone.dateNote)addLine(copy,'small',milestone.dateNote);
     const arrow=addLine(row,'span','›');
     arrow.className='milestoneArrow';arrow.setAttribute('aria-hidden','true');
     row.onclick=async()=>{
       $('timeDialog').close();
       if (!await applyYear(milestone.year)) return;
-      if(milestone.area)goView(milestone.area,[milestone.lon,milestone.lat,3.2]);
+      if(eventsView){
+        if(!layers.regions && milestone.regions.length)document.querySelector('[data-layer=regions]').click();
+        goView(milestone.area,[...milestone.location,3.2],false);
+        regionPanel.showEvents(milestone);
+      }else if(milestone.area)goView(milestone.area,[milestone.lon,milestone.lat,3.2]);
       else if(!areas[area].regional)goView('china');
       yearControl.focus({preventScroll:true});
     };
@@ -244,9 +255,11 @@ function renderYearList(group){
   list.scrollTop=0;
 }
 function timeGroups(scope){
-  milestones=scope==='china'?localMilestones:worldMilestones;
-  $('timeScope').value=scope;
+  milestones=scope==='events'?civilization.all:scope==='china'?localMilestones:worldMilestones;
+  for(const button of $('timeScope').children)button.setAttribute('aria-pressed',String(button.dataset.scope===scope));
   $('timeGroups').replaceChildren();
+  $('timeGroups').hidden=scope==='events';
+  if(scope==='events'){renderYearList();return;}
   for(const group of new Set(milestones.map(item=>item.group))){
   const button=btn();
   button.type='button';button.textContent=group;button.dataset.group=group;
@@ -258,13 +271,14 @@ function timeGroups(scope){
   const era=eras.find(item=>item.id===frame.era);
   renderYearList(scope==='china'&&recent.year!==frame.year ? era?.group||recent.group : recent.group);
 }
-$('timeScope').onchange=e=>timeGroups(e.target.value);
+for(const button of $('timeScope').children)button.onclick=()=>timeGroups(button.dataset.scope);
 function openTime(){
-  timeGroups(areas[area].regional?'china':'world');
+  timeGroups(civilization.atYear(frame.year).length?'events':areas[area].regional?'china':'world');
   const input=$('timeInput');
   input.value=frame.year<0?'前'+Math.abs(frame.year):String(frame.year);
   $('timeError').hidden=true;
   $('timeDialog').showModal();
+  $('timeList').querySelector('[aria-current=date]')?.scrollIntoView({block:'nearest'});
   if(matchMedia('(pointer:coarse)').matches)$('timeTitle').focus({preventScroll:true});
   else {input.focus();input.select();}
 }
@@ -419,9 +433,17 @@ function about(){
     dataSource('https://pleiades.stoa.org/','Pleiades 古地名库'),
     dataSource('./assets/licenses/Pleiades-attribution.txt','地名署名与许可'));
   const turningPoint=(areas[area].regional?localMilestones:worldMilestones).find(item=>item.year===frame.year);
-  if(turningPoint){
+  const events=civilization.atYear(frame.year);
+  if(turningPoint && !events.some(event=>event.title===turningPoint.title)){
     const line=addLine(el,'p',turningPoint.title+'。'+turningPoint.detail+' ');
     line.append(dataSource(turningPoint.sourceUrl,turningPoint.source));
+  }
+  if(events.length){
+    addLine(el,'h3','文明纪事');
+    for(const event of events){
+      const line=addLine(el,'p',event.title+'。'+event.detail+(event.dateNote?' '+event.dateNote:'')+' ');
+      line.append(dataSource(event.sourceUrl,event.source));
+    }
   }
   addLine(el,'h3','中华分图 · '+nameOf(frame));
   if(frame.coverageLabel)addLine(el,'p',frame.coverageLabel);

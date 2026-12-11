@@ -13,7 +13,7 @@
     return node;
   }
 
-  window.createYearDial = (host, {min, max, onChange}) => {
+  window.createYearDial = (host, {min, max, onChange, eventsAt}) => {
     const face = element('div', 'dial-face');
     face.setAttribute('aria-hidden', 'true');
     const crown = element('span', 'dial-crown');
@@ -29,11 +29,14 @@
     function addRow(index) {
       const year = toYear(index);
       const row = element('div', 'dial-row');
+      const events = eventsAt(year);
+      const approximate = events.length > 0 && events.every(event => event.dateNote);
+      row.classList.toggle('dial-event', events.length > 0);
       const prefix = element('span', 'dial-era');
       const number = element('b', 'dial-number');
       const suffix = element('span', 'dial-unit');
       const digits = String(Math.abs(year));
-      prefix.textContent = year < 0 ? '公元前' : '公元';
+      prefix.textContent = (approximate ? '约' : '') + (year < 0 ? '公元前' : '公元');
       number.textContent = digits;
       suffix.textContent = '年';
       row.style.setProperty('--digit-width', (.61 * digits.length).toFixed(2));

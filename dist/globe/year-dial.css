@@ -136,6 +136,11 @@
   margin-right: var(--unit-gap);
   opacity: var(--era-opacity);
 }
+#timeOpen.year-dial .dial-event .dial-number {
+  color:var(--event-gold);
+  text-shadow:0 1px 2px #171406,0 0 .16em #e7a83d25;
+}
+#timeOpen.year-dial .dial-event :is(.dial-era,.dial-unit,#prefix,#suffix) {color:var(--event-gold);}
 #timeOpen.year-dial :is(.dial-unit, #suffix) {
   margin: 0 0 0 var(--unit-gap);
   opacity: var(--unit-opacity);

@@ -164,6 +164,14 @@
     let terrain=options.terrainLabels||[],riverData=features(options.rivers),lakeData=features(options.lakes);
     let renderer=glRenderer(canvas) || cpuRenderer(canvas), ctx=overlay.getContext('2d'), cam=camera(view.lon,view.lat);
     let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],lakeAreas=[],dpr=1;
+    function eventRegionsFor(year) {
+      const names=new Set();
+      for(const event of window.ATLAS_CIVILIZATION_EVENTS?.atYear(year)||[]){
+        for(const name of event.regions)names.add(name);
+      }
+      return names;
+    }
+    let eventRegions=eventRegionsFor(frame.year);
     let placeLevels;
     let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true,projectionVersion=0;
     let loaded=[], selected=null, selectedRegion=null;
@@ -353,8 +361,13 @@
       let namedRegions=0;
       if(layers.regions)for(const r of regions){
         if(!r.label)continue;const p=project(...r.label);
-        const active=r===selectedRegion;
-        candidates.push({item:r,name:r.name,type:'region',p,active,priority:active?95:70,importance:Math.log1p(window.WORLD_NAVIGATION?.areaOf(r)??r.areaKm2??0)*Math.max(.35,p.z),size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:640,ink:active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'});
+        const active=r===selectedRegion, featured=eventRegions.has(r.name);
+        candidates.push({
+          item:r,name:r.name,type:'region',p,active,featured,priority:active?95:featured?85:70,
+          importance:Math.log1p(navigation?.areaOf(r)??r.areaKm2??0)*Math.max(.35,p.z),
+          size:clamp((compact?12:14)+z*1.65,13,24)-(mixed?1:0),weight:featured?700:640,
+          ink:featured?'#ffd06a':active?'#ffebc6':'#fff6d5',halo:'rgba(48,42,30,.91)'
+        });
       }
       if(layers.rivers||layers.terrain)for(const item of terrain){
         const isWater=/河流|水系|河道|湖泊/.test(item.kind||item.type||'');
@@ -391,7 +404,7 @@
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
       for(const c of candidates){
         const {p,name,size}=c;if(!p.visible||p.z<.105)continue;
-        if(c.type==='region' && !c.active && namedRegions>=labelLimit)continue;
+        if(c.type==='region' && !c.active && !c.featured && namedRegions>=labelLimit)continue;
         let label=name;
         if(c.type==='region'&&z>1.1&&name.length<=3)label=Array.from(name).join('\u200a');
         ctx.font=c.weight+' '+size+'px '+font;
@@ -407,7 +420,7 @@
         if(compact&&c.active&&c.type==='region'){
           for(const dy of [size*.85,-size*.85])shifts.push([-size*1.35,dy],[size*1.35,dy]);
         }
-        if(c.type==='region'&&(!overview||c.active)){
+        if(c.type==='region'&&(!overview||c.active||c.featured)){
           shifts.push([0,-size*1.4],[0,size*1.4],[-tw/2-7,0],[tw/2+7,0]);
         }
         let placement, fewestPins=Infinity;
@@ -519,6 +532,7 @@
     function setFrame(next){
       if(!next)return;
       frame=next;
+      eventRegions=eventRegionsFor(frame.year);
       trimGeometryCache();
       placeLevels=undefined;
       selected=null;selectedRegion=null;selectedSeats.clear();queue(false,false);

@@ -1,0 +1,67 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {loadAtlas} = require('../tools/atlas-year-states.cjs');
+
+const atlas = loadAtlas();
+const {all, atYear} = atlas.ATLAS_CIVILIZATION_EVENTS;
+const {firstYear, lastYear, atYear: historicalFrame} = atlas.GLOBE_HISTORY;
+const {areas, nearArea} = atlas.WORLD_NAVIGATION;
+
+test('civilization events have sources, gazetteer views and drawable contemporary regions', () => {
+  let previous = firstYear;
+  const seen = new Set();
+  for (const event of all) {
+    const {year, title, detail, regions, location, area, source, sourceUrl, dateNote, from, to} = event;
+    assert.ok(Number.isInteger(year) && year !== 0 && year >= previous && year <= lastYear, year);
+    previous = year;
+    assert.ok(title && detail && source);
+    assert.equal(new URL(sourceUrl).protocol, 'https:');
+    const id = year + '/' + title;
+    assert.ok(!seen.has(id), id);
+    seen.add(id);
+    assert.ok(atYear(year).includes(event));
+    assert.ok(areas[area], area);
+    assert.equal(location.length, 2);
+    assert.ok(location.every(Number.isFinite));
+    assert.ok(nearArea(area, ...location), id);
+    if (from !== undefined || to !== undefined) {
+      assert.ok(Number.isInteger(from) && Number.isInteger(to));
+      assert.ok(from <= year && year <= to && dateNote, id);
+    }
+    assert.ok(Array.isArray(regions));
+    assert.equal(new Set(regions).size, regions.length);
+    const frame = historicalFrame(year);
+    for (const name of regions) {
+      const matches = frame.regions.filter(region => region.name === name);
+      assert.ok(matches.length > 0, id + ' / ' + name);
+      assert.ok(matches.every(region => region.label?.length === 2 &&
+        (region.geometry?.coordinates.length || region.ring?.length)), id + ' / ' + name);
+    }
+  }
+});
+
+test('an approximate event marks its representative year and explains its dating', () => {
+  const [printing] = atYear(1045);
+  assert.deepEqual([printing.from, printing.to], [1041, 1048]);
+  assert.match(printing.title, /毕昇/);
+  assert.match(printing.dateNote, /庆历/);
+  assert.deepEqual(printing.regions, ['北宋']);
+  for (let year = printing.from; year <= printing.to; year++) {
+    if (year !== printing.year) assert.ok(!atYear(year).includes(printing));
+  }
+  assert.ok(atYear(-3200)[0].dateNote);
+  assert.ok(atYear(1275)[0].dateNote);
+  assert.equal(atYear(-221)[0].dateNote, undefined);
+  assert.deepEqual(atYear(0), []);
+});
+
+test('same-year events retain distinct places and only supported year-end territories', () => {
+  const iberia = atYear(1492).find(event => event.area === 'europe');
+  const caribbean = atYear(1492).find(event => event.area === 'northamerica');
+  assert.deepEqual(iberia.regions, ['卡斯蒂利亚王冠领']);
+  assert.deepEqual(caribbean.regions, []);
+  assert.deepEqual(atYear(622)[0].regions, []);
+  assert.deepEqual(atYear(1347)[0].regions, ['西西里王国']);
+  assert.deepEqual(atYear(1453)[0].regions, ['奥斯曼帝国']);
+  assert.deepEqual(atYear(1521)[0].regions, ['西班牙帝国']);
+});

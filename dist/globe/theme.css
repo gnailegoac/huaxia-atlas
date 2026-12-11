@@ -6,6 +6,7 @@
   --muted: #a7b2aa;
   --accent: #e6cc9e;
   --brass: #dfc392;
+  --event-gold: #ffd06a;
   --fine: #42504a;
   --rail-rule: #384640;
   --edge-light: #59625a;
@@ -100,15 +101,19 @@ main::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:non
 .views {gap:2px;}
 .areaChoice {display:inline-flex;align-items:center;gap:5px;padding:0 6px;color:var(--brass);border-left:1px solid #596251;}
 .areaChoice svg {width:15px;height:15px;flex:none;}
-.areaChoice select,.milestoneScope select {
+.areaChoice select {
   color:#e3e4d4;background:#25362d;border:1px solid #526253;border-radius:5px;
   padding:5px 3px;font:inherit;font-size:12px;cursor:pointer;color-scheme:dark;
 }
 .areaChoice select {max-width:132px;background:transparent;border:0;}
 .areaChoice option {background:#25362d;color:#e3e4d4;}
 .moreRows {display:block;width:100%;padding:10px 4px;color:var(--brass);font:inherit;font-size:12px;}
-.milestoneScope {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;}
-.milestoneScope h3 {margin:0;}
+.milestoneScope {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:8px;}
+#timeScope {display:flex;gap:2px;padding:2px;border:1px solid #526054;border-radius:6px;background:var(--inset-surface);}
+#timeScope button {padding:4px 8px;min-height:29px;border:1px solid transparent;border-radius:4px;font-size:12px;color:var(--muted);}
+#timeScope button[aria-pressed=true] {border-color:#586655;color:var(--ink);background:var(--button-surface);}
+#timeScope #eventYears {color:var(--event-gold);}
+#eventYears::before {content:"";display:inline-block;width:5px;height:5px;margin-right:6px;vertical-align:.16em;background:currentColor;transform:rotate(45deg);}
 .views button,.zoomControl button {color:#c6cdbf;border-radius:6px;}
 .views button[aria-pressed=true],#timeForm button {
   color:#263128;background:var(--brass-surface);border-color:#d7c9a6;
@@ -164,6 +169,7 @@ dialog input::placeholder {color:#abb5a6;}
 #timeDialog .dialog-head,#timeForm,.milestoneHeader {flex:none;}
 .milestoneHeader {margin:22px 0 2px;}
 .milestoneHeader h3 {margin:0 0 11px;font:550 13px/1.4 var(--ui);letter-spacing:.11em;color:#e6e1d0;}
+.milestoneHeader .milestoneScope h3 {margin:0;}
 #timeGroups {
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;margin-bottom:3px;border-radius:7px;
   border:1px solid #344438;background:var(--inset-surface);box-shadow:inset 0 1px 3px #040b074a;
@@ -176,6 +182,7 @@ dialog input::placeholder {color:#abb5a6;}
   color:#f2e3c4;background:var(--button-surface);border-color:#566454;border-bottom-color:#263427;box-shadow:var(--button-shadow);
 }
 #timeGroups button:hover {color:var(--accent);}
+#timeGroups[hidden] {display:none;}
 #timeList {min-height:0;overflow:auto;overscroll-behavior:contain;}
 .milestoneRow {
   width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 15px;
@@ -184,11 +191,13 @@ dialog input::placeholder {color:#abb5a6;}
 .milestoneRow:last-child {border-bottom:0;}
 .milestoneRow:is(:hover,[aria-current=date]) {background:#e1d1a308;}
 .milestoneDate,.milestoneCopy {display:flex;flex-direction:column;}
-.milestoneDate {align-items:flex-start;justify-content:center;padding-left:2px;color:var(--brass);}
+.milestoneDate {align-items:flex-start;justify-content:center;padding-left:2px;color:var(--ink);}
 .milestoneDate small {font-size:10px;line-height:1.4;color:#b9b9a5;}
+.milestoneRow.eventYear .milestoneDate,.milestoneRow.eventYear .milestoneDate small {color:var(--event-gold);}
 .milestoneDate b {font:450 25px/1.01 var(--num);letter-spacing:-.035em;font-variant-numeric:tabular-nums;}
 .milestoneCopy strong {font-size:15px;font-weight:550;color:#eee9d8;line-height:1.6;letter-spacing:.035em;}
 .milestoneCopy span {font-size:12px;color:#b4bfb1;line-height:1.6;}
+.milestoneCopy small {margin-top:3px;color:var(--muted);font-size:11px;line-height:1.5;}
 .milestoneArrow {font:19px/1 var(--num);color:#b8b69d;}
 @media(min-width:761px) and (min-height:511px){
   .regionPanel.openCompact {background:transparent;box-shadow:none;}
