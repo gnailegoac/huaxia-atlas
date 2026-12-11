@@ -93,6 +93,7 @@
       for (const event of events) {
         const article = make('article','civilizationNote');
         const title = make('h4','',event.title);
+        if (event.scope) title.append(make('span','eventScope',event.scope));
         if (event.dateNote) title.append(make('span','eventDateKind','约年'));
         article.append(title,make('p','eventDetail',event.detail));
         if (event.dateNote) article.append(make('p','eventDateNote',event.dateNote));

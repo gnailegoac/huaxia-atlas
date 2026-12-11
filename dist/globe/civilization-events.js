@@ -179,6 +179,12 @@
       source: '《自然》· 撒哈拉的早期乳品', sourceUrl: 'https://www.nature.com/articles/nature11186',
     },
     {
+      year: -3750, scope: '华夏大事', title: '黄河中游的庙底沟彩陶纹样向各地传播', regions: [], area: 'yellow', location: [111.17, 34.77],
+      detail: '仰韶文化的村落在陶器上绘出花瓣和曲线纹样。相似的图案出现在甘青、辽西和长江流域的遗址，使人们能追踪远隔数百里的社群怎样交换器物和制陶传统。',
+      dateNote: '庙底沟类型盛行于距今约6000至5500年，取这一阶段中部、约公元前3750年代表纹样的传播。镜头定位三门峡庙底沟遗址。',
+      source: '新华社 · 庙底沟彩陶与史前文化交流', sourceUrl: 'https://www.xinhuanet.com/ci/20250207/861e5445f50a468083098b49c77772ab/c.html',
+    },
+    {
       year: -3400, title: '布罗诺齐采陶器上的车轮', regions: [], area: 'europe', location: [20.35, 50.37],
       detail: '波兰南部一件陶器上刻着四轮车图像，为史前欧洲以轮车运输货物和物资留下了早期实物证据。',
       dateNote: '陶器所在考古分期约公元前3500或前3400至前3300年，地图取前3400年。',
@@ -195,6 +201,12 @@
       detail: '苏丹东部的陶片保存了谷穗留下的压痕。野生和驯化性状并存，让人看见非洲重要耐旱粮食高粱逐步成为栽培作物的过程。',
       dateNote: '相关陶片约为公元前3700至2900年，取约前3300年。',
       source: '《现代人类学》· 苏丹东部的高粱驯化', sourceUrl: 'https://www.journals.uchicago.edu/doi/10.1086/693898',
+    },
+    {
+      year: -3300, scope: '华夏大事', title: '红山文化在牛河梁营建祭祀中心', regions: [], area: 'china', location: [119.53, 41.34],
+      detail: '辽西不同地点的祭坛、积石冢和玉器构成一片共同使用的礼仪中心。墓的规模与随葬品差异，留下了当地社会组织和身份分化的证据。',
+      dateNote: '牛河梁晚期红山遗存约距今5500至5000年，地图取约公元前3300年代表这一阶段。',
+      source: '世界遗产中心 · 红山文化遗址预备名单', sourceUrl: 'https://whc.unesco.org/en/tentativelists/5804/',
     },
     {
       year: -3250, title: '阿拜多斯墓中的早期书写', regions: [], area: 'nile', location: [31.91, 26.18],
@@ -269,6 +281,12 @@
       source: '《自然》· 家马繁育与欧亚大陆的交通', sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/38843826/',
     },
     {
+      year: -2200, from: -2300, to: -2100, scope: '华夏大事', title: '陶寺聚落形成早期都邑', regions: [], area: 'china', location: [111.49, 35.88],
+      detail: '汾河流域的陶寺出现宫殿区、墓地和分工明确的生产空间。居民把人力与物资集中到大型聚落，留下了中原早期城市组织的实物证据。',
+      dateNote: '陶寺早期约为公元前2300至前2100年，取中点前2200年代表都邑初步形成的阶段。',
+      source: '《遗产科学》· 陶寺聚落与社会分工', sourceUrl: 'https://www.nature.com/articles/s40494-025-02178-9',
+    },
+    {
       year: -2150, from: -2250, to: -2050, title: '南岛语人群从台湾渡海至菲律宾北部', regions: [], area: 'eastasia', location: [121.7, 18.2],
       detail: '随渡海而来的稻作、陶器和语言，与群岛原有居民的传统交汇。此后南岛语族的分布沿海岛扩展，最终横跨印度洋和太平洋。',
       dateNote: '考古综述将这段迁徙的开始置于距1950年约4200至4000年，折合约前2250至前2050年，地图取中点。',
@@ -291,6 +309,12 @@
       detail: '巴比伦国王把涉及借贷、婚姻、继承和伤害赔偿等事项的判例刻在石碑上。石碑保存了两河社会如何按身份和情境裁断纠纷。',
       dateNote: '卢浮宫将立碑年代定在约公元前1750年。',
       source: '卢浮宫 · 汉谟拉比法碑', sourceUrl: 'https://www.louvre.fr/en/the-code-of-hammurabi',
+    },
+    {
+      year: -1650, from: -1800, to: -1500, scope: '华夏大事', title: '二里头都邑形成宫殿区与作坊区', regions: [], area: 'yellow', location: [112.69, 34.69],
+      detail: '洛阳盆地的二里头居民用干道划分宫殿、祭祀与手工业区，在都邑集中生产青铜礼器。这样的空间布局与礼器组合，成为理解商周王都制度来历的重要线索。',
+      dateNote: '二里头文化延续约三百年，通常断在公元前1800至前1500年前后。取约前1650年代表都邑发展阶段，宫殿和作坊是陆续建成的。',
+      source: '中国社会科学院考古研究所 · 二里头文化的历史位置', sourceUrl: 'https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552684.shtml',
     },
     {
       year: -1550, title: '莱因德纸草书记录数学解题法', regions: [], area: 'nile', location: [32.61, 25.72],
@@ -347,6 +371,12 @@
       source: '牛津大学出版社 · 奥尔梅克文明', sourceUrl: 'https://academic.oup.com/edited-volume/61667/chapter-abstract/540831556',
     },
     {
+      year: -1100, from: -1201, to: -1012, scope: '华夏大事', title: '古蜀人在三星堆集中埋藏大型礼器', regions: [], area: 'sichuan', location: [104.2, 31],
+      detail: '成都平原的古蜀人把青铜人像、面具、象牙等埋入坑中。当地工匠以多段铸造再连接的办法塑造大型形象，留下与同时期中原不同的礼仪和铸铜传统。',
+      dateNote: '三、四、六、八号坑的埋藏年代大致落在公元前1201至前1012年。取整为约前1100年，所指是埋藏时期，器物可能更早制成。',
+      source: '新华社 · 四川省文物考古研究院公布三星堆祭祀坑测年', sourceUrl: 'https://www.xinhuanet.com/tech/20250927/3e52191c21cf474eac05047a5fef5c30/c.html',
+    },
+    {
       year: -1046, title: '周人取代商王朝，发展天命观', regions: [], area: 'china', location: [113.9, 35.31],
       detail: '周人把统治权的转移解释为天命随君主德行而变。这个观念使后世可以用君主是否善治来论证王朝兴替。',
       dateNote: '西周开端有不同推年，常用前1046年，也有年表取约前1050年。',
@@ -365,6 +395,11 @@
       source: '联合国教科文组织 · 查文考古遗址', sourceUrl: 'https://whc.unesco.org/en/list/330/',
     },
     {
+      year: -841, scope: '华夏大事', title: '西周进入共和纪年', regions: ['周'], area: 'china', location: [108.78, 34.2],
+      detail: '周厉王因国人反抗出奔后，西周进入史称“共和”的时期。共和元年是中国传世史书中可以连续逐年核对的纪年起点。',
+      source: '中国社会科学网 · 中国史学的起源及早期发展', sourceUrl: 'https://www.cssn.cn/lsx/lsx_zgs/202210/t20221024_5552428.shtml',
+    },
+    {
       year: -825, from: -850, to: -801, title: '从朝鲜半岛传入的水田稻作在九州扎根', regions: [], area: 'eastasia', location: [129.97, 33.43],
       detail: '九州北部的聚落留下水田、收割用石刀和炭化稻米。当地人与渡海而来的人群共同发展水田农业，这套生产方式后来向日本列岛更多地区传播。',
       dateNote: '依据研究中唐津一带早期炭化稻粒的测年，取前9世纪后半叶的中段约前825年。日本各地引入水田的时间不同。',
@@ -375,6 +410,12 @@
       detail: '来自推罗的腓尼基人在北非海岸建立港城。迦太基后来成为西地中海贸易网络的中心，布匿语言与习俗沿航线传播。',
       dateNote: '建城一般定在公元前9世纪末。地图沿用传统建城年公元前814年，考古资料只能确定大致时期。',
       source: '联合国教科文组织 · 迦太基考古遗址', sourceUrl: 'https://whc.unesco.org/en/list/37/',
+    },
+    {
+      year: -770, scope: '华夏大事', title: '周平王东迁洛邑', regions: [], area: 'china', location: [112.42, 34.67],
+      detail: '周王室将统治中心移到洛邑。诸侯此后更常自行结盟、征伐，周天子仍保有礼制地位，支配诸侯的能力逐渐削弱。',
+      dateNote: '沿用传统纪年的公元前770年。出土文献与传世记载对东迁的过程和时间仍有不同解释。',
+      source: '中国国家博物馆 · 春秋战国时期', sourceUrl: 'https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail3.html',
     },
     {
       year: -750, title: '希腊字母留下可断代的铭文', regions: ['古希腊诸城邦'], area: 'europe', location: [23.72, 37.97],
@@ -395,6 +436,17 @@
       source: '网络哲学百科全书 · 《奥义书》', sourceUrl: 'https://iep.utm.edu/upanisad/',
     },
     {
+      year: -600, scope: '华夏大事', title: '周代诗歌汇成后世的《诗经》', regions: [], area: 'yellow', location: [112.45, 34.69],
+      detail: '各地的歌谣、朝廷宴飨之诗和祭祀乐歌汇入同一诗集。后来读书人从中学习言辞、礼仪和比兴手法，历代诗人也反复借用其中的意象。',
+      dateNote: '篇章作于不同时期，学者常以约公元前600年估计诗集大体成形的时间。地图以周代中原示意，编者和编定地点未能确指。',
+      source: '哈佛大学 · 宇文所安《中国文学选集》', sourceUrl: 'https://sowen.scholars.harvard.edu/sites/g/files/omnuum3386/files/sowen/files/owen_stephen_-_an_anthology_of_chinese_literature_-_beginnings_to_1911.pdf#page=54',
+    },
+    {
+      year: -594, scope: '华夏大事', title: '鲁国实行初税亩', regions: ['鲁'], area: 'china', location: [117, 35.6],
+      detail: '鲁国开始按实际占有的田亩征税。把土地面积直接纳入计征，反映出春秋各国逐渐改变按旧有公田关系负担赋役的办法。',
+      source: '国家税务总局天津市税务局 · 中国古代税制', sourceUrl: 'https://tianjin.chinatax.gov.cn/11248000000/8000/800001/80000105/20191025153334344.shtml',
+    },
+    {
       year: -586, title: '耶路撒冷第一圣殿被毁', regions: ['新巴比伦帝国'], area: 'westasia', location: [35.235, 31.778],
       detail: '新巴比伦王国攻下耶路撒冷并毁坏圣殿，部分犹大人被迁往巴比伦。流亡与归返的记忆此后深刻影响犹太人的宗教生活。',
       dateNote: '现代纪年常作公元前587或前586年，地图取前586年。',
@@ -410,6 +462,11 @@
       year: -539, title: '居鲁士攻取巴比伦', regions: ['阿契美尼德帝国'], area: 'westasia', location: [44.42, 32.54],
       detail: '波斯国王居鲁士把巴比伦并入帝国。征服后恢复地方神庙的政策，为部分被迁徙的社群返回故土提供了条件。',
       source: '大都会艺术博物馆 · 居鲁士与流散的犹大人', sourceUrl: 'https://www.metmuseum.org/perspectives/cyrus-and-the-judean-diaspora',
+    },
+    {
+      year: -536, scope: '华夏大事', title: '郑国执政子产铸刑书', regions: ['郑'], area: 'china', location: [113.72, 34.39],
+      detail: '郑国把刑法条文铸成文字，引发晋国大夫叔向与子产的辩论。法应由贵族临事裁断，还是预先写下可以援引的条文，由此成为公开争论的问题。',
+      source: '全国哲学社会科学工作办公室 · 三种史料中的子产铸刑书', sourceUrl: 'https://www.nopss.gov.cn/n1/2021/0224/c435063-32035493.html',
     },
     {
       year: -527, title: '耆那教以大雄涅槃纪念宗教传承', regions: ['摩揭陀'], area: 'southasia', location: [85.54, 25.09],
@@ -448,10 +505,20 @@
       source: '斯坦福哲学百科全书 · 佛陀', sourceUrl: 'https://plato.stanford.edu/entries/buddha/',
     },
     {
+      year: -403, scope: '华夏大事', title: '周天子承认韩、赵、魏为诸侯', regions: ['周', '韩', '赵', '魏'], area: 'china', location: [112.54, 34.72],
+      detail: '长期分据晋地的三家获得诸侯名分。原先的一国卿族成为三个独立参与会盟与兼并的大国，改变了中原诸侯的格局。',
+      source: '上海师范大学 · 司马光写“三家分晋”的深意', sourceUrl: 'https://renwen.shnu.edu.cn/ee/99/c30225a126617/page.htm',
+    },
+    {
       year: -387, title: '柏拉图在雅典创办学园', regions: ['古希腊诸城邦'], area: 'europe', location: [23.703, 37.995],
       detail: '柏拉图在雅典设立学园，把哲学讨论、数学研究与师生长期共同学习结合起来，亚里士多德后来也在这里求学。',
       dateNote: '学园创办时间通常估在公元前387年前后。',
       source: '圣安德鲁斯大学数学史档案 · 柏拉图学园', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Societies/Plato/',
+    },
+    {
+      year: -356, scope: '华夏大事', title: '秦孝公任用商鞅在栎阳变法', regions: ['秦'], area: 'china', location: [109.14, 34.56],
+      detail: '秦国重编户籍、奖励耕织和军功，平民也有机会凭战功取得爵位。这套赏罚办法改变了世袭贵族对地位的垄断，增强了秦国征税与动员人口的能力。',
+      source: '《西安市志》· 栎阳变法', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xas_16198/201405/P020240923625160882829.pdf#page=54',
     },
     {
       year: -350, from: -400, to: -301, title: '波你尼用成体系的规则描述梵语', regions: [], area: 'southasia', location: [72.24, 34.1],
@@ -470,15 +537,38 @@
       source: '大都会艺术博物馆 · 希腊化时代及其传承', sourceUrl: 'https://www.metmuseum.org/essays/art-of-the-hellenistic-age-and-the-hellenistic-tradition',
     },
     {
+      year: -320, scope: '华夏大事', title: '孟子向梁惠王论仁政', regions: ['魏'], area: 'china', location: [114.33, 34.8],
+      detail: '孟子在大梁劝魏王把百姓的生计放在争利和征战之前。《孟子》保留了这些问答，后世讨论君主责任与民生时反复援引。',
+      dateNote: '《孟子》未载会见之年，据梁惠王晚年及梁襄王即位的次序，通常推在公元前320年前后。',
+      source: '山东地情档案《孟子志》· 生卒年月与游梁系年', sourceUrl: 'https://shandong-chorography.org/database/zzmj/section/19/article/9/',
+    },
+    {
+      year: -316, scope: '华夏大事', title: '秦并巴蜀，掌握四川盆地', regions: ['秦'], area: 'sichuan', location: [104.06, 30.67],
+      detail: '秦越过秦岭兼并蜀、巴，取得成都平原和长江上游的资源。此后兴修水利、开发农田，巴蜀成为秦向关东扩张的粮食基地。',
+      source: '中国国家博物馆 · 古蜀华章', sourceUrl: 'https://www.chnmuseum.cn/portals/0/web/zt/20180719gshz/',
+    },
+    {
       year: -312, title: '罗马开始修建阿庇亚大道', regions: ['罗马共和国'], area: 'europe', location: [12.52, 41.86],
       detail: '大道从罗马向意大利南部延伸，便于军队、人员与货物长途流动，成为罗马道路网扩张的早期范例。',
       source: '联合国教科文组织 · 阿庇亚大道', sourceUrl: 'https://whc.unesco.org/en/list/1708/',
+    },
+    {
+      year: -307, scope: '华夏大事', title: '赵武灵王推行胡服骑射', regions: ['赵'], area: 'china', location: [114.49, 36.59],
+      detail: '赵武灵王要求改穿便于骑乘的服装，学习北方人群的骑射技艺。赵国扩大了骑兵的使用，服饰与骑乘习惯也越过了中原和北方人群之间的界限。',
+      dateNote: '依《史记》通行纪年，赵武灵王十九年为公元前307年。《竹书纪年》另记前302年的胡服命令，两次记载的关系有不同解释。',
+      source: '《邯郸学院学报》· 赵武灵王改革新探', sourceUrl: 'https://szhd.cbpt.cnki.net/portal/journal/portal/client/paper/3a60bb1de615206e932f93756a14f724',
     },
     {
       year: -300, title: '欧几里得编成《几何原本》', regions: ['托勒密王国'], area: 'nile', location: [29.91, 31.2],
       detail: '亚历山大的欧几里得从定义、公设和公理出发，逐条论证几何与数论命题。这部书把证明组织成可传授、可检验的体系。',
       dateNote: '欧几里得在亚历山大活动于公元前300年前后，《几何原本》的确切成书年不详。',
       source: '圣安德鲁斯大学数学史档案 · 亚历山大的欧几里得', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Extras/Valdivia_aspects_maths/',
+    },
+    {
+      year: -300, scope: '华夏大事', title: '郭店楚简保存早期《老子》抄本', regions: ['楚'], area: 'china', location: [112.17, 30.48],
+      detail: '楚地抄写者把今天可见于《老子》的章句分别编成简册。与这些简册一同出土的儒家著作，为了解先秦士人如何同时读不同学派的书留下了直接证据。',
+      dateNote: '郭店一号楚墓年代约在公元前4世纪末，地图取公元前300年代表这批抄本流传的时期。',
+      source: '湖北省文物考古研究院 · 湖北简牍地理', sourceUrl: 'https://www.hbww.org.cn/yjy_mtbd/p/8892.html',
     },
     {
       year: -261, title: '阿育王征服羯陵伽后公开反思战争', regions: ['孔雀王朝'], area: 'southasia', location: [85.84, 20.19],
@@ -511,6 +601,12 @@
       source: '联合国教科文组织 · 蓝毗尼与阿育王石柱', sourceUrl: 'https://whc.unesco.org/en/list/666/',
     },
     {
+      year: -246, scope: '华夏大事', title: '秦国开凿郑国渠', regions: ['秦'], area: 'china', location: [108.6, 34.62],
+      detail: '韩国水工郑国在关中引泾水灌田，引水和淤灌使渭北大片土地能够稳定耕作。此后历代修渠仍沿用这一带的引泾灌溉条件。',
+      dateNote: '《泾惠渠志》将开渠系于公元前246年，《蒲城县志》记为前237年。地图采用前一说。',
+      source: '陕西地方志 · 《泾惠渠志》', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/dqcs/201706/P020240925365205471358.pdf#page=48',
+    },
+    {
       year: -240, title: '埃拉托色尼估算地球周长', regions: ['托勒密王国'], area: 'nile', location: [29.92, 31.2],
       detail: '埃拉托色尼比较亚历山大城和赛伊尼夏至时的日照角度，再利用两地距离，推算出整个地球的周长。',
       dateNote: '据后世记载重建，测量约在公元前240年。',
@@ -522,9 +618,39 @@
       source: '中国国家博物馆 · 秦铜量', sourceUrl: 'https://en.chnmuseum.cn/collections_577/collection_highlights_608/artifacts_handed___down_from_ancient_times_612/202008/t20200811_246886.html',
     },
     {
+      year: -214, scope: '华夏大事', title: '灵渠沟通湘江与漓江', regions: ['秦'], area: 'china', location: [110.68, 25.61],
+      detail: '工匠在今广西兴安把湘江水引往漓江，使船运可以跨越长江、珠江两大水系的分水岭。这条航道长期承担中原与岭南间的物资运输。',
+      source: '生态环境部 · 广西壮族自治区桂林市灵渠', sourceUrl: 'https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal3/gx/202510/t20251011_1129181.shtml',
+    },
+    {
+      year: -213, scope: '华夏大事', title: '秦始皇颁下焚书令', regions: ['秦'], area: 'china', location: [108.86, 34.4],
+      detail: '秦廷下令焚毁六国史籍和民间所藏的《诗》《书》、诸子之书，博士官藏书及医药、卜筮、种植一类书籍获豁免。禁令打击了民间传抄先秦典籍的传统。',
+      source: '陕西省地方志办公室 · 《陕西故事》', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/dqcs/201903/P020240924425873465361.pdf#page=37',
+    },
+    {
+      year: -209, scope: '华夏大事', title: '陈胜、吴广在大泽乡起事', regions: ['秦', '楚'], area: 'china', location: [117.08, 33.45],
+      detail: '戍卒在大泽乡举兵反秦，陈胜随后在陈县称王，建立张楚政权。各地反秦势力相继起兵，秦朝依靠郡县维持的统治迅速瓦解。',
+      source: '中国国家博物馆 · 中华史诗美术大展', sourceUrl: 'https://en.chnmuseum.cn/Portals/0/web/exhibition/exhibitions/161120Chines-Epic/',
+    },
+    {
+      year: -202, scope: '华夏大事', title: '刘邦称帝，汉廷实行郡国并行', regions: ['西汉'], area: 'china', location: [115.55, 35.07],
+      detail: '楚汉战争结束后，刘邦在定陶一带即皇帝位。汉廷在直辖区沿用秦的郡县，同时让诸侯王治理封国，朝廷和王国如何分权成为汉初数代面对的问题。',
+      source: '中国国家博物馆 · 秦汉时期', sourceUrl: 'https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail4.html',
+    },
+    {
       year: -196, title: '罗塞塔石碑上的敕令', regions: ['托勒密王国'], area: 'nile', location: [31.25, 29.85],
       detail: '孟斐斯的祭司颁布敕令，以圣书体、世俗体和希腊文刻写。后世学者借同一段文字的对照释读了古埃及象形文字。',
       source: '大英博物馆 · 罗塞塔石碑', sourceUrl: 'https://britishmuseum.org.cn/exhibition.aspx?id=118',
+    },
+    {
+      year: -167, scope: '华夏大事', title: '缇萦上书后，汉文帝改革肉刑', regions: ['西汉'], area: 'china', location: [108.86, 34.3],
+      detail: '缇萦上书为父请求赎罪后，汉文帝下令改革黥、劓、斩趾等刑罚。部分刑罚改用徒役或笞刑，景帝后来又减轻笞数，两次改革改变了中国刑罚的构成。',
+      source: '司法部智慧普法平台 · 汉朝的刑罚改革', sourceUrl: 'https://legalinfo.moj.gov.cn/zhfxfzwh/fzwhfsgs/202407/t20240703_501651.html',
+    },
+    {
+      year: -154, scope: '华夏大事', title: '吴、楚等七国起兵后被汉廷平定', regions: ['西汉'], area: 'china', location: [119.43, 32.4],
+      detail: '吴王刘濞联合六位诸侯王，起兵反对汉廷削减封地。汉军平定叛乱后，朝廷进一步收紧王国的行政权，大型封国与中央分庭抗礼的局面发生转变。地图定位吴都广陵。',
+      source: '中国人民大学 · 汉初吴国的封域与政局', sourceUrl: 'https://iqh.ruc.edu.cn/old/zglsdlyj/lsdl_lzjj/xqzmddlyj/9724b579a0044eb7af67b89f3dd476a0.htm',
     },
     {
       year: -150, title: '库施王国书写麦罗埃语', regions: ['库施'], area: 'nile', location: [33.73, 16.94],
@@ -539,10 +665,55 @@
       source: '国际古迹遗址理事会 · 丝绸之路遗产评估', sourceUrl: 'https://whc.unesco.org/archive/2014/whc14-38com-inf8B1-en.pdf#page=233',
     },
     {
+      year: -134, scope: '华夏大事', title: '汉武帝令郡国荐举孝廉', regions: ['西汉'], area: 'china', location: [108.86, 34.3],
+      detail: '汉廷下诏由郡国向中央推举人才。“孝廉”此后成为汉代察举的重要科目，地方品评、长官举荐与士人进入官僚队伍联系起来。',
+      source: '《德州学院学报》· 董仲舒与西汉官制的转折', sourceUrl: 'https://dzxyxb.dzu.edu.cn/__local/1/29/AE/D407640B2C619774CEEE8118F15_26685D5A_4D8675.pdf#page=37',
+    },
+    {
+      year: -127, scope: '华夏大事', title: '汉廷颁行推恩令', regions: ['西汉'], area: 'china', location: [108.86, 34.3],
+      detail: '汉武帝采纳主父偃的建议，允许诸侯王从封地中划出侯国分给其他子弟。世代分封使大王国逐渐缩小，朝廷因而能加强对地方的控制。',
+      source: '陕西省地方志办公室 · 《汉代雄风》', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/dqcs/201706/P020240924681697197239.pdf#page=43',
+    },
+    {
+      year: -124, scope: '华夏大事', title: '汉廷为治经博士设置弟子员', regions: ['西汉'], area: 'china', location: [108.86, 34.3],
+      detail: '汉武帝采纳公孙弘等人的奏议，在长安为博士设置学生名额。太学把经书教学、考核与选官联系起来，儒家经典以官学课程的形式代代传授。',
+      source: '《西安市志》· 西汉太学', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xas_16198/201405/P020240923625160882829.pdf#page=58',
+    },
+    {
+      year: -121, scope: '华夏大事', title: '河西之战使汉廷掌握西行走廊', regions: ['西汉', '匈奴'], area: 'china', location: [100.45, 38.93],
+      detail: '霍去病两次出兵河西，匈奴浑邪王随后率众降汉。汉廷此后沿走廊设郡、筑塞，来自关中的使者、商旅与移民有了通往西域的一串据点。',
+      source: '张掖市史志办公室 · 霍去病与河西', sourceUrl: 'https://www.zhangye.gov.cn/szb/dzdt/njbz/201605/t20160524_51901_ghb.html',
+    },
+    {
+      year: -113, scope: '华夏大事', title: '汉廷把五铢钱铸造权收归中央', regions: ['西汉'], area: 'china', location: [108.81, 34.31],
+      detail: '汉武帝命上林三官统一铸造五铢钱，郡国失去自行铸币的权力。交易使用的钱币有了更一致的规格，五铢成为两汉主要的流通货币。',
+      source: '上海博物馆 · 汉代五铢钱', sourceUrl: 'https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004034',
+    },
+    {
+      year: -111, scope: '华夏大事', title: '汉军攻取番禺，南越故地纳入汉朝郡县', regions: ['西汉'], area: 'china', location: [113.27, 23.13],
+      detail: '汉军攻占南越都城番禺，结束南越王国的统治。汉廷在岭南重组郡县，番禺与内地此后的官员、移民和物资往来有了持久的行政联系。',
+      source: '广州市地方志办公室 · 建置沿革', sourceUrl: 'https://www.gzsqw.org.cn/c/sdfzpc/gzgk/39520.jhtml',
+    },
+    {
+      year: -104, scope: '华夏大事', title: '汉武帝颁行太初历', regions: ['西汉'], area: 'china', location: [108.86, 34.3],
+      detail: '汉廷改以正月为岁首，取代秦和汉初沿用的十月岁首。此后中国传统历法大多沿用这一安排，岁首和迎春时节也由此联系起来。',
+      source: '北京大学 · 辛德勇《改订西汉新莽纪年表》', sourceUrl: 'https://zggds.pku.edu.cn/docs/20200628203020311248.pdf#page=6',
+    },
+    {
       year: -91, title: '司马迁基本写成《史记》', regions: ['西汉'], area: 'china', location: [108.86, 34.35],
       detail: '司马迁把古今史事分入本纪、年表、书、世家和列传，让读者既能按时代也能按人物追索历史。这种组织史书的方式影响了历代正史。',
       dateNote: '约前91年书稿已基本完成。各篇写定和后人补写的时间并不相同。',
       source: '陕西省地方志 · 西汉征和二年纪事', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf#page=60',
+    },
+    {
+      year: -81, scope: '华夏大事', title: '汉廷召集盐铁会议', regions: ['西汉'], area: 'china', location: [108.86, 34.3],
+      detail: '各郡国举荐的贤良、文学与桑弘羊等官员在长安辩论盐铁专营、边防开支和百姓生计。桓宽后来写成《盐铁论》，保存了中国古代关于国家如何参与经济的一场系统争辩。',
+      source: '最高人民检察院 · 西汉新经济政策下的民商事法制', sourceUrl: 'https://www.spp.gov.cn/spp/llyj/202203/t20220302_546369.shtml',
+    },
+    {
+      year: -60, scope: '华夏大事', title: '西汉设置西域都护', regions: ['西域都护府', '西汉'], area: 'china', location: [84.35, 41.8],
+      detail: '郑吉出任西域都护，汉廷以乌垒为据点，统筹西域的屯田、驿路与诸国往来。地图定位在今新疆轮台一带，古城的确切位置仍在考证。',
+      source: '国家民族事务委员会 · 西域都护府', sourceUrl: 'https://www.neac.gov.cn/seac/c103064/202101/1144132.shtml',
     },
     {
       year: -50, from: -100, to: -1, title: '斯里兰卡僧团把巴利三藏写成文字', regions: ['阿努拉德普勒'], area: 'southasia', location: [80.62, 7.5],
@@ -578,6 +749,11 @@
       source: '《以色列概况》 · 第二圣殿时期', sourceUrl: 'https://www.gov.il/BlobFolder/generalpage/facts-about-israel-history/en/English_SiteTransfer_DOCUMENTS_History2010.pdf#page=15',
     },
     {
+      year: 70, scope: '华夏大事', title: '王景完成黄河与汴渠治理工程', regions: ['东汉'], area: 'china', location: [113.4, 34.95],
+      detail: '王景、王吴沿荥阳至千乘一线修堤、疏渠、建水门，使黄河与汴渠分流。这项工程缓解了下游水患，并为汴渠恢复漕运创造了条件。',
+      source: '山东地情档案 · 王景治河', sourceUrl: 'https://shandong-chorography.org/database/f063/section/32/article/89/',
+    },
+    {
       year: 100, title: '犍陀罗和秣菟罗兴起人形佛像传统', regions: ['贵霜帝国'], area: 'southasia', location: [71.58, 34.02],
       detail: '南亚西北的犍陀罗与恒河流域的秣菟罗各自形成以人像表现佛陀的方式。造像成为寺院礼拜和讲述佛传的重要媒介，并沿陆上商路传入中亚和东亚。',
       dateNote: '早期人形佛像的年代与先后仍有争论。取约100年代表公元1世纪前后逐渐成形的造像传统，地图定位犍陀罗。',
@@ -589,10 +765,41 @@
       source: '佐治亚理工学院造纸博物馆 · 早期造纸', sourceUrl: 'https://paper.gatech.edu/early-papermaking',
     },
     {
+      year: 121, scope: '华夏大事', title: '许冲向汉廷呈上父亲许慎的《说文解字》', regions: ['东汉'], area: 'china', location: [112.64, 34.73],
+      detail: '许慎按部首归类汉字，逐字解释字形、字义和读音。他的儿子许冲将书呈到洛阳朝廷。这套编排方式影响了后世字书，也为辨识古文字保存了小篆等字形。',
+      source: '中国孔子网 · 许慎与《说文解字》', sourceUrl: 'https://www.chinakongzi.org/baike/RENWU/QINHAN/201709/t20170911_143610.htm',
+    },
+    {
+      year: 142, scope: '华夏大事', title: '蜀地形成早期天师道社群', regions: ['东汉'], area: 'sichuan', location: [103.46, 30.64],
+      detail: '张道陵及其后继者在蜀地组织奉道社群，以共同戒律和仪式联结信众。汉末至魏晋，信众的迁徙把这些信仰和组织方式带到更多地区。',
+      dateNote: '142年来自天师道关于张道陵受命的传统纪年。社群逐步形成，实际创立年份难以核定，地图以蜀地示意。',
+      source: '斯坦福哲学百科全书 · 道教与天师道', sourceUrl: 'https://plato.stanford.edu/entries/daoism-religion/',
+    },
+    {
+      year: 148, scope: '华夏大事', title: '安世高抵达洛阳，开展佛经汉译', regions: ['东汉'], area: 'china', location: [112.65, 34.73],
+      detail: '安世高到洛阳后学习汉语，陆续译出讲解禅修等内容的佛典。一批佛教修习方法由此有了汉语文本，可以在本土僧俗之间传授。',
+      source: '北京语言大学 · 安世高与佛经汉译', sourceUrl: 'https://yyzw.blcu.edu.cn/info/1015/2995.htm',
+    },
+    {
       year: 150, title: '托勒密编著《地理学》', regions: ['罗马帝国'], area: 'nile', location: [29.91, 31.2],
       detail: '亚历山大的托勒密把大量地点用经纬度列成表，并给出把球面绘到平面的方法。后世制图者据此重新绘制与修正世界地图。',
       dateNote: '《地理学》约在公元150年前后写成，原稿未存。',
       source: '美国国会图书馆 · 托勒密地图集', sourceUrl: 'https://guides.loc.gov/ptolemaic-atlases',
+    },
+    {
+      year: 183, scope: '华夏大事', title: '洛阳太学刻成熹平石经', regions: ['东汉'], area: 'china', location: [112.62, 34.68],
+      detail: '蔡邕等人校定儒家经典，经文刻石立于太学，士人可以前往对照抄本。后世朝廷多次沿用刻立石经的方式，公布官定本以校正文字异同。',
+      source: '故宫博物院 · 黄易与东汉熹平石经', sourceUrl: 'https://www.dpm.org.cn/study_detail/100168.html',
+    },
+    {
+      year: 184, scope: '华夏大事', title: '张角等发动黄巾起义', regions: ['东汉'], area: 'china', location: [115.03, 37.09],
+      detail: '太平道借遍布多州的宗教网络组织起事。朝廷在镇压中更加依赖州郡募兵，地方官掌握武力的机会增多，为东汉末年的军政割据创造了条件。',
+      source: '中国人民大学 · 州郡权力与黄巾起义', sourceUrl: 'https://sis.ruc.edu.cn/docs/2024-05/381379e0327f4aeaa743e23e9b126f26.pdf#page=18',
+    },
+    {
+      year: 196, scope: '华夏大事', title: '曹操在许下推行屯田', regions: ['曹操'], area: 'china', location: [113.97, 34.02],
+      detail: '战乱中大量农户离乡，曹操采纳枣祗等人的建议，在许县附近招民垦种、分收粮食。屯田后来推广到其他州郡，成为曹氏政权供给军粮的重要办法。',
+      source: '中国文化研究院 · 曹操与屯田', sourceUrl: 'https://chiculture.org.hk/sites/mainsite/files/2021-11/0107_caocao_pdf_hk.pdf#page=20',
     },
     {
       year: 200, title: '霍普韦尔社群修筑观象土垣', regions: [], area: 'northamerica', location: [-83.01, 39.37],
@@ -601,10 +808,41 @@
       source: '联合国教科文组织 · 霍普韦尔仪式土方工程', sourceUrl: 'https://whc.unesco.org/en/list/1689/',
     },
     {
+      year: 206, scope: '华夏大事', title: '张仲景编撰《伤寒杂病论》', regions: [], area: 'china', location: [112.54, 33],
+      detail: '传为张仲景所撰的医书把辨别病证、选择治法和使用方剂联系在一起。其内容后来经整理分别传为《伤寒论》和《金匮要略》，长期为中医临床教学所用。',
+      dateNote: '原书已散佚，一般系于东汉建安年间。取约206年代表成书时期，地图定位作者家乡南阳一带，写作地点待考。',
+      source: '中国药科大学 · 《伤寒杂病论》简介', sourceUrl: 'https://news.cpu.edu.cn/b7/13/c249a177939/page.htm',
+    },
+    {
+      year: 208, scope: '华夏大事', title: '孙权、刘备联军在赤壁击退曹军', regions: ['孙权', '曹操'], area: 'china', location: [113.63, 29.88],
+      detail: '孙权与刘备联军在长江中游阻住曹操南下。江东得以延续独立的军政力量，刘备随后经营荆、益二州，为魏、蜀、吴三方鼎立奠定条件。地图定位赤壁、乌林一带。',
+      source: '武汉经济技术开发区 · 赤壁之战与长江中游战场', sourceUrl: 'https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202206/t20220618_1989688.html',
+    },
+    {
       year: 212, title: '罗马公民权扩及帝国自由民', regions: ['罗马帝国'], area: 'europe', location: [12.49, 41.89],
       detail: '卡拉卡拉以敕令将罗马公民权扩大到帝国几乎所有自由居民，改变了公民与行省居民长期分立的法律格局。',
       dateNote: '通常系于公元212年，世界记忆名录将纸草所存法令系于212至213年，地图取212年。',
       source: '联合国教科文组织世界记忆名录 · 安东尼努斯敕令', sourceUrl: 'https://www.unesco.org/en/memory-world/constitutio-antoniniana',
+    },
+    {
+      year: 220, scope: '华夏大事', title: '曹丕采纳九品中正选官方法', regions: ['曹魏'], area: 'china', location: [114.61, 36.28],
+      detail: '曹丕采纳陈群的建议，由中正官评定本地人才的等第，供朝廷选官参考。魏晋以后，家世在品评中日益重要，出身高门成为进入高层官僚体系的一条要道。',
+      source: '《人民论坛》· 九品中正制与门阀政治', sourceUrl: 'https://paper.people.com.cn/rmlt/html/2020-09/11/content_2012551.htm',
+    },
+    {
+      year: 263, scope: '华夏大事', title: '刘徽完成《九章算术》注', regions: ['曹魏'], area: 'china', location: [117.74, 36.89],
+      detail: '刘徽给土地丈量、体积计算等题目的算法作出论证，并用圆内接多边形逐次逼近圆的面积。他的注文随《九章算术》传习，保存了古代中国数学家解释算法的一套方法。地图定位曹魏辖区。',
+      source: '中国测绘学会 · 刘徽与《九章算术》', sourceUrl: 'https://www.csgpc.org/detail/6196.html',
+    },
+    {
+      year: 280, scope: '华夏大事', title: '西晋攻取建业，三国分立结束', regions: ['西晋'], area: 'china', location: [118.8, 32.06],
+      detail: '蜀汉先亡于魏，司马氏随后代魏建晋。280年，吴主孙皓在建业投降，长江下游与中原重新归于同一朝廷，东汉末年以来的长期割据至此结束。',
+      source: '中国人民大学清史研究所 · 六朝建康的地位', sourceUrl: 'https://iqh.ruc.edu.cn/old/zglsdlyj/lsdl_lzjj/xqzmddlyj/84714ba3f2504803b2a7ed74f5a18c14.htm',
+    },
+    {
+      year: 311, scope: '华夏大事', title: '洛阳陷落，北方人口加速南迁', regions: ['汉赵', '西晋'], area: 'china', location: [112.68, 34.73],
+      detail: '刘聪的汉军攻下西晋都城洛阳，俘获晋怀帝。此后数十年，士族与普通民户陆续渡江，携带生产技艺和书籍南下，改变了江南的人口构成与文化生活。',
+      source: '山东省地方志 · 永嘉之难与人口南渡', sourceUrl: 'https://shandong-chorography.org/database/fa01/section/10/article/50/',
     },
     {
       year: 313, title: '米兰协议承认宗教信仰自由', regions: ['罗马帝国'], area: 'europe', location: [9.19, 45.46],
@@ -634,6 +872,16 @@
       source: '大都会艺术博物馆 · 拜占庭世界', sourceUrl: 'https://www.metmuseum.org/essays/byzantium-ca-330-1453',
     },
     {
+      year: 353, scope: '华夏大事', title: '王羲之在会稽兰亭写下诗集序', regions: ['东晋'], area: 'china', location: [120.49, 29.98],
+      detail: '王羲之为山阴兰亭聚会所作的诗写序。唐代宫廷组织摹写，此后临本、刻帖不断流传，《兰亭序》遂成为历代学习行书的重要范本。',
+      source: '故宫博物院 · 王羲之《兰亭序》与传世摹本', sourceUrl: 'https://www.dpm.org.cn/collection/handwriting/228277.html',
+    },
+    {
+      year: 364, scope: '华夏大事', title: '东晋按居住地重编侨民户籍', regions: ['东晋'], area: 'china', location: [118.8, 32.06],
+      detail: '桓温主持“庚戌土断”，把一批南迁侨户按实际居住地编入户籍，使其和当地居民承担赋税徭役。朝廷由此能够直接掌握过去挂在侨郡县或隐于豪族门下的人户。',
+      source: '福建省统计局 · 东晋户籍与土断', sourceUrl: 'https://tjj.fujian.gov.cn/ztzl/tjzs/tjls/201210/t20121024_44255.htm',
+    },
+    {
       year: 366, title: '敦煌莫高窟开始营建', regions: ['前凉'], area: 'china', location: [94.81, 40.04],
       detail: '敦煌的僧人和供养人在崖壁开窟、塑像、绘制佛经故事。往后近千年的洞窟记录了印度、中亚与中原艺术沿商路相遇的过程。',
       dateNote: '传统纪年把开窟追溯至366年，现存洞窟是历代陆续营建的结果。',
@@ -645,10 +893,20 @@
       source: '怀俄明大学法学院 · 《法典》所收帖撒罗尼迦敕令', sourceUrl: 'https://www.uwyo.edu/lawlib/blume-justinian/ajc-edition-1/_files/docs/book-1pdf/book%201-1.pdf#page=2',
     },
     {
+      year: 383, scope: '华夏大事', title: '东晋在淝水击败前秦', regions: ['东晋', '前秦'], area: 'china', location: [116.79, 32.57],
+      detail: '前秦南下攻晋，一度夺取寿阳。晋军在城外淝水击败秦军，保住江南。前秦对北方的控制随之松动，境内多个政权相继兴起。',
+      source: '香港教育局 · 淝水之战', sourceUrl: 'https://www.edb.gov.hk/attachment/sc/curriculum-development/kla/pshe/references-and-resources/chinese-history/war3_sc.pdf',
+    },
+    {
       year: 400, title: '特奥蒂瓦坎成为中部美洲大都会', regions: ['特奥蒂瓦坎'], area: 'northamerica', location: [-98.84, 19.69],
       detail: '太阳金字塔和月亮金字塔之间，成片住宅与手工业作坊容纳来自不同地区的人口。城市的贸易与文化影响从墨西哥高原延伸至玛雅地区。',
       dateNote: '博物馆以约公元400年描述其鼎盛规模，地图采用这一代表年。',
       source: '大都会艺术博物馆 · 特奥蒂瓦坎', sourceUrl: 'https://www.metmuseum.org/de/essays/teotihuacan',
+    },
+    {
+      year: 401, scope: '华夏大事', title: '鸠摩罗什抵长安，主持佛经汉译', regions: ['后秦'], area: 'china', location: [108.88, 34.29],
+      detail: '后秦迎鸠摩罗什入长安。他与僧众合作翻译《妙法莲华经》《中论》等，译本广为传诵，成为后来天台、三论等汉地佛教宗派讲习的依据。',
+      source: '国家民族事务委员会 · 鸠摩罗什的佛经汉译', sourceUrl: 'https://www.neac.gov.cn/seac/c103391/202211/1159594.shtml',
     },
     {
       year: 450, title: '骆驼商队扩大跨撒哈拉贸易', regions: [], area: 'africa', location: [-9.3, 18.76],
@@ -663,9 +921,25 @@
       source: '联合国教科文组织 · 那烂陀大寺遗址', sourceUrl: 'https://whc.unesco.org/en/list/1502',
     },
     {
+      year: 460, from: 460, to: 461, scope: '华夏大事', title: '北魏在平城西郊开凿云冈大像窟', regions: ['北魏'], area: 'china', location: [113.13, 40.11],
+      detail: '昙曜主持在武州山开窟造像，形成今天云冈石窟的早期五窟。中亚、南亚的佛像图式在北魏都城附近被重塑，成为北方石窟艺术的重要范本。',
+      dateNote: '史籍把昙曜主持开窟系于北魏和平初年，约460至461年。地图取460年，五座石窟分别动工和完成的时间难以逐年确定。',
+      source: '山西大同大学云冈文化研究中心 · 云冈早期石窟的年代', sourceUrl: 'https://ygwh.sxdtdx.edu.cn/news-show-167.html',
+    },
+    {
       year: 476, title: '意大利的西罗马皇帝被废黜', regions: [], area: 'europe', location: [12.2, 44.42],
       detail: '奥多亚塞废黜拉文纳的罗慕路斯·奥古斯都。意大利转由国王执政，罗马帝国的东部则继续以君士坦丁堡为中心运转。',
       source: '大都会艺术博物馆 · 意大利半岛年表', sourceUrl: 'https://www.metmuseum.org/toah/ht/05/eust.html',
+    },
+    {
+      year: 485, scope: '华夏大事', title: '北魏颁行均田令', regions: ['北魏'], area: 'china', location: [113.3, 40.09],
+      detail: '北魏朝廷规定按人口等条件授田，并区别可以承传和应当交还的田地。此后北朝及隋唐沿用、修改均田制度，国家据以安排土地、赋税和徭役。',
+      source: '《文史哲》· 北魏均田制', sourceUrl: 'https://www.lhp.sdu.edu.cn/__local/7/4D/B3/B1D6E41F44E142690ADE7F98347_1509023C_3617F0.pdf?e=.pdf#page=1',
+    },
+    {
+      year: 494, scope: '华夏大事', title: '北魏迁都洛阳并推行朝廷改革', regions: ['北魏'], area: 'china', location: [112.65, 34.72],
+      detail: '孝文帝把朝廷从平城迁到洛阳，随迁的北方贵族在中原落籍。此后朝廷陆续更改官员用语、姓氏和服饰，重塑了北方统治阶层的生活与仕进环境。',
+      source: '中国社会科学网 · 北魏语言文字政策', sourceUrl: 'https://www.cssn.cn/skgz/bwyc/202404/t20240401_5744225.shtml',
     },
     {
       year: 499, title: '阿耶波多写成历算著作', regions: ['笈多王朝'], area: 'southasia', location: [85.16, 25.61],
@@ -695,9 +969,36 @@
       source: '大都会艺术博物馆 · 日本500至1000年纪年', sourceUrl: 'https://www.metmuseum.org/ja/toah/ht/06/eaj.html',
     },
     {
+      year: 539, from: 533, to: 544, scope: '华夏大事', title: '贾思勰编纂《齐民要术》', regions: ['东魏'], area: 'china', location: [118.74, 36.88],
+      detail: '贾思勰汇集黄河中下游的耕作经验，从保墒、选种到养畜和酿造，记下许多过去靠口授传习的操作。后来的读者得以系统查考北方农家的生产方法。',
+      dateNote: '该书一般系于公元533至544年间，地图取中段约539年，定位书中经验所来自的山东地区。',
+      source: '《中国科学报》· 《齐民要术》的编撰和流传', sourceUrl: 'https://news.sciencenet.cn/dz/upload/2025/1/202512231919500.pdf#page=1',
+    },
+    {
       year: 541, title: '查士丁尼大瘟疫见于地中海港口记录', regions: ['东罗马帝国'], area: 'nile', location: [32.55, 31.04],
       detail: '史料在尼罗河三角洲东缘的佩卢西乌姆记下疫情。此轮鼠疫随后波及君士坦丁堡和其他地中海城市，并在约两个世纪间反复出现。',
       source: '剑桥大学出版社 · 第一次鼠疫大流行', sourceUrl: 'https://assets.cambridge.org/97805218/46394/excerpt/9780521846394_excerpt.pdf',
+    },
+    {
+      year: 550, scope: '华夏大事', title: '西魏在关中整合府兵体系', regions: ['西魏'], area: 'china', location: [108.9, 34.26],
+      detail: '宇文泰将关中军队编入由柱国、大将军等分级统领的体系，朝廷得以调发分驻各处的兵力。北周、隋、唐继续改造这套制度，府兵成为隋和唐初征兵与宿卫的重要来源。',
+      dateNote: '军队编制经过多次调整才形成，研究常以西魏大统十六年即550年前后代表形成阶段。',
+      source: '《文史哲》· 西魏北周府兵体系', sourceUrl: 'https://www.lhp.sdu.edu.cn/__local/4/8E/94/0699A4D4CBBD0E63F33E1994BA4_B68911F8_1CF8289.pdf#page=100',
+    },
+    {
+      year: 583, scope: '华夏大事', title: '隋朝裁撤郡一级，改行州县两级制', regions: ['隋'], area: 'china', location: [108.94, 34.25],
+      detail: '隋文帝裁并辖地狭小、层次重叠的州郡，以州直接统县。南北朝累积的地方行政机构由此大规模精简，州县两层治理也为唐朝继承。',
+      source: '山东省地方志 · 隋代建置', sourceUrl: 'https://shandong-chorography.org/database/a/section/3/article/17/',
+    },
+    {
+      year: 589, scope: '华夏大事', title: '隋军攻入建康，统一南北', regions: ['隋'], area: 'china', location: [118.8, 32.06],
+      detail: '隋军攻入陈朝都城建康，陈后主被俘。自东晋建国以来长江南北长期分治的格局结束，两地的郡县、人口和赋税重新归入同一朝廷。',
+      source: '山东省地方志 · 隋代建置', sourceUrl: 'https://shandong-chorography.org/database/a/section/3/article/17/',
+    },
+    {
+      year: 601, scope: '华夏大事', title: '陆法言编成《切韵》', regions: ['隋'], area: 'china', location: [108.94, 34.25],
+      detail: '陆法言把学者讨论的南北读音差别编入韵书，用反切标音、分韵列字。后世韵书相继据此增修，今天仍可借它追溯中古汉语的声韵。',
+      source: '吉林大学 · 《切韵》系韵书的传承', sourceUrl: 'https://hssra.jlu.edu.cn/info/1309/5599.htm',
     },
     {
       year: 607, title: '隋炀帝下诏分十科举人', regions: ['隋'], area: 'china', location: [108.94, 34.26],
@@ -716,14 +1017,29 @@
       source: '江苏省广播电视局 · 大运河江苏段', sourceUrl: 'https://jsgd.jiangsu.gov.cn/art/2026/7/13/art_91546_11803208.html',
     },
     {
+      year: 621, scope: '华夏大事', title: '唐朝开始铸行开元通宝', regions: ['唐'], area: 'china', location: [108.94, 34.25],
+      detail: '唐高祖下令铸行开元通宝，钱文从“五铢”一类标示重量的写法转向“通宝”等宝文。此后历代大量铜钱沿用这一命名方式。',
+      source: '中国国家博物馆 · 开元通宝', sourceUrl: 'https://www.chnmuseum.cn/zp/zpml/hb/202203/t20220301_253935.shtml',
+    },
+    {
       year: 622, title: '希吉拉迁徙', regions: [], area: 'westasia', location: [39.61, 24.47],
       detail: '穆罕默德与追随者从麦加迁往麦地那，在那里建立穆斯林社群。后来的伊斯兰历以这次迁徙之年为元年。',
       source: '大都会艺术博物馆 · 伊斯兰教的起源', sourceUrl: 'https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-one/the-prophet-muhammad-and-the-origins-of-islam',
     },
     {
+      year: 626, scope: '华夏大事', title: '玄武门事变后李世民即位', regions: ['唐'], area: 'china', location: [108.95, 34.3],
+      detail: '李世民在长安玄武门伏击太子李建成，随后继承帝位。其后他任用魏徵等人议政，君臣问答与纳谏事例成为后世反复讨论的贞观治政典范。',
+      source: '甘肃省静宁县人民政府 · 李世民', sourceUrl: 'https://www.gsjn.gov.cn/zjjn/cjmr/art/2022/art_414aaa13d1e546f0a1f28312d0f7d978.html',
+    },
+    {
       year: 628, title: '婆罗摩笈多写下零与负数的运算规则', regions: [], area: 'southasia', location: [72.27, 25],
       detail: '印度数学家婆罗摩笈多把正数、负数和零放在一起讨论，用财富与债务说明运算。零在这里既表示空位，也成为可参与计算的数。',
       source: '圣安德鲁斯大学数学史档案 · 婆罗摩笈多', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/',
+    },
+    {
+      year: 641, scope: '华夏大事', title: '文成公主入吐蕃，唐蕃联姻', regions: ['吐蕃', '唐'], area: 'china', location: [91.13, 29.65],
+      detail: '文成公主离开长安，与吐蕃赞普松赞干布联姻。此后双方往来使节频繁，吐蕃派子弟赴唐学习，也延请工匠，交往扩展到宫廷以外的教育与技艺。',
+      source: '国家民族事务委员会 · 吐蕃与唐朝的交往', sourceUrl: 'https://www.neac.gov.cn/seac/ztzl/zz/lsyg.shtml',
     },
     {
       year: 645, title: '玄奘携梵本佛典回到长安', regions: ['唐'], area: 'china', location: [108.94, 34.25],
@@ -734,6 +1050,16 @@
       year: 653, title: '唐廷颁行附官方解释的《永徽律疏》', regions: ['唐'], area: 'china', location: [108.94, 34.25],
       detail: '唐廷把刑律条文与官方解释一并颁行，为官员判案提供共同依据。唐律的分类和行文成为后世中国法典及日本、朝鲜半岛、越南立法的重要参照。',
       source: '普林斯顿大学出版社 · 英译《唐律》', sourceUrl: 'https://press.princeton.edu/books/paperback/9780691607801/the-tang-code-volume-ii',
+    },
+    {
+      year: 653, scope: '华夏大事', title: '唐廷颁行《五经正义》', regions: ['唐'], area: 'china', location: [108.95, 34.23],
+      detail: '孔颖达等人整理儒家经典的经文和注疏，经复核后由朝廷颁行。各地官学讲授五经、考生应明经科，从此有了共同遵循的经义解释。',
+      source: '全国哲学社会科学工作办公室 · 唐五代经学史', sourceUrl: 'https://www.nopss.gov.cn/n1/2024/0523/c373410-40242013.html',
+    },
+    {
+      year: 659, scope: '华夏大事', title: '唐廷颁行官修药书《新修本草》', regions: ['唐'], area: 'china', location: [108.94, 34.25],
+      detail: '编修者向各地征求药材实物和图样，把药名、形态和说明编在一起。朝廷颁行后，各地辨认药材有了可以互相核对的图文依据。',
+      source: '北京市中医药管理局 · 唐高宗颁布《新修本草》', sourceUrl: 'https://zyj.beijing.gov.cn/dwjlxxw/whcb/202205/t20220516_2711556.html',
     },
     {
       year: 670, title: '凯鲁万建城', regions: ['倭马亚哈里发国'], area: 'africa', location: [10.1, 35.68],
@@ -750,6 +1076,11 @@
       detail: '巨港附近的吉杜干武吉碑记述了统领率众出行。它以古马来语记录王权活动，使后人能从当地文字追索海峡贸易强国室利佛逝的早期历史。',
       dateNote: '塞迦纪年末位字迹有异读。旧释605年，对应公元683年。另释604年，对应公元682年。地图采用后一说。',
       source: '印度尼西亚斯里维加亚大学历史教育学刊 · 吉杜干武吉碑的纪年', sourceUrl: 'https://jc.ejournal.unsri.ac.id/index.php/criksetra/article/download/7/8#page=10',
+    },
+    {
+      year: 690, scope: '华夏大事', title: '武则天在洛阳称帝', regions: ['武周'], area: 'china', location: [112.47, 34.68],
+      detail: '武则天改国号为周，在洛阳以皇帝名义统治。她在掌权期间扩大制举取士、亲自考核贡士，使更多士人得以经由考试进入官僚体系。',
+      source: '陕西省地方志 · 武则天与科举', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/dqcs/201903/P020240924425873465361.pdf#page=99',
     },
     {
       year: 700, title: '蒂瓦纳库兴盛于的的喀喀湖流域', regions: [], area: 'andes', location: [-68.67, -16.55],
@@ -779,6 +1110,16 @@
       source: '英迪拉·甘地国立开放大学 · 南印度虔信传统', sourceUrl: 'https://www.egyankosh.ac.in/bitstream/123456789/22299/5/Unit-22.pdf#page=3',
     },
     {
+      year: 755, scope: '华夏大事', title: '安禄山从范阳起兵，安史之乱爆发', regions: ['唐', '安禄山部'], area: 'china', location: [116.34, 39.88],
+      detail: '范阳等地的边军南下，战火席卷两京和黄河流域。唐廷为平乱调动边军，新设和扩充节度使，战后藩镇掌握重兵的格局持续至唐末。',
+      source: '中国社会科学网 · 安史之乱与唐后期边防', sourceUrl: 'https://www.cssn.cn/lsx/lsx_zgs/202603/t20260331_5978878.shtml',
+    },
+    {
+      year: 758, scope: '华夏大事', title: '唐廷整顿榷盐，向产盐地派设监院', regions: ['唐'], area: 'china', location: [120.16, 33.38],
+      detail: '第五琦推行食盐专卖，两淮的海陵、盐城等地设置监院，盐户煮盐交官。经后续调整，食盐收入成为唐后期朝廷筹措军费的重要来源。',
+      source: '盐城市地方志 · 唐代两淮盐政', sourceUrl: 'https://szw.yancheng.gov.cn/art/2015/4/22/art_542_330070.html',
+    },
+    {
       year: 762, title: '巴格达建城', regions: ['阿拔斯王朝'], area: 'westasia', location: [44.36, 33.34],
       detail: '哈里发曼苏尔在底格里斯河畔营建“和平城”。这座新都把伊拉克变成阿拔斯王朝政治与文化生活的中心。',
       source: '大都会艺术博物馆 · 阿拔斯时期', sourceUrl: 'https://www.metmuseum.org/essays/the-art-of-the-abbasid-period-750-1258',
@@ -788,6 +1129,17 @@
       detail: '赤松德赞支持建立桑耶寺，使僧人能够在吐蕃本地受戒。来自南亚的僧团制度在高原落地，为后来藏传佛教的寺院教育奠定基础。',
       dateNote: '传统文献把寺院建成系于779年，不同史料对营建和落成时间的记述有出入。',
       source: '加州大学出版社 · 西藏佛教寺院的组织', sourceUrl: 'https://webfiles.ucpress.edu/oa/9780520969537_WEB.pdf#page=46',
+    },
+    {
+      year: 780, scope: '华夏大事', title: '唐廷推行两税法', regions: ['唐'], area: 'china', location: [108.94, 34.25],
+      detail: '唐德宗采纳杨炎的建议，按户产、田亩等核定税负，分夏秋两次征收。成年男子原来承担的租庸调失去主导地位，财产多少在国家征税时变得更重要。',
+      source: '上海财经大学《财经研究》· 两税法与税制变革', sourceUrl: 'https://qks.sufe.edu.cn/J/j00001/Article/Html/A160824000083',
+    },
+    {
+      year: 780, scope: '华夏大事', title: '陆羽在湖州撰修《茶经》', regions: ['唐'], area: 'china', location: [120.09, 30.88],
+      detail: '陆羽把各地种茶、采制、选水、煎饮的经验写成三卷书。从日常饮料到专门讨论的技艺，后人有了共同的词汇来品评茶、水与器具。',
+      dateNote: '《茶经》经过多年撰写和修订。地图取通常推定的约780年代表成书时期，初稿和早期传抄本更早。',
+      source: '天门市人民政府 · 《茶经》成书年月及地点', sourceUrl: 'https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1931972.shtml',
     },
     {
       year: 800, title: '查理曼在罗马加冕为皇帝', regions: ['教皇国'], area: 'europe', location: [12.454, 41.903],
@@ -807,6 +1159,11 @@
       source: '圣安德鲁斯大学数学史档案 · 花拉子米', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/',
     },
     {
+      year: 845, scope: '华夏大事', title: '唐武宗大规模裁撤佛寺', regions: ['唐'], area: 'china', location: [108.94, 34.25],
+      detail: '唐廷下令裁撤大批佛寺、没收寺产，并勒令众多僧尼还俗。土地和人口重新进入国家赋役体系。禁令虽在武宗死后放宽，许多寺院和藏经已遭毁损。',
+      source: '《西安市碑林区志》· 会昌五年的禁佛措施', sourceUrl: 'https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xas_16198/201405/P020240923623390886739.pdf#page=46',
+    },
+    {
       year: 850, title: '加纳王国进入跨撒哈拉贸易的文字记录', regions: ['迦纳帝国'], area: 'africa', location: [-7.96, 15.76],
       detail: '阿拉伯文献开始记述西非的“加纳”，这个名字既指统治者，也指其统治之地。商队联系萨赫勒与北非，使该地黄金贸易进入更广阔的网络。',
       dateNote: '有关加纳的阿拉伯文记述出现于九世纪，取约850年。其都城的确切位置仍有讨论，地图定位王国腹地。',
@@ -823,9 +1180,29 @@
       source: '牛津大学 · 868年刻印的《金刚经》', sourceUrl: 'https://www.cabinet.ox.ac.uk/worlds-earliest-dated-printed-book-868-0',
     },
     {
+      year: 881, scope: '华夏大事', title: '黄巢军攻入长安', regions: ['齐（黄巢）', '唐'], area: 'china', location: [108.95, 34.24],
+      detail: '广明元年十二月（公元881年1月），黄巢军进入长安，唐僖宗出奔。此后围绕两京的战乱重创世居当地的士族，李克用等将领则在平乱中壮大，左右了唐末的政局。',
+      source: '剑桥大学出版社 · 《晚唐的覆亡》年表', sourceUrl: 'https://assets.cambridge.org/97810096/49919/frontmatter/9781009649919_frontmatter.pdf#page=19',
+    },
+    {
       year: 900, title: '吕宋拉古纳铜版留下有纪年的法律文书', regions: [], area: 'eastasia', location: [121.42, 14.32],
       detail: '吕宋出土的铜版使用与古爪哇卡维文字相近的字形，依印度历法纪年。它显示当地社会已与东南亚岛屿的书写、法律和贸易传统相连。',
       source: '菲律宾国家博物馆 · 菲律宾与东南亚群岛的海上联系', sourceUrl: 'https://www.nationalmuseum.gov.ph/2022/09/20/the-9th-to-10th-century-archaeological-evidence-of-maritime-relations-between-the-philippines-and-the-islands-of-southeast-asia/',
+    },
+    {
+      year: 907, scope: '华夏大事', title: '朱温建后梁，中原进入五代时期', regions: ['后梁'], area: 'china', location: [114.35, 34.8],
+      detail: '朱温取代唐朝，在汴州一带建立后梁。河东、江淮、两浙和四川等地各有政权，中原政权与周围多国并立，北宋统一南方以前的政治格局由此展开。',
+      source: '山西大学云冈学文献平台 · 五代十国纪年', sourceUrl: 'https://ygx.sxu.edu.cn/portals/15wdsg',
+    },
+    {
+      year: 918, scope: '华夏大事', title: '契丹开始营建皇都', regions: ['契丹'], area: 'china', location: [119.4, 43.96],
+      detail: '耶律阿保机在今内蒙古巴林左旗营建皇都，后来称上京。这座都城在草原上集中了宫城、官署、市场和寺院，成为辽代统治北方的重要政治中心。',
+      source: '巴林左旗人民政府 · 辽上京城址的发现和研究', sourceUrl: 'https://www.blzq.gov.cn/zjzq/lswh/202002/t20200229_1915631.html',
+    },
+    {
+      year: 936, scope: '华夏大事', title: '石敬瑭以燕云十六州换取契丹支持', regions: ['后晋', '契丹'], area: 'china', location: [112.55, 37.86],
+      detail: '石敬瑭向契丹求援，答应让出幽州、云州等地，随后在太原建立后晋。契丹取得燕山南北和晋北的关隘、州城，幽州也发展为后来的辽南京。',
+      source: '北京市文物局 · 燕云十六州与北京城市地位', sourceUrl: 'https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869853/2020092815384151837.pdf#page=57',
     },
     {
       year: 938, title: '白藤江之战开启越南长期自主建国时期', regions: [], area: 'eastasia', location: [106.81, 20.95],
@@ -839,6 +1216,16 @@
       source: '《美国国家科学院院刊》· 亚洲作物与马达加斯加', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4914162/',
     },
     {
+      year: 953, scope: '华夏大事', title: '国子监完成九经雕版印本', regions: ['后周'], area: 'china', location: [114.35, 34.8],
+      detail: '从后唐开始的官刻工程历经多个政权，到后周完成。经书和注文得以按统一底本反复印行，官学和读书人不必再完全依赖一部部手抄本。',
+      source: '全国哲学社会科学工作办公室 · 唐五代经学史', sourceUrl: 'https://www.nopss.gov.cn/BIG5/n1/2024/0523/c373410-40242013.html',
+    },
+    {
+      year: 960, scope: '华夏大事', title: '赵匡胤在开封建立宋朝', regions: ['北宋'], area: 'china', location: [114.35, 34.8],
+      detail: '赵匡胤在陈桥兵变后取代后周。北宋随后把地方的精兵、财赋和官员任免权逐步收归朝廷，改变了唐末以来藩镇掌握军政大权的局面。',
+      source: '山西大学 · 云冈学文献历史纪年（宋）', sourceUrl: 'https://ygx.sxu.edu.cn/portals/16s',
+    },
+    {
       year: 970, title: '开罗动工兴建爱资哈尔清真寺', regions: ['法蒂玛王朝'], area: 'nile', location: [31.26, 30.05],
       detail: '法蒂玛王朝在新都开罗修建爱资哈尔清真寺。围绕清真寺展开的教学后来使它成为伊斯兰世界影响深远的学术机构。',
       source: '埃及旅游和文物部 · 历史开罗', sourceUrl: 'https://egymonuments.gov.eg/en/collections/historical-cairo/',
@@ -850,9 +1237,19 @@
       source: '剑桥大学出版社 · 基辅教会的历史渊源', sourceUrl: 'https://www.cambridge.org/core/services/aop-cambridge-core/content/view/53CD7BB0643EF8F815AFD0296D9B4B4C/S0956618X23000066a.pdf/div-class-title-all-roads-lead-to-new-rome-the-canonical-origins-and-status-of-the-orthodox-and-greek-catholic-churches-of-ukraine-div.pdf#page=15',
     },
     {
+      year: 1005, scope: '华夏大事', title: '宋辽订立澶渊之盟', regions: ['北宋', '辽'], area: 'china', location: [115.02, 35.7],
+      detail: '宋辽在澶州议和，约定各守疆界，宋每年交付银绢。缔盟时为景德元年十二月，合公元1005年1月。此后双方在北部边境维持了一个多世纪的相对和平。',
+      source: '《中国历史学刊》· 澶渊之盟与北宋边政', sourceUrl: 'https://www.cambridge.org/core/journals/journal-of-chinese-history/article/fragility-of-peace-song-chinas-northwestern-frontier-and-erosion-of-the-chanyuan-paradigm-in-the-mideleventh-century/AF2F19A32A23ED0F304C3DE814851A3F',
+    },
+    {
       year: 1008, title: '日本宫廷日记提到《源氏物语》', regions: ['平安时代日本'], area: 'eastasia', location: [135.77, 35.02],
       detail: '紫式部记下一位贵族以小说人物打趣自己的场面，说明《源氏物语》已在宫廷读者间流传。这部以假名书写的长篇叙事后来不断被改写和绘成画卷。',
       source: '大都会艺术博物馆 · 《源氏物语》的文学与绘画', sourceUrl: 'https://resources.metmuseum.org/resources/metpublications/pdf/The_Tale_of_Genji_A_Japanese_Classic_Illuminated.pdf#page=18',
+    },
+    {
+      year: 1012, scope: '华夏大事', title: '北宋从福建调占城稻种推广到江淮、两浙', regions: ['北宋'], area: 'china', location: [119.3, 26.08],
+      detail: '旱情影响稻田，朝廷从福建调取早熟、耐旱的占城稻种并分发种法。农户多了一种应对缺水的选择，南方稻作也有了更灵活的播收安排。',
+      source: '《水稻》期刊 · 早熟占城稻在宋代的传播', sourceUrl: 'https://link.springer.com/article/10.1007/s12284-011-9079-6',
     },
     {
       year: 1015, title: '伊本·海赛姆撰写《光学之书》', regions: ['法蒂玛王朝'], area: 'nile', location: [31.26, 30.05],
@@ -880,6 +1277,11 @@
       year: 1035, title: '朱罗王朝在新都建成湿婆大神庙', regions: ['朱罗帝国'], area: 'southasia', location: [79.45, 11.21],
       detail: '拉金德拉一世在新都营建石造大神庙。高耸的主塔、雕刻和持续的神庙礼仪，保存了南印度泰米尔寺院建筑及其王权赞助传统。',
       source: '联合国教科文组织 · 朱罗王朝的大神庙', sourceUrl: 'https://whc.unesco.org/en/list/250',
+    },
+    {
+      year: 1038, scope: '华夏大事', title: '元昊在兴庆府建立西夏', regions: ['西夏'], area: 'china', location: [106.28, 38.47],
+      detail: '元昊在兴庆府称帝。这个以党项人为核心的王朝长期控制宁夏及河西走廊，以西夏文书写律令和民间契约，与宋、辽及后来的金朝并立。',
+      source: '国家新闻出版署 · 《西夏通志》与西夏文献', sourceUrl: 'https://www.nppa.gov.cn/xxfb/dfgz/202508/t20250828_928122.html',
     },
     {
       year: 1044, title: '《武经总要》留下早期火药配方的文字记录', regions: ['北宋'], area: 'china', location: [114.31, 34.8],
@@ -910,6 +1312,21 @@
       source: '联合国教科文组织 · 查科文化', sourceUrl: 'https://whc.unesco.org/en/list/353/',
     },
     {
+      year: 1069, scope: '华夏大事', title: '王安石主持熙宁变法', regions: ['北宋'], area: 'china', location: [114.35, 34.8],
+      detail: '宋神宗任用王安石，朝廷设置制置三司条例司，开始推行青苗法等新法。此后农户借贷、差役负担以及官府参与市场的方式，都成为制度改革和朝廷争论的焦点。',
+      source: '中国社会科学院大学学报 · 熙宁新法与士大夫议论', sourceUrl: 'https://xbbjb.ucass.edu.cn/__local/0/42/07/E1C24AEDA95324B60AF5FC2E29C_7AE32F94_1346CA.pdf#page=2',
+    },
+    {
+      year: 1084, scope: '华夏大事', title: '司马光等编成《资治通鉴》', regions: ['北宋'], area: 'china', location: [112.47, 34.67],
+      detail: '司马光在洛阳主持编纂，将战国至五代的史事依年代贯通，把同时分见于不同史书的人事放在一起考察。此后研究古代政治兴衰，有了可按年对照的通史。',
+      source: '复旦大学 · 《资治通鉴》编修的历史背景', sourceUrl: 'https://gecc.fudan.edu.cn/zztj/Data/View/279',
+    },
+    {
+      year: 1087, scope: '华夏大事', title: '北宋在泉州设市舶司', regions: ['北宋'], area: 'china', location: [118.59, 24.91],
+      detail: '泉州城南设官查验商船、征收舶税，往来海商由此有了专门的管理机构。泉州后来成为宋元海贸枢纽，国家税收、闽南窑业与海外市场在此相连。',
+      source: '泉州市人民政府 · 市舶司遗址', sourceUrl: 'https://www.quanzhou.gov.cn/zfb/xxgk/ztxxgk/ggwhty/whssml/202305/t20230516_2880614.htm',
+    },
+    {
       year: 1088, title: '博洛尼亚的法学师生群体兴起', regions: ['神圣罗马帝国'], area: 'europe', location: [11.34, 44.49],
       detail: '学生汇集博洛尼亚学习罗马法，并逐步组成自主管理的团体。这种由师生共同组织教学与团体事务的形式成为欧洲大学的一种原型。',
       dateNote: '1088年是校方采用的象征性创始年，师生群体在较长时期内形成。',
@@ -933,10 +1350,30 @@
       source: '联合国教科文组织 · 卡霍基亚土墩遗址', sourceUrl: 'https://whc.unesco.org/en/list/198',
     },
     {
+      year: 1115, scope: '华夏大事', title: '完颜阿骨打建立金朝', regions: ['金'], area: 'china', location: [126.97, 45.48],
+      detail: '完颜阿骨打在按出虎水流域称帝。金朝依托猛安谋克组织女真军户，后来灭辽、攻入开封，将女真军户与中原州县纳入同一王朝的治理。',
+      source: '北京大学首都发展研究院 · 金朝建国与制度', sourceUrl: 'https://www.bjdi.pku.edu.cn/xwzx/byxw/65966sdfzyjy1226917.htm',
+    },
+    {
       year: 1125, from: 1101, to: 1150, title: '高棉王朝在吴哥营建吴哥窟', regions: ['高棉帝国'], area: 'eastasia', location: [103.87, 13.41],
       detail: '苏利耶跋摩二世营建供奉毗湿奴的巨型寺院，长廊浮雕把印度史诗和高棉王廷并列呈现。这座建筑后来又成为上座部佛教的礼拜场所。',
       dateNote: '主体营建于12世纪上半叶，以约1125年代表施工时期。',
       source: '柬埔寨吴哥古迹保护管理局 · 吴哥窟', sourceUrl: 'https://apsaraauthority.gov.kh/2021/06/14/angkor-wat/',
+    },
+    {
+      year: 1127, scope: '华夏大事', title: '靖康之变与南宋建立', regions: ['金', '南宋'], area: 'china', location: [114.35, 34.8],
+      detail: '金军从开封掳走宋徽宗、钦宗，赵构随后在应天府（今商丘）即位。宋廷和大批北方居民陆续南迁，江南成为南宋的政治中心，也承接了移民带来的技艺与文化。',
+      source: '国家民委 · 南宋都城与江南', sourceUrl: 'https://www.neac.gov.cn/seac/c103391/202301/1160353.shtml',
+    },
+    {
+      year: 1128, scope: '华夏大事', title: '杜充决黄河，河水南下入淮', regions: ['南宋'], area: 'china', location: [114.5, 35.55],
+      detail: '为阻挡金军南下，南宋东京留守杜充在滑州附近决堤。河水经泗水入淮，此后又历经数次改道。黄河带来的泥沙和水患长久改变了淮北、苏北的水系与农田。',
+      source: '山东省地方史志 · 黄河历次决溢', sourceUrl: 'https://shandong-chorography.org/database/a/section/21/article/12/',
+    },
+    {
+      year: 1141, scope: '华夏大事', title: '宋金议定绍兴和议', regions: ['南宋', '金'], area: 'china', location: [120.17, 30.21],
+      detail: '南宋与金在临安议定和约，次年履行册封等手续。东段以淮水中流为界，淮南诸州由此长期成为边地，朝廷在当地招徕移民、恢复耕作。',
+      source: '《暨南学报》· 许起山《江南与江北的互动》', sourceUrl: 'https://jnxb.jnu.edu.cn/skb/CN/Y2020/V42/I8/110',
     },
     {
       year: 1150, from: 1001, to: 1300, title: '蒲甘佛塔群见证上座部佛教在缅甸扎根', regions: ['蒲甘王国'], area: 'eastasia', location: [94.86, 21.17],
@@ -945,9 +1382,19 @@
       source: '联合国教科文组织 · 蒲甘', sourceUrl: 'https://whc.unesco.org/en/list/1588',
     },
     {
+      year: 1153, scope: '华夏大事', title: '金朝迁都燕京，改称中都', regions: ['金'], area: 'china', location: [116.34, 39.86],
+      detail: '海陵王完颜亮将朝廷从上京迁到燕京。今天的北京由辽代陪都成为统治北方诸地的王朝首都，大规模修建的城墙、宫城和街道改变了城市格局。',
+      source: '北京市文物局 · 金中都城墙考古成果', sourceUrl: 'https://www.beijing.gov.cn/renwen/sy/whkb/202101/t20210113_2218649.html',
+    },
+    {
       year: 1175, title: '《天文学大成》拉丁译本在托莱多传抄', regions: ['卡斯蒂利亚王国'], area: 'europe', location: [-4.02, 39.86],
       detail: '克雷莫纳的杰拉德在托莱多据阿拉伯文本翻译托勒密的著作。拉丁语学者因此能系统学习其中的行星模型和天文表。1175年见于抄录题记，翻译本身更早。',
       source: '巴伐利亚科学院 · 托勒密阿拉伯语与拉丁语文献项目', sourceUrl: 'https://ptolemaeus.badw.de/work/3',
+    },
+    {
+      year: 1180, scope: '华夏大事', title: '朱熹为白鹿洞书院订立学规', regions: ['南宋'], area: 'china', location: [116.05, 29.49],
+      detail: '朱熹为重建的白鹿洞书院制定学规，将读书问学与修身、处事、待人联系起来。后世书院反复刊刻、仿行这些条目，影响了科举课程之外的士人教育。',
+      source: '中央纪委国家监委网站 · 书院教育与《白鹿洞书院揭示》', sourceUrl: 'https://m.ccdi.gov.cn/content/d6/d7/132289.html',
     },
     {
       year: 1202, title: '斐波那契写成《计算之书》', regions: ['比萨共和国'], area: 'europe', location: [10.4, 43.72],
@@ -965,10 +1412,20 @@
       source: '英国议会 · 《大宪章》', sourceUrl: 'https://www.parliament.uk/magnacarta/',
     },
     {
+      year: 1234, scope: '华夏大事', title: '蒙古与南宋合兵攻破蔡州', regions: ['大蒙古国', '南宋'], area: 'china', location: [114.36, 33],
+      detail: '蒙古军和南宋军攻破金朝最后据守的蔡州，金朝覆亡。中原失去夹在两国之间的金政权，原先的盟友随后为了河南和长江上游等地长期交战。',
+      source: '河源市地方志办公室 · 南宋、蒙古与蔡州之战', sourceUrl: 'https://www.heyuan.gov.cn/bmjy/hysdfzbgs/tzgg/content/post_375002.html',
+    },
+    {
       year: 1235, title: '曼登宪章的口述传统', regions: [], area: 'africa', location: [-8.42, 11.94],
       detail: '据曼登人的口述传统，王国建立者与贤者在库鲁坎富加集会，以共同章程约定社会关系与和平。各代传承人通过口述和仪式保存这些规则。',
       dateNote: '联合国教科文组织将集会约定在十三世纪前期。1235年用作时代定位，口述传承无法确定颁布年。',
       source: '联合国教科文组织 · 曼登宪章', sourceUrl: 'https://ich.unesco.org/en/RL/manden-charter-proclaimed-in-kouroukan-fouga-00290',
+    },
+    {
+      year: 1247, scope: '华夏大事', title: '宋慈编成《洗冤集录》', regions: ['南宋'], area: 'china', location: [112.7, 27.4],
+      detail: '宋慈任湖南提点刑狱时，把勘查现场、区分伤痕和复验等办案经验编为一书，供地方官查对。后世司法机构多次重刻此书。地图定位宋慈当时任职的荆湖南路。',
+      source: '清华大学图书馆 · 馆藏《洗冤录》与宋慈', sourceUrl: 'https://lib.tsinghua.edu.cn/info/1056/8041.htm',
     },
     {
       year: 1248, from: 1237, to: 1248, title: '高丽僧俗重刻大藏经', regions: ['高丽'], area: 'eastasia', location: [128.1, 35.8],
@@ -983,10 +1440,41 @@
       source: '联合国教科文组织 · 拉利贝拉岩凿教堂', sourceUrl: 'https://whc.unesco.org/en/list/18',
     },
     {
+      year: 1264, scope: '华夏大事', title: '忽必烈设总制院', regions: ['大蒙古国'], area: 'china', location: [116.35, 39.88],
+      detail: '忽必烈设总制院，由国师八思巴领院事，管理佛教事务和藏地军政。该机构后来改称宣政院，成为元廷与藏地地方官员和宗教领袖之间的制度联系。',
+      source: '中国驻斯特拉斯堡总领事馆 · 西藏历史', sourceUrl: 'https://strasbourg.china-consulate.gov.cn/chn/ztlm/zgxz/200405/t20040521_4197357.htm',
+    },
+    {
+      year: 1274, scope: '华夏大事', title: '云南设行中书省', regions: ['元'], area: 'china', location: [100.16, 25.7],
+      detail: '赛典赤·赡思丁到大理主持云南行省政务，地方军政逐步由行省统筹，原大理国段氏首领也在新体制中任职。省治随后迁往滇池一带，改变了云南的行政重心。',
+      source: '陕师大历史文化学院 · 赛典赤入滇与云南建省', sourceUrl: 'https://lishiwenhua.snnu.edu.cn/__local/8/88/BC/8F21499041955869A284AC50C37_45721C81_8B197.pdf?e=.pdf#page=3',
+    },
+    {
       year: 1275, from: 1250, to: 1300, title: '东波利尼西亚航海者定居新西兰', regions: [], area: 'oceania', location: [173.5, -41],
       detail: '航海者跨越南太平洋，在新西兰开辟聚落。他们的后代在群岛上形成了毛利文化。',
       dateNote: '考古研究将最早定居放在1250—1300年之间。地图取中点1275年，视图定位新西兰群岛。',
       source: '新西兰百科全书 · 毛利人的到来与定居', sourceUrl: 'https://teara.govt.nz/en/history/page-1',
+    },
+    {
+      year: 1279, scope: '华夏大事', title: '崖山海战后南宋覆亡', regions: ['元'], area: 'china', location: [113.05, 22.25],
+      detail: '宋朝最后的海上行朝在广东崖山战败，元廷完成对南宋疆土的征服。自宋金长期南北对峙以来，中原和江南重新处于同一王朝的统治下。',
+      source: '全国哲学社会科学工作办公室 · 崖山海战与元朝统一', sourceUrl: 'https://www.nopss.gov.cn/n1/2019/0603/c219470-31116870.html',
+    },
+    {
+      year: 1281, scope: '华夏大事', title: '《授时历》开始施行', regions: ['元'], area: 'china', location: [116.42, 39.91],
+      detail: '郭守敬、王恂等依据各地天文观测重订历法，用于推算节气与朔日。明代《大统历》沿用并调整其推算方法，这套历算传统延续到明末。',
+      source: '中国科学院 · 郭守敬与《授时历》', sourceUrl: 'https://lssf01.cas.cn/lssf/xwhd/cmsm/201004/t20100420_4508659.html',
+    },
+    {
+      year: 1293, scope: '华夏大事', title: '通惠河通航，漕船可直达元大都', regions: ['元'], area: 'china', location: [116.39, 39.94],
+      detail: '郭守敬主持开通通惠河，使从江南北运的漕船可以从通州驶至大都积水潭，减少最后一程的陆路转运。这段河道成为供应北京粮食的重要通路。',
+      source: '北京市人民政府 · 玉河与通惠河考古', sourceUrl: 'https://www.beijing.gov.cn/renwen/zt/2021sdwhd/bjdyh/jcdy/zlzs/202110/t20211009_2508714.html',
+    },
+    {
+      year: 1296, from: 1295, to: 1297, scope: '华夏大事', title: '黄道婆在松江乌泥泾传授棉纺织技艺', regions: ['元'], area: 'china', location: [121.45, 31.11],
+      detail: '黄道婆从崖州来到乌泥泾，把棉纤维加工和织造方法教给当地妇女。家庭作坊织出的棉布销往外地，松江逐渐发展为全国重要的棉纺织中心。',
+      dateNote: '元人王逢记载黄道婆于元贞年间返回乌泥泾。取1295至1297年之间的1296年定位，传授与推广延续多年。',
+      source: '上海市民族和宗教事务局 · 黄道婆与棉纺织技艺', sourceUrl: 'https://mzzj.sh.gov.cn/2021xwzx_rdyw/20240417/f1da584a541a416eaf37112698877f51.html',
     },
     {
       year: 1300, title: '基尔瓦成为印度洋贸易枢纽', regions: [], area: 'africa', location: [39.52, -8.96],
@@ -998,6 +1486,11 @@
       year: 1313, title: '元朝把朱熹《四书》注释定为科举依据', regions: ['元'], area: 'china', location: [116.4, 39.91],
       detail: '元廷下诏恢复科举，考试以朱熹注释的《四书》为重要依据。围绕这些文本读书、讲学和作文的方式延续到明清，也影响了东亚儒学教育。',
       source: '牛津大学出版社 · 儒学与科举实践', sourceUrl: 'https://academic.oup.com/book/963/chapter-abstract/137827930?login=false',
+    },
+    {
+      year: 1323, scope: '华夏大事', title: '元廷颁行《大元通制》', regions: ['元'], area: 'china', location: [116.4, 39.93],
+      detail: '元廷把历年诏令、条格和已经裁断的案件整理颁行，供各地官署援引。具体判例可以经编纂成为通行规则，后来《至正条格》继续采用这套做法。',
+      source: '中国社会科学网 · 元代法律文化与明清法律', sourceUrl: 'https://www.cssn.cn/skgz/bwyc/202310/t20231016_5690507.shtml',
     },
     {
       year: 1324, title: '曼萨·穆萨朝觐途经开罗', regions: ['马里帝国', '马穆鲁克苏丹国'], area: 'africa', location: [31.26, 30.04],
@@ -1028,6 +1521,11 @@
       source: '美国国家公园管理局 · 卡瓜纳国家历史地标档案', sourceUrl: 'https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_NJ/93001619_NHL.pdf#page=59',
     },
     {
+      year: 1368, scope: '华夏大事', title: '朱元璋在应天府建立明朝', regions: ['明'], area: 'china', location: [118.82, 32.04],
+      detail: '朱元璋在应天府称帝，同年明军进入大都，元廷北撤。原来分据江南与中原的军政力量逐渐归入新王朝，南京成为明初制订律令、整顿军政的中心。',
+      source: '中国国家博物馆 · 古代中国明清展览', sourceUrl: 'https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail8.html',
+    },
+    {
       year: 1375, from: 1350, to: 1400, title: '汤加统治中心迁至拉帕哈', regions: ['汤加酋邦'], area: 'oceania', location: [-175.12, -21.18],
       detail: '统治者在拉帕哈修建巨石包砌的墓台。来自不同群岛的石制工具汇集于此，显出汤加通过航海维持的政治和交换关系。',
       dateNote: '研究将迁至拉帕哈的时间定在约1350至1400年，地图取约1375年。',
@@ -1037,6 +1535,21 @@
       year: 1377, title: '清州兴德寺用金属活字印《直指》', regions: ['高丽'], area: 'eastasia', location: [127.47, 36.65],
       detail: '高丽僧人把禅宗语录排成金属活字印本。现存下卷的刊记明确记载了印刷时间与寺名，使这项印书技术有了可以直接检查的实物。',
       source: '联合国教科文组织世界记忆名录 · 《直指》', sourceUrl: 'https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests?hub=915',
+    },
+    {
+      year: 1380, scope: '华夏大事', title: '明太祖废中书省与丞相', regions: ['明'], area: 'china', location: [118.82, 32.04],
+      detail: '朱元璋在胡惟庸案后撤销中书省，六部分掌政务，直接向皇帝负责。丞相统领百官的安排由此终止，后来明廷借助内阁处理越来越多的奏章。',
+      source: '故宫博物院 · 太祖治国', sourceUrl: 'https://www.dpm.org.cn/court/event/166625.html',
+    },
+    {
+      year: 1381, scope: '华夏大事', title: '明廷以里甲编造赋役黄册', regions: ['明'], area: 'china', location: [118.8, 32.08],
+      detail: '朝廷令各地依里甲编户，登记户口、田产与应负担的赋税差役，按制度每十年重造一次。户部收存的黄册把中央的征收与乡村每一户的登记联系起来。',
+      source: '故宫博物院 · 黄册制度', sourceUrl: 'https://www.dpm.org.cn/lemmas/241424.html',
+    },
+    {
+      year: 1397, scope: '华夏大事', title: '《大明律》定本颁行', regions: ['明'], area: 'china', location: [118.82, 32.04],
+      detail: '明廷经多次修订，颁行《大明律》定本。律文以名例总领，下分吏、户、礼、兵、刑、工六类，从户婚田土到官员治罪都有条文可循。清初修律沿用了许多规定。',
+      source: '华盛顿大学出版社 · 《大明律》定本', sourceUrl: 'https://uwapress.uw.edu/book/9780295993744/the-great-ming-code-da-ming-lu/',
     },
     {
       year: 1400, title: '马六甲港兴起', regions: [], area: 'eastasia', location: [102.25, 2.2],
@@ -1050,6 +1563,11 @@
       source: '上海交通大学董浩云航运博物馆 · 郑和远航', sourceUrl: 'https://maritimemuseum.sjtu.edu.cn/info/1021/1831.htm',
     },
     {
+      year: 1421, scope: '华夏大事', title: '明廷正式迁都北京', regions: ['明'], area: 'china', location: [116.4, 39.92],
+      detail: '朱棣把京师从南京迁到北京，南京以留都身份保留官署。此后决策中心靠近北方边防，江南的粮赋则主要沿运河北上供给京师。',
+      source: '故宫博物院 · 永乐皇帝与迁都', sourceUrl: 'https://www.dpm.org.cn/court/lineage/226257.html',
+    },
+    {
       year: 1437, title: '撒马尔罕天文台编成乌鲁伯星表', regions: ['帖木儿帝国'], area: 'centralasia', location: [66.99, 39.68],
       detail: '乌鲁伯与同事利用大型仪器测量天体位置，编成恒星和三角函数表。撒马尔罕的集体观测由此成为可供后人校核和运算的天文资料。',
       source: '圣安德鲁斯大学数学史档案 · 乌鲁伯与星表', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Chronology/7/',
@@ -1058,6 +1576,11 @@
       year: 1446, title: '朝鲜颁布《训民正音》', regions: ['朝鲜'], area: 'eastasia', location: [126.98, 37.58],
       detail: '世宗颁布《训民正音》，说明新字母的用法。人们有了一套直接记录朝鲜语语音的文字。',
       source: '联合国教科文组织 · 《训民正音》手稿', sourceUrl: 'https://www.unesco.org/en/memory-world/hunminjeongum-manuscript',
+    },
+    {
+      year: 1449, scope: '华夏大事', title: '土木之变后明廷守住北京', regions: ['明', '四卫拉特'], area: 'china', location: [115.53, 40.37],
+      detail: '明英宗在土木堡遭瓦剌俘获。朝廷留守北京，拥立景帝，由于谦组织京城防守，保住以北京为中枢的格局。京营随后重整，北部边防成为长期要务。',
+      source: '故宫博物院 · 景泰皇帝与土木之变', sourceUrl: 'https://www.dpm.org.cn/court/lineage/226260.html',
     },
     {
       year: 1450, title: '奇穆都城昌昌达到鼎盛', regions: ['奇穆王国'], area: 'andes', location: [-79.08, -8.11],
@@ -1136,6 +1659,11 @@
       source: '查尔斯顿学院 · 查理五世与跨大西洋奴隶贸易', sourceUrl: 'https://ldhi.library.cofc.edu/exhibits/show/african_laborers_for_a_new_emp/emperor_charles_v',
     },
     {
+      year: 1518, scope: '华夏大事', title: '王阳明门人初刻《传习录》', regions: ['明'], area: 'china', location: [114.94, 25.86],
+      detail: '薛侃在赣州把徐爱、陆澄和自己记录的师生问答合刻成书。围绕知与行的讲论从书院传向更多读者，后来不断增补的《传习录》成为理解阳明心学的主要著作。',
+      source: '贵州大学 · 《传习录》的版本与初刻', sourceUrl: 'https://acc.gzu.edu.cn/2018/0408/c5648a94128/page.htm',
+    },
+    {
       year: 1520, title: '天花在墨西哥谷地流行', regions: ['阿兹特克三城同盟'], area: 'northamerica', location: [-99.13, 19.43],
       detail: '跨大西洋接触把天花带到中部美洲。特诺奇蒂特兰及周围城镇大批居民病亡，幸存者留下了亲人相继倒下、无人照料病患的叙述。',
       source: '弗吉尼亚理工大学历史资料库 · 墨西加人的天花见证', sourceUrl: 'https://dhr.history.vt.edu/modules/us/mod01_pop/evidence_detail_08.html',
@@ -1176,6 +1704,12 @@
       source: '联合国教科文组织世界记忆项目 · 波托西王室税库档案', sourceUrl: 'https://media.unesco.org/sites/default/files/webform/mtd001/bolivia_ralp.pdf',
     },
     {
+      year: 1545, from: 1522, to: 1566, scope: '华夏大事', title: '魏良辅等人在江南革新昆山腔', regions: ['明'], area: 'china', location: [121.13, 31.45],
+      detail: '魏良辅等人吸收南北不同唱腔，逐步形成细腻悠长的水磨调。后来梁辰鱼以昆腔演《浣纱记》，这种唱法从清唱走上舞台，影响了京剧等剧种的表演。',
+      dateNote: '唱腔革新通常定在明嘉靖年间（1522至1566年），地图取约1545年代表这一时期，定位魏良辅活动的太仓一带。',
+      source: '中国非物质文化遗产网 · 昆曲', sourceUrl: 'https://www.ihchina.cn/project_details/13136.html',
+    },
+    {
       year: 1555, from: 1540, to: 1570, title: '贝宁王宫的黄铜浮雕记录海外贸易', regions: [], area: 'africa', location: [5.62, 6.34],
       detail: '埃多人铸造行会把葡萄牙商人和用作货币的铜环铸在饰板上，悬挂在贝宁王宫的木柱间。宫廷艺术从非洲人的视角保存了大西洋贸易的早期图像。',
       dateNote: '大都会艺术博物馆将这件饰板约定在1540至1570年，地图取约1555年。',
@@ -1197,14 +1731,36 @@
       source: '澳大利亚国立大学出版社 · 跨太平洋返航', sourceUrl: 'https://press-files.anu.edu.au/downloads/press/p66561/mobile/ch04s07.html',
     },
     {
+      year: 1567, scope: '华夏大事', title: '隆庆初年福建漳州放宽民间海贸', regions: ['明'], area: 'china', location: [117.87, 24.43],
+      detail: '福建官府准许商人领照前往获准的东西洋港口贸易。沿海商人由此获得合法出海的航路，漳州月港后来成为福建与东南亚贸易的重要港口。',
+      dateNote: '张燮《东西洋考》记作“隆庆初”。地图取隆庆元年（1567年）为代表年，定位后来兴盛的月港。最初在哪里办理通商，史家仍有不同考证。',
+      source: '厦门大学民间历史文献研究中心 · 陈春声《海澄与澄海》', sourceUrl: 'https://crlhd.xmu.edu.cn/info/1037/76202.htm',
+    },
+    {
       year: 1569, title: '墨卡托出版等角圆柱投影世界地图', regions: ['神圣罗马帝国诸小邦'], area: 'europe', location: [6.76, 51.43],
       detail: '墨卡托在杜伊斯堡制作世界地图，让保持固定罗盘航向的航线可以画成直线。这种投影随后广泛用于航海制图。',
       source: '杜伊斯堡城市博物馆 · 制图师墨卡托', sourceUrl: 'https://www.stadtmuseum-duisburg.de/schatzkammer/mercator/',
     },
     {
+      year: 1581, scope: '华夏大事', title: '一条鞭法在明代各地推开', regions: ['明'], area: 'china', location: [113.26, 23.13],
+      detail: '地方官逐步合并田赋和差役，把许多原须亲身服役或实物交纳的负担折为银两，使农户的赋役日益与白银市场相连。广东是较早试行的地区之一。',
+      dateNote: '万历九年（1581）是叙述一条鞭法推广常用的代表年。各地从嘉靖年间起陆续试行，实行时间、折银范围和摊派办法均有差别。',
+      source: '厦门大学民间历史文献研究中心 · 一条鞭法的地方实践', sourceUrl: 'https://crlhd.xmu.edu.cn/info/1006/54812.htm',
+    },
+    {
       year: 1582, title: '格里高利历开始施行', regions: ['教皇国'], area: 'europe', location: [12.68, 41.82],
       detail: '教皇格里高利十三世颁行新历，调整世纪年的置闰规则。首批采用的地区在10月4日之后直接进入10月15日，此后数百年各地陆续改历。',
       source: '比利时皇家天文台 · 格里高利历', sourceUrl: 'https://robinfo.oma.be/en/astro-info/calendar/the-gregorian-calendar/',
+    },
+    {
+      year: 1592, scope: '华夏大事', title: '金陵世德堂刊行百回本《西游记》', regions: ['明'], area: 'china', location: [118.79, 32.04],
+      detail: '南京书坊把长期在说唱与戏台上流传的取经故事刊成百回小说。这一早期完整刊本保存了孙悟空等人物的成套故事，此后的重刻、评点和改编以之为重要依据。',
+      source: '中国国家博物馆 · 《西游记》版本与图像', sourceUrl: 'https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_36519.shtml',
+    },
+    {
+      year: 1594, scope: '华夏大事', title: '福建推广甘薯以备荒', regions: ['明'], area: 'china', location: [119.3, 26.08],
+      detail: '继陈振龙从吕宋引种之后，福建巡抚金学曾提倡种植甘薯以应对饥荒。甘薯适应山地和瘠地，此后在多地成为农户的重要补充粮食。',
+      source: '中国科学院自然科学史研究所 · 明清时期的农业', sourceUrl: 'https://www.ihns.ac.cn/agri-his/history/zgns/dds/202607/t20260715_8248206.html',
     },
     {
       year: 1596, title: '《本草纲目》金陵初刻本问世', regions: ['明'], area: 'china', location: [118.79, 32.06],
@@ -1251,6 +1807,11 @@
       detail: '安第斯作者瓜曼·波马以西班牙语、克丘亚语和近四百幅插图记下印加社会与西班牙征服，并向国王陈述殖民统治下的劳役和苦难。',
       dateNote: '研究通常把完成时间放在约1615年，藏馆推测手稿于次年从利马寄出。地图定位利马。',
       source: '丹麦皇家图书馆 · 瓜曼·波马手稿', sourceUrl: 'https://www.kb.dk/en/find-materials/collections/manuscript-collection/chronicle-guaman-poma',
+    },
+    {
+      year: 1616, scope: '华夏大事', title: '努尔哈赤在赫图阿拉建立后金', regions: ['后金'], area: 'china', location: [124.83, 41.71],
+      detail: '努尔哈赤在赫图阿拉称汗，以刚编成的八旗组织军队、户口与生产。这个以建州女真为核心的政权继续扩张，后来发展为清朝，八旗也随之成为清代的重要制度。',
+      source: '国家民委 · 满族历史沿革', sourceUrl: 'https://www.neac.gov.cn/seac/ztzl/manz/lsyg.shtml',
     },
     {
       year: 1618, title: '布拉格掷出窗外事件引爆三十年战争', regions: ['哈布斯堡君主国'], area: 'europe', location: [14.4, 50.09],

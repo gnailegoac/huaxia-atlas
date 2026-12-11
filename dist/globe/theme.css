@@ -182,7 +182,7 @@ dialog input::placeholder {color:#abb5a6;}
   color:#f2e3c4;background:var(--button-surface);border-color:#566454;border-bottom-color:#263427;box-shadow:var(--button-shadow);
 }
 #timeGroups button:hover {color:var(--accent);}
-#timeGroups.eventAreas {grid-template-columns:repeat(6,minmax(0,1fr));}
+#timeGroups.eventAreas {grid-template-columns:repeat(6,minmax(0,1fr)) minmax(4.5em,1.4fr);}
 #timeList {min-height:0;overflow:auto;overscroll-behavior:contain;}
 .milestoneRow {
   width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 15px;

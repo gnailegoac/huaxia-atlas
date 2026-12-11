@@ -193,7 +193,7 @@ function commitYear(y){
   yearDial.setYear(y);
   yearControl.setAttribute('aria-valuenow',String(y));
   const events=civilization.atYear(y);
-  yearControl.setAttribute('aria-valuetext',[exactYear(y),...events.map(event=>(event.dateNote?'约年纪事，':'文明纪事，')+event.title)].join('。'));
+  yearControl.setAttribute('aria-valuetext',[exactYear(y),...events.map(event=>(event.scope||'文明纪事')+'，'+(event.dateNote?'约年，':'')+event.title)].join('。'));
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
   globe.setFrame(frame);
@@ -230,7 +230,7 @@ function renderYearList(group){
   const eventsView=milestones===civilization.all;
   const visible=milestones.filter(item=>{
     if(!eventsView)return item.group===group;
-    return group==='全部' || eventAreas[group].includes(item.area);
+    return group==='全部' || group===item.scope || eventAreas[group]?.includes(item.area);
   });
   for(const milestone of visible){
     const row=btn();
@@ -248,7 +248,8 @@ function renderYearList(group){
     if(dateLabel.endsWith('万') || dateLabel.length>4)number.className='longYear';
     const copy=addLine(row,'span','');
     copy.className='milestoneCopy';
-    addLine(copy,'strong',milestone.title);
+    const heading=addLine(copy,'strong',milestone.title);
+    if(milestone.scope)addLine(heading,'span',milestone.scope).className='eventScope';
     addLine(copy,'span',milestone.detail);
     if(milestone.dateNote)addLine(copy,'small',milestone.dateNote);
     const arrow=addLine(row,'span','›');
@@ -274,7 +275,7 @@ function timeGroups(scope){
   const groups=$('timeGroups');
   groups.replaceChildren();
   groups.classList.toggle('eventAreas',scope==='events');
-  const names=scope==='events'?['全部',...Object.keys(eventAreas)]:new Set(milestones.map(item=>item.group));
+  const names=scope==='events'?['全部',...Object.keys(eventAreas),'华夏大事']:new Set(milestones.map(item=>item.group));
   for(const group of names){
     const button=btn();
     button.type='button';button.textContent=group;button.dataset.group=group;
@@ -457,7 +458,7 @@ function about(){
   if(events.length){
     addLine(el,'h3','文明纪事');
     for(const event of events){
-      const line=addLine(el,'p',event.title+'。'+event.detail+(event.dateNote?' '+event.dateNote:'')+' ');
+      const line=addLine(el,'p',(event.scope?'【'+event.scope+'】':'')+event.title+'。'+event.detail+(event.dateNote?' '+event.dateNote:'')+' ');
       line.append(dataSource(event.sourceUrl,event.source));
     }
   }

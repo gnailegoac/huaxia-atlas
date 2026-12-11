@@ -82,3 +82,27 @@ test('independent works in 1543 keep their own sources and contemporary territor
   assert.notEqual(astronomy.sourceUrl, anatomy.sourceUrl);
   assert.notDeepEqual(astronomy.location, anatomy.location);
 });
+
+test('Chinese-history additions keep their scope and dating on each individual event', () => {
+  const classics = atYear(653).find(event => event.title.includes('五经正义'));
+  const code = atYear(653).find(event => event.title.includes('永徽律疏'));
+  assert.equal(classics.scope, '华夏大事');
+  assert.equal(code.scope, undefined);
+  assert.deepEqual(classics.regions, ['唐']);
+  assert.deepEqual(code.regions, ['唐']);
+
+  const tea = atYear(780).find(event => event.title.includes('茶经'));
+  const tax = atYear(780).find(event => event.title.includes('两税法'));
+  assert.equal(tea.scope, tax.scope);
+  assert.equal(tax.scope, '华夏大事');
+  assert.ok(tea.dateNote);
+  assert.equal(tax.dateNote, undefined);
+});
+
+test('same-year Chinese and overseas events retain separate territories', () => {
+  const opera = atYear(1545).find(event => event.scope === '华夏大事');
+  const silver = atYear(1545).find(event => event.title.includes('波托西'));
+  assert.deepEqual(opera.regions, ['明']);
+  assert.deepEqual(silver.regions, ['西班牙帝国']);
+  assert.deepEqual(atYear(-209).find(event => event.title.includes('大泽乡')).regions, ['秦', '楚']);
+});
