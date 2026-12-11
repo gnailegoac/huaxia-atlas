@@ -1,8 +1,8 @@
 // The online build embeds this loader in the head. Offline uses the same
-// application modules with all geometry and elevations already present.
+// application modules with all geometry already present.
 (() => {
   'use strict';
-  const {app,elevation,ranges}=window.ATLAS_ASSETS;
+  const {app,ranges}=window.ATLAS_ASSETS;
   const params=new URLSearchParams(location.search);
   const raw=params.get('year')||'';
   const year=/^-?\d+$/.test(raw) && +raw!==0 && +raw>=-1700000 && +raw<=1644 ? +raw : 250;
@@ -37,7 +37,6 @@
     year,
     hasYear:y=>filesFor(y).every(file=>complete.has(file)),
     loadYear:y=>Promise.all(filesFor(y).map(load)),
-    loadElevation:()=>load(elevation),
     start() {
       const $=id=>document.getElementById(id);
       const controls=[document.querySelector('.rail'),document.querySelector('.mast nav'),document.querySelector('.sceneFooter'),document.querySelector('.discover')];

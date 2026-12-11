@@ -45,44 +45,6 @@ function positionHit(){
   el.style.left=Math.max(margin,Math.min(s.clientWidth-el.offsetWidth-margin,x))+'px';
   el.style.top=Math.max(margin,Math.min(s.clientHeight-el.offsetHeight-margin,y))+'px';
 }
-let elevationRequest, elevationIncomplete=false;
-async function showElevation(selection){
-  if(picked!==selection)return;
-  const out=$('heightReadout');
-  out.replaceChildren();out.hidden=true;
-  if(!selection.anchor){positionHit();return;}
-  out.setAttribute('aria-live','polite');
-  try{
-    if(window.ATLAS_ONLINE?.loadElevation && (!window.globeElevation||elevationIncomplete)){
-      out.hidden=false;out.textContent='正在读取海拔…';positionHit();
-      if(!elevationRequest){
-        // A failed second file can leave just the regional sampler installed.
-        elevationIncomplete=true;
-        elevationRequest=window.ATLAS_ONLINE.loadElevation().then(()=>{
-          if(typeof window.globeElevation!=='function')throw Error('Elevation sampler unavailable');
-          elevationIncomplete=false;
-        }).finally(()=>{elevationRequest=null;});
-      }
-      await elevationRequest;
-      if(picked!==selection)return;
-    }
-    const sample=window.globeElevation?.(...selection.anchor);
-    out.replaceChildren();out.hidden=!sample;
-    if(sample){
-      addLine(out,'span','地形高程约 '+(Math.round(sample.elevation/10)*10).toLocaleString('zh-CN')+' 米');
-      if(Number.isFinite(sample.relief))addLine(out,'span','周边约 11 公里高差 '+(Math.round(sample.relief/10)*10).toLocaleString('zh-CN')+' 米');
-      else if(sample.resolutionMinutes)addLine(out,'span','取自最近的 '+sample.resolutionMinutes+' 角分高程格点');
-    }
-  }catch{
-    if(picked!==selection)return;
-    out.hidden=false;out.textContent='海拔数据未能载入。';
-    const retry=addLine(out,'button','重试海拔');
-    retry.type='button';
-    retry.style.cssText='position:static;display:inline-block;width:auto;height:auto;min-height:26px;color:var(--accent);text-decoration:underline;text-underline-offset:3px';
-    retry.onclick=()=>showElevation(selection);
-  }
-  positionHit();
-}
 function showPick(p){
   if(regionPanel.selected && p?.type!=='region' && p?.region!==regionPanel.selected)regionPanel.clearSelection();
   if(!p){hideHit();return;}
@@ -111,12 +73,7 @@ function showPick(p){
   $('hitSecondary').textContent=description;
   const anchor=anchored?[lon,lat]:null;
   picked={x:p.x,y:p.y,anchor};
-  if(kind==='place'){
-    const readout=$('heightReadout');
-    readout.replaceChildren();
-    readout.hidden=true;
-    positionHit();
-  }else showElevation(picked);
+  positionHit();
 }
 const textureMessages={
   base:'地球底图未能载入。', slow:'地形下载较慢，可继续等待或重试。',
@@ -447,13 +404,11 @@ $('searchOpen').onclick=openSearch;$('searchInput').oninput=placeList;
 function about(){
   const el=$('sources');el.replaceChildren();addLine(el,'h3','自然地理');
   addLine(el,'p','地球底色按海拔分层，地形阴影表现山脊与谷地。河道和地貌名采用现代资料，黄河下游等河段历代曾多次改道。');
-  addLine(el,'p','点选地表可查现代高程。全球取 ETOPO1 抽样网格，中国及周边使用更密的 ETOPO 2022 网格，并显示约 11 公里见方的周边高差。');
   const links=addLine(el,'p','');
   for(const [label,url] of [
     ['Natural Earth 地形','https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/'],
     ['Natural Earth 水系',window.GLOBE_HYDRO_SOURCES.rivers],
     ['Natural Earth 地貌',window.GLOBE_HYDRO_SOURCES.terrain],
-    ['NOAA 全球 ETOPO1','https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.html'],
     ['NOAA ETOPO 2022','https://www.ncei.noaa.gov/products/etopo-global-relief-model'],
   ])links.append(dataSource(url,label));
   addLine(el,'h3','世界 · '+exactYear(frame.year));

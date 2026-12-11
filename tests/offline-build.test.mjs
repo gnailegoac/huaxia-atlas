@@ -13,6 +13,7 @@ test('the standalone atlas contains its deployment scripts, textures, font and l
   assert.doesNotMatch(html, /<link\b[^>]*\brel="(?:stylesheet|preload)"/i);
   assert.doesNotMatch(html, /["']\.\/assets\/geo\/globe\/[^"']+\.webp["']/);
   assert.ok(html.includes('data:font/woff2;base64,'));
+  assert.ok(!html.includes('window.globeElevation'), 'standalone map omits popup elevation grids');
   for (const name of ['earth-preview.webp', 'earth.webp', 'earth-asia.webp']) {
     const texture = readFileSync(new URL('../dist/assets/geo/globe/' + name, import.meta.url));
     assert.ok(html.includes('data:image/webp;base64,' + texture.toString('base64')), name);

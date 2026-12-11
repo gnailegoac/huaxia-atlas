@@ -6,7 +6,7 @@
 
 [公元 250 年的地中海](https://gnailegoac.github.io/yushi-atlas/?year=250&view=europe) · [1500 年的美洲](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=northamerica) · [1500 年的太平洋](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=oceania) · [1644 年的中华地区](https://gnailegoac.github.io/yushi-atlas/?year=1644&view=china)
 
-基础地形随首页加载，可先旋转地球。地图按所选年份下载对应的疆域，同一时段的数据可重复使用。高清地形随后在后台加载，首次点选地表时才下载高程网格。「制图说明」中的「下载离线地图」可保存完整的 HTML 文件，断网也能切换年份、点选疆域及查询海拔。
+基础地形随首页加载，可先旋转地球。地图按所选年份下载对应的疆域，同一时段的数据可重复使用。高清地形随后在后台加载。「制图说明」中的「下载离线地图」可保存完整的 HTML 文件，断网也能切换年份、查看疆域和地名。
 
 ## 怎样读图
 
@@ -16,7 +16,7 @@
 - 点选地图上的国名、疆域内部或「本年疆域」中的轮廓，可以查看当年的都城、王廷或治所。开启「当时地名」时，地图会突出相应城址。逐年拨动可对照迁都前后的位置。资料卡会注明巡行王廷、城址争议或尚未收录的年份，「资料依据」列有出处。
 - 例如从公元 262 年切到 263 年可看蜀汉灭亡前后的控制区。代表性政权范围按各图源的有效期取用，资料没有记录边线变化的年份可以相同。归属有争议或缺少当年疆界的地点保留说明或留白，史前遗址使用现代考古名称和约略年代。
 - 拖动地球旋转，滚轮或双指缩放。点击球面上的古地名可查看对应今址，也可以在「查找地名与政权」输入古名、今名或不同拼写定位，或查找本年的政权。跨年的地名搜索结果会标出可查看的年份。
-- 选择「黄河中游」，沿渭河看关中平原，再向南看秦岭。点选地表可读取近似海拔。中国及周边另有较密网格的高程及局部高差。「历史疆域」「当时地名」「主要河流」「地貌名称」可分别开关。
+- 选择「黄河中游」，沿渭河看关中平原，再向南看秦岭。「历史疆域」「当时地名」「主要河流」「地貌名称」可分别开关。
 
 全球疆域图层最早追溯至约公元前 3400 年，更早的日期可查看有年代依据的考古遗址。同一政权的相邻年份可以共用一幅分期图。城内归属有记载、城外战线难以重建时，保留地点并将存在争议的区域留白。地形、河道与湖岸采用现代自然地理资料，黄河下游等河段的历史位置与图中所示可能不同。
 
@@ -35,12 +35,11 @@
 
 - 全球政权分期使用 Seshat 的 Cliopatria，并对接中华专题图。世界各地的可考年份与制图精度不同。早期时段及部分美洲、非洲和大洋洲地区以遗址、聚落或政权核心为主；岛屿上的王廷不能确定其跨海影响力的边界。每个政权可展开「资料依据」查看图源的适用年段。[Cliopatria 数据与授权](https://github.com/Seshat-Global-History-Databank/cliopatria) · [数据论文](https://doi.org/10.1038/s41597-025-04516-9)
 - 古典世界部分地名来自 Pleiades，按名称记载的日期筛选。欧洲古城依当时的名称译写为中文，也可用原文拼写搜索；点选城址可查看今址。其他地区依据考古资料、遗产档案与地区史料补录，遗址使用现代考古名称并标明类型。[Pleiades](https://pleiades.stoa.org/) · [署名与修改说明](dist/assets/licenses/Pleiades-attribution.txt) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- 全球地表读数取 NOAA ETOPO1 冰面模型的 30 角分抽样，包含海底深度。世界河流、湖泊与地貌采用 Natural Earth 公有领域资料。[NOAA ETOPO1 数据](https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.html) · [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
 
 - 历代都城、行在和地名分别按有据可查的年份收录。明代府城另据《明史·地理志》核对，地图以城址标注府名，点开可查看今址。例如今宁波在 1381 年由明州府改名宁波府。[《明史》卷四十四](https://www.hanyuguoxue.com/book/mingshi/44)
 - 中华分图的部分疆域取自 Seshat Global History Databank 的 Cliopatria 数据集，经过筛选、边界简化与名称汉化，使用 CC BY 4.0 许可。[Cliopatria 数据集](https://github.com/Seshat-Global-History-Databank/cliopatria) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 战国、秦汉、两晋及南北朝至明末的分期疆域使用 DeanChensj《江山时序》的政权几何。上游基于 aourednik/historical-basemaps 并参考历史文献重绘，本项目提取政权层，按年份和政权名校核，派生数据沿用 GPL-3.0。[江山时序及各图层许可](https://github.com/DeanChensj/jiangshan-map) · [historical-basemaps](https://github.com/aourednik/historical-basemaps) · [随附许可全文](dist/assets/licenses/Jiangshan-GPL-3.0.txt)
 - 汉末及三国交替的局部控制区据 MC Production《兵国志》整理，涉及分区合并、海岸裁切及年末归属校核，派生数据使用 CC BY-SA 4.0。图中仅覆盖有依据的分区。原书及维基文库转录出处见上游开放资料。[专题地图](https://swordandstate.com/zh-hans/three-kingdoms/history-atlas/) · [原始数据与出处](https://swordandstate.com/history-open/atlas.json) · [授权说明](https://swordandstate.com/history-open/LICENSE.txt)
 - 公元前 260 年的七国疆域据 Philg88 的战国形势图配准、矢量化与简化，改编图层沿用 CC BY-SA 3.0 许可。[Philg88 原图](https://commons.wikimedia.org/wiki/File:EN-WarringStatesAll260BCE.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-- 高程数据来自 NOAA NCEI 的 ETOPO 2022。中国及周边的地表读数取最近的 5 角分采样点，四舍五入到十米。周边高差为采样点附近最高与最低地形之差。[ETOPO 2022 全球地形模型](https://doi.org/10.25921/fd45-gt74)
+- 地形底图采用 NOAA NCEI 的 ETOPO 2022 数据制作分层设色和坡向阴影。[ETOPO 2022 全球地形模型](https://doi.org/10.25921/fd45-gt74)
 - 地形设色、阴影、河流与湖岸采用 Natural Earth 的公有领域数据。[分层设色与阴影](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/) · [河流](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) · [使用条款](https://www.naturalearthdata.com/about/terms-of-use/)

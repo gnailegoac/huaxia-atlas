@@ -138,7 +138,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible,.regionEvidence su
 }
 #timeOpen.year-dial:focus-visible {outline-color:var(--accent);}
 #hit {border-radius:9px;border-color:#697564;}
-#hit small,#heightReadout {color:#d1bf94;}
+#hit small {color:#d1bf94;}
 #hit strong {font-family:var(--display-face);color:#f2ebd7;}
 #hitSecondary {color:var(--type);}
 dialog {border-radius:14px;border-right-color:#49554a;padding:24px 26px;box-shadow:var(--case-shadow),0 26px 90px #050c0a96;}

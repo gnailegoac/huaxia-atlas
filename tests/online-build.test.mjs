@@ -26,8 +26,8 @@ test('a cold link preloads only the app and its date, with terrain and renderer 
     const files=manifest.ranges.find(([from,to])=>from<=year && year<=to)?.[2]||[];
     assert.deepEqual(requests,[manifest.app,...files]);
     assert.equal(window.ATLAS_ONLINE.hasYear(year),year===-1700000);
-    assert.ok(!requests.includes(manifest.elevation));
-    assert.match(readAsset(manifest.elevation).toString(),/window\.globeElevation/);
+    assert.ok(!Object.hasOwn(manifest, 'elevation'));
+    assert.ok(!readAsset(manifest.app).includes('window.globeElevation'));
     // A return to multi-megabyte first opens is a regression even if the
     // annual lookups and static-site build still pass their functional tests.
     const bytes=gzipSync(html).length+requests.reduce((n,file)=>n+gzipSync(readAsset(file)).length,0);
