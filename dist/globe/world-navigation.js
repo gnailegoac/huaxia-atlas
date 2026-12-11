@@ -112,7 +112,9 @@
   function showsPlace(place,levels,zoom,radius,overview,active=false) {
     if (/战场|事件地点/.test(place.kind||'')) return false;
     if (active) return true;
-    if (zoom<(place.minZoom||0) || (overview&&!isSeat(place)&&!place.major)) return false;
+    if (zoom<(place.minZoom||0)) return false;
+    // All overview labels are anchors and therefore have no spacing threshold.
+    if (overview) return isSeat(place)||!!place.major;
     const level=levels.get(place);
     if (!level) return true;
     return level.detail ? zoom>=4.8 && level.spacing*radius>=145 : level.spacing*radius>=115;

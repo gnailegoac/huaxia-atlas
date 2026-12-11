@@ -18,7 +18,7 @@ export function buildOnline(outputDir) {
   if (path.resolve(outputDir)===path.resolve(dist)) throw Error('Choose an output directory separate from the source dist.');
   const dir=path.join(outputDir,'boot');
   mkdirSync(dir,{recursive:true});
-  const manifest=buildBoundaryBuckets(dir);
+  const manifest=buildBoundaryBuckets(dir,{externalRanges:true});
   let html=read('index.html');
   const app=[], renderer=[], channels=[], places=[];
   let indexed=false;

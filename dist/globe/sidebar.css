@@ -185,7 +185,6 @@
 @media(max-width:760px) and (orientation:portrait) and (min-height:680px) {
   main:has(.regionPanel.openCompact) .space {bottom:calc(var(--map-bottom) + var(--sheet-height, 210px));}
 }
-#timeOpen.year-dial {touch-action:pan-x pinch-zoom;}
 @media(orientation:landscape) and (max-height:510px), (orientation:landscape) and (max-width:760px) {
   :root{--edge:10px;--rail:clamp(180px,28vw,240px);}
   .rail{display:flex;inset:var(--map-top) auto var(--map-bottom) var(--map-left);width:var(--rail);pointer-events:auto;}

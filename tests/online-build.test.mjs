@@ -17,12 +17,18 @@ test('cold links request channel data only for enabled channels or after first u
   assert.match(html,/window\.createAtlasGlobe=createAtlasGlobe/);
   const head=html.match(/<script>(window\.ATLAS_ASSETS=[\s\S]*?)<\/script>/)[1];
   function open(search) {
-    const requests=[], scripts=[];
-    const window={};
-    runInNewContext(head,{window,URLSearchParams,location:{search},document:{
+    const requests=[], scripts=[], timers=new Map(), idle=[];
+    const window={navigator:{connection:{}},requestIdleCallback:fn=>idle.push(fn)};
+    let serial=0;
+    runInNewContext(head,{window,URLSearchParams,location:{search},
+      setTimeout:fn=>{timers.set(++serial,fn);return serial;},clearTimeout:id=>timers.delete(id),document:{
       createElement:()=>({remove(){}}),head:{append:el=>el.src ? scripts.push(el) : requests.push(el.href.slice('./boot/'.length))},
     }});
-    return {window,requests,scripts};
+    function idleTime(){
+      const due=[...timers.values()];timers.clear();
+      due.forEach(fn=>fn());idle.splice(0).forEach(fn=>fn());
+    }
+    return {window,requests,scripts,idleTime};
   }
   for (const year of [-1700000,-104,250,1644]) {
     const {window,requests}=open('?year='+year);
@@ -64,4 +70,31 @@ test('cold links request channel data only for enabled channels or after first u
   scripts[1].onerror(); await assert.rejects(request);
   const retry=load(); scripts[2].onload(); await retry;
   assert.equal(load(),retry);
+
+  // Prefetch a single nearby boundary in the direction of travel. A later
+  // foreground selection must reuse both the script and its retry handling.
+  const adjacent=open('?year=249'), atlas=adjacent.window.ATLAS_ONLINE;
+  const current=atlas.loadYear(249);
+  adjacent.scripts.forEach(s=>s.onload());
+  await current;
+  const initial=adjacent.scripts.length;
+  atlas.warmAdjacent(245,1);adjacent.idleTime();
+  adjacent.window.navigator.connection.saveData=true;
+  atlas.warmAdjacent(249,1);adjacent.idleTime();
+  adjacent.window.navigator.connection.saveData=false;
+  atlas.warmAdjacent(249,1);atlas.warmAdjacent(245,-1);adjacent.idleTime();
+  assert.equal(adjacent.scripts.length,initial);
+  atlas.warmAdjacent(249,1);adjacent.idleTime();
+  const warm=adjacent.scripts.slice(initial);
+  assert.ok(warm.length && warm.every(script=>script.fetchPriority==='low'));
+  const next=atlas.loadYear(250);
+  assert.equal(adjacent.scripts.length,initial+warm.length);
+  assert.ok(warm.every(script=>script.fetchPriority==='auto'));
+  warm[0].onerror();
+  for (const script of warm.slice(1)) script.onload();
+  await Promise.resolve();
+  assert.match(adjacent.scripts.at(-1).src,/\?retry=/);
+  adjacent.scripts.at(-1).onload();
+  await next;
+  assert.ok(atlas.hasYear(249) && atlas.hasYear(250));
 });

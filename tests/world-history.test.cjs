@@ -20,6 +20,8 @@ test('the same scale and spacing rules govern settlements on every continent',()
     assert.ok(showsPlace(place,levels,4.205,1900,false,true));
   }
   assert.ok(showsPlace(city,levels,1,350,true));
+  assert.ok(showsPlace(city,undefined,1,350,true));
+  assert.ok(!showsPlace(nearby,undefined,1,350,true));
   assert.ok(showsPlace(overseas,levels,12,4800,false));
 });
 

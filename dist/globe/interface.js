@@ -95,9 +95,10 @@ const textureMessages={
   base:'地球底图未能载入。', slow:'地形下载较慢，可继续等待或重试。',
   upgrade:'已显示基础地形，高清地形下载失败。', detail:'已显示全球地形，区域细节下载失败。'
 };
-let terrainStatus, pendingYear=null;
+let terrainStatus, pendingYear=null, previewYear=null;
 function updateTerrainStatus(v){
-  const status=pendingYear ? (pendingYear.failed?'failed:':'year:')+pendingYear.year : v.textureError||(v.ready?'ready':'loading');
+  const loading=pendingYear?.showStatus ? pendingYear : null;
+  const status=loading ? (loading.failed?'failed:':'year:')+loading.year : v.textureError||(v.ready?'ready':'loading');
   if(status===terrainStatus)return;
   terrainStatus=status;
   const box=$('loadState'), retry=$('retryLoad');
@@ -105,9 +106,9 @@ function updateTerrainStatus(v){
   box.style.top=v.ready?'auto':'';
   box.style.bottom=v.ready?'8px':'';
   box.style.transform=v.ready?'translateX(-50%)':'';
-  retry.hidden=pendingYear?!pendingYear.failed:!v.textureError;
-  if (pendingYear) {
-    $('loadMessage').textContent=(pendingYear.failed?'未能载入':'正在载入')+exactYear(pendingYear.year)+'的疆域'+(pendingYear.failed?'。':'…');
+  retry.hidden=loading?!loading.failed:!v.textureError;
+  if (loading) {
+    $('loadMessage').textContent=(loading.failed?'未能载入':'正在载入')+exactYear(loading.year)+'的疆域'+(loading.failed?'。':'…');
     retry.textContent='重试下载';
     retry.onclick=()=>pendingYear?.retry();
     return;
@@ -157,7 +158,16 @@ $('areaSelect').onchange=e=>{
   channels.cancelRestore();goView(area);
 };
 const yearControl=$('timeOpen');
-const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear,onChange:applyYear,eventsAt:civilization.atYear});
+const yearDial=window.createYearDial(yearControl,{
+  min:firstYear,max:lastYear,eventsAt:civilization.atYear,
+  onChange:y=>applyYear(y,undefined,true),
+  onPreview:previewDialYear,
+  onTarget:y=>{
+    // The flick already has a destination. Fetch it while the wheel is coasting.
+    const online=window.ATLAS_ONLINE;
+    if(online && !online.hasYear(y))online.loadYear(y).catch(()=>{});
+  },
+});
 let shareTimer;
 function updateLink(){
   if(!frame || !/^https?:$/.test(yearLink.protocol))return;
@@ -172,14 +182,45 @@ function updateLink(){
 function updateDateCaption(){
   const local=areas[area].regional;
   const {year:y,boundaryFrom:from,boundaryTo:to}=frame;
+  const choosing=(previewYear??pendingYear?.year??y)!==y;
+  $('eraName').hidden=choosing;
+  if(choosing){
+    $('timeNote').textContent='地图显示'+exactYear(y);
+    $('timeNote').hidden=false;
+    return;
+  }
   $('eraName').textContent=local?nameOf(frame):y< -10000?'史前':(y<0?'前':'')+Math.ceil(Math.abs(y)/100)+' 世纪';
   $('timeNote').textContent=local?(y>420 && from<to?'概略疆域 · '+from+'–'+to+' 年':frame.coverageLabel):
     frame.regions.length?'疆域按各政权的图源年份显示':frame.places.length?'遗址与地名':'本年尚无收录资料';
   $('timeNote').hidden=false;
 }
-// Keep the current date, outlines and open polity card together until the
-// requested date's geometry is ready. A newer choice supersedes an older one.
-function applyYear(y,stillWanted){
+function cancelPendingYear(){
+  if(!pendingYear)return;
+  clearTimeout(pendingYear.statusTimer);
+  pendingYear.finish(false);
+  pendingYear=null;
+}
+function previewDialYear(y){
+  const wasPreviewing=previewYear!==null && previewYear!==frame.year;
+  const hadRequest=!!pendingYear;
+  previewYear=y;
+  if(pendingYear){
+    cancelPendingYear();
+    updateTerrainStatus(globe.getView());
+  }
+  if(y===null){displayYear(frame.year);}
+  else{
+    channels.cancelRestore();
+    $('previous').disabled=y===firstYear;
+    $('next').disabled=y===lastYear;
+  }
+  if(hadRequest || y===null || wasPreviewing!==(y!==frame.year))updateDateCaption();
+}
+// The dial can move immediately. The map, its details and the shared URL
+// always advance together, only after the selected year's data is available.
+function applyYear(y,stillWanted,fromDial=false){
+  if(!fromDial)yearDial.cancel();
+  previewYear=null;
   if(frame && frame.year!==y)channels.cancelRestore();
   const online=window.ATLAS_ONLINE;
   if (pendingYear?.year===y) {
@@ -187,25 +228,35 @@ function applyYear(y,stillWanted){
     if (pendingYear.failed) pendingYear.retry();
     return pendingYear.promise;
   }
-  if (pendingYear) {pendingYear.finish(false);pendingYear=null;}
+  cancelPendingYear();
   if (online && !online.hasYear(y)) {
     const request={year:y,stillWanted};
     request.promise=new Promise(resolve=>{request.finish=resolve;});
     pendingYear=request;
+    displayYear(y);
+    updateDateCaption();
     request.retry=()=>{
       request.failed=false;
+      request.showStatus=false;
+      request.statusTimer=setTimeout(()=>{
+        if(pendingYear===request){request.showStatus=true;updateTerrainStatus(globe.getView());}
+      },180);
       updateTerrainStatus(globe.getView());
       online.loadYear(y).then(()=>{
         if(pendingYear!==request)return;
+        clearTimeout(request.statusTimer);
         pendingYear=null;
         const accepted=!request.stillWanted || request.stillWanted();
-        if(accepted)commitYear(y);
+        if(accepted)commitYear(y,true);
+        else {displayYear(frame.year);updateDateCaption();}
         updateTerrainStatus(globe.getView());
         request.finish(accepted);
       },()=>{
         if(pendingYear===request){
-          if(request.stillWanted && !request.stillWanted()){pendingYear=null;request.finish(false);}
-          else request.failed=true;
+          clearTimeout(request.statusTimer);
+          if(request.stillWanted && !request.stillWanted()){
+            pendingYear=null;request.finish(false);displayYear(frame.year);updateDateCaption();
+          }else {request.failed=true;request.showStatus=true;}
           updateTerrainStatus(globe.getView());
         }
       });
@@ -217,25 +268,32 @@ function applyYear(y,stillWanted){
   updateTerrainStatus(globe.getView());
   return true;
 }
-function commitYear(y){
-  if(frame?.year===y)return;
-  const showYearInLink=!!frame || yearLink.searchParams.has('year');
-  frame=atYear(y);
-  if(showYearInLink)updateLink();
-  hideHit();
-  updateDateCaption();
+function displayYear(y){
   yearDial.setYear(y);
   yearControl.setAttribute('aria-valuenow',String(y));
   const events=civilization.atYear(y);
   yearControl.setAttribute('aria-valuetext',[exactYear(y),...events.map(event=>(event.scope||'文明纪事')+'，'+(event.approximate?'约年，':'')+event.title)].join('。'));
   $('previous').disabled=y===firstYear;
   $('next').disabled=y===lastYear;
+}
+function commitYear(y,dialUpdated=false){
+  if(!dialUpdated)displayYear(y);
+  const previous=frame?.year;
+  if(previous===y){updateDateCaption();return;}
+  const showYearInLink=!!frame || yearLink.searchParams.has('year');
+  frame=atYear(y);
+  if(showYearInLink)updateLink();
+  hideHit();
+  updateDateCaption();
   globe.setFrame(frame);
   channels.setYear(y);
   regionPanel.setFrame(frame);
+  if(Math.abs(y-previous)===1 || (Math.abs(y)===1 && y===-previous)){
+    window.ATLAS_ONLINE?.warmAdjacent(y,Math.sign(y-previous));
+  }
 }
 function stepYear(direction){
-  let target=(pendingYear?.year??frame.year)+direction;
+  let target=(previewYear??pendingYear?.year??frame.year)+direction;
   if(target===0)target=direction;
   if(target>=firstYear&&target<=lastYear)applyYear(target);
 }
@@ -322,9 +380,11 @@ function timeGroups(scope){
 }
 for(const button of $('timeScope').children)button.onclick=()=>timeGroups(button.dataset.scope);
 function openTime(){
+  const chosen=previewYear??pendingYear?.year??frame.year;
+  if(previewYear!==null)applyYear(chosen);
   timeGroups(civilization.atYear(frame.year).length?'events':areas[area].regional?'china':'world');
   const input=$('timeInput');
-  input.value=frame.year<0?'前'+Math.abs(frame.year):String(frame.year);
+  input.value=chosen<0?'前'+Math.abs(chosen):String(chosen);
   $('timeError').hidden=true;
   $('timeDialog').showModal();
   $('timeList').querySelector('[aria-current=date]')?.scrollIntoView({block:'nearest'});
@@ -334,25 +394,12 @@ function openTime(){
 $('indexOpen').onclick=openTime;
 $('previous').onclick=()=>{yearControl.focus();stepYear(-1);};
 $('next').onclick=()=>{yearControl.focus();stepYear(1);};
+for(const [id,direction] of [['previous',-1],['next',1]]){
+  $(id).addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse')window.ATLAS_ONLINE?.warmAdjacent(frame.year,direction);
+  });
+}
 yearControl.addEventListener('click',()=>yearControl.focus());
-let drag=null;
-yearControl.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  drag={id:e.pointerId,y:e.clientY};yearControl.focus({preventScroll:true});
-  yearControl.setPointerCapture(e.pointerId);
-  yearControl.classList.add('is-dragging');
-});
-yearControl.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  yearDial.rollBy((drag.y-e.clientY)/26);
-  drag.y=e.clientY;
-});
-yearControl.addEventListener('lostpointercapture',e=>{
-  if(drag?.id!==e.pointerId)return;
-  drag=null;
-  yearDial.release();
-  yearControl.classList.remove('is-dragging');
-});
 yearControl.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   switch(e.key){

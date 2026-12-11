@@ -70,6 +70,18 @@
     const list = document.getElementById('regionList'), details = document.getElementById('regionDetails');
     const heading = document.getElementById('regionHeading'), count = document.getElementById('regionCount');
     const back = document.getElementById('regionBack'), opener = document.getElementById('regionsOpen');
+    // On a portrait tablet the whole list may be closed. Decode a miniature
+    // outline only when its row is about to come into view.
+    const thumbnailRegions=new Map();
+    const thumbnails=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries){
+        const region=thumbnailRegions.get(target);
+        if(!isIntersecting || !region)continue;
+        target.append(silhouette(region));
+        thumbnails.unobserve(target);
+        thumbnailRegions.delete(target);
+      }
+    },{root,rootMargin:'70px 0px'});
     const sheetSize = new ResizeObserver(() => {
       if (root.classList.contains('openCompact')) {
         root.closest('main').style.setProperty('--sheet-height',root.offsetHeight+'px');
@@ -122,6 +134,8 @@
       parent.append(section);
     }
     function render(message, firstEvent) {
+      thumbnails.disconnect();
+      thumbnailRegions.clear();
       const info = selected && window.polityInfoAt(frame,selected);
       const events = window.ATLAS_CIVILIZATION_EVENTS.atYear(frame.year);
       const relatedEvents = selected ? events.filter(e => e.regions.includes(selected.name)) : [];
@@ -152,7 +166,9 @@
             b.setAttribute('aria-label',region.name+'，本年有文明纪事');
           }
           const icon = make('span','regionThumb');
-          icon.style.setProperty('--territory',region.color); icon.append(silhouette(region));
+          icon.style.setProperty('--territory',region.color);
+          thumbnailRegions.set(icon,region);
+          thumbnails.observe(icon);
           b.append(icon,make('span','regionRowName',region.name),make('span','rowArrow','›'));
           b.addEventListener('click',() => visitRegion(region));
           list.append(b);

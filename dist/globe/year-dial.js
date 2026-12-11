@@ -13,7 +13,7 @@
     return node;
   }
 
-  window.createYearDial = (host, {min, max, onChange, eventsAt}) => {
+  window.createYearDial = (host, {min, max, onPreview, onTarget, onChange, eventsAt}) => {
     const face = element('div', 'dial-face');
     face.setAttribute('aria-hidden', 'true');
     const crown = element('span', 'dial-crown');
@@ -24,7 +24,9 @@
     const rows = new Map();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const first = toPosition(min), last = toPosition(max);
-    let position, target, dragPosition = null, dragYear, velocity = 0, lastTime, timer = 0;
+    let position, target, committed, drag = null, glide = null;
+    let velocity = 0, lastTime, timer = 0;
+    const clamp = value => Math.min(last, Math.max(first, value));
 
     function addRow(index) {
       const year = toYear(index);
@@ -106,48 +108,169 @@
       timer = requestAnimationFrame(animate);
     }
 
-    return {
-      rollBy(years) {
-        if (!years) return;
-        cancelAnimationFrame(timer);
-        timer = 0;
-        velocity = 0;
-        dragPosition = Math.min(last, Math.max(first, (dragPosition ?? target) + years));
-        const nearest = Math.round(dragPosition);
-        if (nearest !== (dragYear ?? target)) {
-          dragYear=nearest;
-          onChange(toYear(nearest));
-        }
-        if (nearest === target) {
-          position = reduced.matches ? target : dragPosition;
-          paint();
-        }
-      },
-      release() {
-        dragPosition = null;
-        dragYear = undefined;
-        settle();
-      },
-      setYear(year) {
-        if (!Number.isInteger(year) || year === 0 || year < min || year > max) return;
-        const next = toPosition(year);
-        if (next === target) return;
-        if (dragPosition !== null && Math.round(dragPosition) !== next) dragPosition = null;
+    function stopAnimation() {
+      cancelAnimationFrame(timer);
+      timer = 0;
+      velocity = 0;
+    }
+
+    function show(next) {
+      const changed = target !== next;
+      if (changed) {
         const previous = rows.get(target);
         if (previous) for (const child of previous.children) child.removeAttribute('id');
-        const adjacent = dragPosition === null && Math.abs(next - target) === 1 && !reduced.matches;
         target = next;
-        if (!adjacent) {
-          cancelAnimationFrame(timer);
-          timer = 0;
-          position = reduced.matches ? target : (dragPosition ?? target);
-          velocity = 0;
-        }
-        paint();
+      }
+      paint();
+      if (changed) {
         const [prefix, number, suffix] = rows.get(target).children;
         prefix.id = 'prefix';
         number.id = 'year';
         suffix.id = 'suffix';
+      }
+    }
+
+    function preview(value) {
+      const bounded = clamp(value), nearest = Math.round(bounded);
+      const changed = nearest !== target;
+      position = reduced.matches ? nearest : bounded;
+      show(nearest);
+      if (changed) {
+        if (drag) {
+          drag.changed = true;
+          drag.restedAt = null;
+        }
+        const year = toYear(nearest);
+        host.setAttribute('aria-valuenow',String(year));
+        host.setAttribute('aria-valuetext',(year < 0 ? '公元前' : '公元') + Math.abs(year) + '年');
+        onPreview?.(year);
+      }
+    }
+
+    function coast(now) {
+      const run = glide;
+      timer = 0;
+      const t = Math.min(1, (now - run.start) / run.duration);
+      // Cubic ease-out starts at the finger's release speed and ends on an exact year.
+      preview(run.from + (run.to - run.from) * (1 - (1 - t) ** 3));
+      if (glide !== run) return;
+      if (t < 1) timer = requestAnimationFrame(coast);
+      else {
+        glide = null;
+        onChange(toYear(run.to));
+      }
+    }
+
+    function movePointer(y, time) {
+      const pixels = drag.y - y;
+      if (!pixels) return;
+      const elapsed = Math.max(8, time - drag.time);
+      const speed = Math.abs(pixels) / elapsed;
+      // Slow movements keep the one-year detent. A brisk touch covers more years per cm.
+      const gain = drag.touch ? 1 + Math.min(4, Math.max(0, speed - .45) * 2.4) : 1;
+      drag.value = clamp(drag.value + pixels * gain / 26);
+      drag.pixelSpeed = speed;
+      drag.y = y;
+      drag.time = time;
+      if (elapsed > 100) drag.samples.length = 0;
+      drag.samples.push({time, value:drag.value});
+      while (drag.samples.length > 1 && drag.samples[1].time <= time - 90) drag.samples.shift();
+    }
+
+    function previewPointer(e) {
+      const before = drag.value;
+      const samples = e.getCoalescedEvents?.() || [];
+      for (const point of samples) movePointer(point.clientY,point.timeStamp);
+      movePointer(e.clientY,e.timeStamp);
+      if (drag.value !== before) preview(drag.value);
+    }
+
+    function releaseCapture() {
+      const pointerId = drag?.id;
+      clearTimeout(drag?.holdTimer);
+      drag = null;
+      host.classList.remove('is-dragging');
+      if (pointerId !== undefined && host.hasPointerCapture(pointerId)) host.releasePointerCapture(pointerId);
+    }
+
+    function cancel() {
+      if (!drag && !glide) return;
+      stopAnimation();
+      glide = null;
+      releaseCapture();
+    }
+
+    host.addEventListener('pointerdown', e => {
+      if (target === undefined || drag || !e.isPrimary || e.button !== 0) return;
+      const moving = !!glide;
+      stopAnimation();
+      glide = null;
+      drag = {id:e.pointerId, touch:e.pointerType !== 'mouse', changed:moving, value:position,
+        y:e.clientY, time:e.timeStamp, samples:[{time:e.timeStamp, value:position}]};
+      host.focus({preventScroll:true});
+      host.setPointerCapture(e.pointerId);
+      host.classList.add('is-dragging');
+    });
+    function inspectYear() {
+      if (!drag?.changed || drag.restedAt === target) return;
+      drag.restedAt = target;
+      onChange(toYear(target));
+    }
+    host.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      const before = target, value = drag.value;
+      previewPointer(e);
+      if (!drag || value === drag.value || !drag.changed || drag.restedAt === target) return;
+      clearTimeout(drag.holdTimer);
+      if (!drag.touch && before !== target && drag.pixelSpeed <= .65) inspectYear();
+      else drag.holdTimer = setTimeout(inspectYear,220);
+    });
+    function finishPointer(e, allowGlide) {
+      if (drag?.id !== e.pointerId) return;
+      if (allowGlide) previewPointer(e);
+      const gesture = drag;
+      releaseCapture();
+      const recent = gesture.samples[0];
+      const elapsed = Math.max(8, e.timeStamp - recent.time);
+      const speed = (gesture.value - recent.value) / elapsed;
+      if (allowGlide && gesture.touch && !reduced.matches && e.timeStamp - gesture.time < 90 && Math.abs(speed) >= .024) {
+        const travel = Math.sign(speed) * Math.min(150, Math.abs(speed) * 230);
+        const to = clamp(Math.round(gesture.value + travel));
+        if (to !== target) {
+          const duration = Math.min(900, 3 * Math.abs(to - gesture.value) / Math.abs(speed));
+          glide = {from:gesture.value, to, start:performance.now(), duration};
+          timer = requestAnimationFrame(coast);
+          onTarget?.(toYear(to));
+          return;
+        }
+      }
+      settle();
+      if (gesture.changed && gesture.restedAt !== target) onChange(toYear(target));
+    }
+    host.addEventListener('pointerup', e => finishPointer(e,true));
+    host.addEventListener('lostpointercapture', e => finishPointer(e,false));
+    host.addEventListener('pointercancel', e => {
+      if (drag?.id !== e.pointerId) return;
+      cancel();
+      position = committed;
+      show(committed);
+      onPreview?.(null);
+    });
+
+    return {
+      cancel,
+      setYear(year) {
+        if (!Number.isInteger(year) || year === 0 || year < min || year > max) return;
+        const next = committed = toPosition(year);
+        if (drag && next === target) return;
+        cancel();
+        if (next === target) {settle(); return;}
+        const adjacent = Math.abs(next - target) === 1 && !reduced.matches;
+        if (!adjacent) {
+          stopAnimation();
+          position = next;
+        }
+        show(next);
         if (adjacent) settle();
       }
     };

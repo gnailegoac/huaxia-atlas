@@ -194,6 +194,7 @@
     let loaded=[], selected=null, selectedRegion=null;
     const selectedSeats=new Set();
     const geometryCache=new Map(),traces=new WeakMap();
+    let usedGeometries=null;
     const majorRiver=/长江|黄河|扬子|Yangtze|Chang Jiang|Huang He|Yellow River/i;
     const secondaryRiver=/渭河|汉江|淮河|珠江|海河|松花江|雅鲁藏布|澜沧江|金沙江|嘉陵江|岷江|辽河|Weihe|Hanshui|Xi Jiang|Hai He|Songhua|Yarlung|Lancang|Min Jiang|Huai|Jialing/i;
     const getView=()=>({...view,layers:{...layers}});
@@ -265,6 +266,7 @@
     }
     function regionPath(region){
       const key=region.geometry||region;
+      usedGeometries?.add(key);
       let cached=geometryCache.get(key);
       if(!cached){
         const g=polyGeometry(region),parts=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];
@@ -395,7 +397,7 @@
         candidates.push({item,name:item.name,type:item.kind==='湖泊'?'lake':isWater?'river':'terrain',p,priority:isWater?50:40,size:clamp((compact?10.5:11.5)+z*.30,11,15),weight:550,
           importance:Number(item.priority||0),ink:isWater?'#365868':'#465442',halo:isWater?'rgba(242,238,220,.78)':'rgba(237,241,225,.91)'});
       }
-      if(layers.places&&navigation&&frame.places?.length){
+      if(!overview&&layers.places&&navigation&&frame.places?.length){
         placeLevels??=navigation.placeLabelLevels(frame.places);
       }
       if(layers.places&&navigation)for(const item of frame.places||[]){
@@ -546,6 +548,10 @@
       ctx.lineCap=ctx.lineJoin='round';
       drawRegionFills();
       drawRivers();
+      if(usedGeometries){
+        for(const key of geometryCache.keys())if(!usedGeometries.has(key))geometryCache.delete(key);
+        usedGeometries=null;
+      }
       drawBoundaries();
       drawLabels();
       canvas.dataset.ready=String(view.ready);overlay.dataset.ready=String(view.ready);
@@ -601,17 +607,13 @@
       if(next && seats)for(const point of seats)selectedSeats.add(point);
       selectedRegion=next;queue(false,false);
     }
-    function trimGeometryCache(){
-      const keep=new Set(lakeData.map(lake=>lake.geometry||lake));
-      for(const r of frame.regions||[])keep.add(r.geometry||r);
-      for(const key of geometryCache.keys())if(!keep.has(key))geometryCache.delete(key);
-    }
     function setFrame(next){
       if(!next)return;
       if(next.year!==frame.year)channelMarkers=[];
       frame=next;
       eventRegions=eventRegionsFor(frame.year);
-      trimGeometryCache();
+      // Touch lazy geometry only when its layer is actually drawn.
+      usedGeometries=new Set();
       placeLevels=undefined;
       selected=null;selectedRegion=null;selectedSeats.clear();queue(false,false);
     }
@@ -619,7 +621,7 @@
       if(rivers!==undefined)riverData=features(rivers);
       if(lakes!==undefined){
         lakeData=features(lakes);
-        trimGeometryCache();
+        usedGeometries=new Set();
       }
       if(terrainLabels!==undefined)terrain=terrainLabels||[];
       queue(false,false);

@@ -72,7 +72,8 @@ test('year buckets reproduce all dated raw boundary APIs and every mapped year e
   }
   assert.deepEqual(packed.ANNUAL_BOUNDARY_NOTES, original.ANNUAL_BOUNDARY_NOTES);
   const recordId = canonicalRecords();
-  const worldKeys = new Set();
+  const worldKeys = new Set(), modernKeys = new Set();
+  let firstModernWindow;
   for (const [from, to, names] of ranges) {
     // An independently booted window must work even if the preceding bucket
     // was never loaded. A warm browser alone would conceal missing shared rings.
@@ -83,6 +84,7 @@ test('year buckets reproduce all dated raw boundary APIs and every mapped year e
       applyBucket(cold);
       applyBucket(packed);
     }
+    if (from===1645) firstModernWindow=cold;
     for (let year = from; year <= to; year++) {
       if (!year) continue;
       assert.deepEqual(packed.BOUNDARY_BUCKETS.forYear(year), names);
@@ -103,6 +105,7 @@ test('year buckets reproduce all dated raw boundary APIs and every mapped year e
       assert.deepEqual(cold.worldRegionsAt(year).map(recordId), world.map(recordId), 'world ' + year);
       if (year>=1645) {
         const modern = original.modernRegionsAt(year);
+        for (const r of modern) modernKeys.add(r.originalName);
         assert.ok(modern.length>0, 'modern polities '+year);
         assert.deepEqual(cold.modernRegionsAt(year).map(recordId), modern.map(recordId), 'modern '+year);
       }
@@ -115,4 +118,5 @@ test('year buckets reproduce all dated raw boundary APIs and every mapped year e
     }
   }
   for (const name of worldKeys) assert.equal(packed.worldRegionsAt.labelFor(name), original.worldRegionsAt.labelFor(name));
+  for (const name of modernKeys) assert.equal(firstModernWindow.modernRegionsAt.labelFor(name), original.modernRegionsAt.labelFor(name));
 });
