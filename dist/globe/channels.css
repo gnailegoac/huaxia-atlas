@@ -75,11 +75,11 @@
 @media(max-width:540px) {
   #channelIndexBody .indexTrack {display:flex;align-items:flex-start;gap:2px;}
 }
-@media(max-width:760px) and (orientation:portrait) {
+@media(max-width:1100px) and (orientation:portrait) {
   .channelBar {margin-top:5px;padding:2px 7px;border:1px solid #465447;border-radius:7px;background:var(--case-surface);}
   .channelBar button {min-height:29px;padding:3px 10px;}
   .channelBar #channelsOpen {padding-inline:6px;}
-  .space {top:174px;}
+
 }
 @media(orientation:landscape) and (max-height:510px) {
   .channelBar {padding:2px 10px 5px;gap:3px;}

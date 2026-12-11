@@ -5,11 +5,12 @@
 <meta name="theme-color" content="#1b2925"><title>舆时 · 世界历史地球仪</title>
 <meta name="description" content="在可旋转的地球上逐年探索远古至公元2000年的世界历史疆域、政权与当时的地名。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
-<link rel="stylesheet" href="./globe/interface.css?v=95fcc0ca">
-<link rel="stylesheet" href="./globe/sidebar.css?v=3a9f081c">
-<link rel="stylesheet" href="./globe/year-dial.css?v=b587af46">
-<link rel="stylesheet" href="./globe/theme.css?v=0e68127a">
-<link rel="stylesheet" href="./globe/channels.css?v=806383b5">
+<link rel="stylesheet" href="./globe/interface.css?v=259862dd">
+<link rel="stylesheet" href="./globe/sidebar.css?v=49fca298">
+<link rel="stylesheet" href="./globe/year-dial.css?v=80cb2655">
+<link rel="stylesheet" href="./globe/theme.css?v=caa2df54">
+<link rel="stylesheet" href="./globe/channels.css?v=917f7203">
+<link rel="stylesheet" href="./globe/map-tools.css?v=dce3563d">
 <script defer src="./globe/milestones.js?v=106d2dc8" type="application/x-atlas-script"></script>
 <script defer src="./globe/civilization-events.js?v=b3a98c32" type="application/x-atlas-script"></script>
 <script defer src="./globe/war-tracks.js?v=4077f82e" type="application/x-atlas-script"></script>
@@ -51,8 +52,8 @@
 <script defer src="./globe/region-panel.js?v=81df8e15" type="application/x-atlas-script"></script>
 <script defer src="./assets/geo/globe/hydro.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-physical.js?v=39fdc9d1" type="application/x-atlas-script"></script>
-<script defer src="./globe/globe.js?v=14287f6f" type="application/x-atlas-script"></script>
-<script defer src="./globe/interface.js?v=cff85139" type="application/x-atlas-script"></script>
+<script defer src="./globe/globe.js?v=e1fa2c3b" type="application/x-atlas-script"></script>
+<script defer src="./globe/interface.js?v=c811ce48" type="application/x-atlas-script"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -71,12 +72,8 @@
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </defs></svg>
-<header class="mast">
-  <div class="identity"><svg class="logo" aria-hidden="true"><use href="#i-orbit"/></svg><strong>舆时</strong><span class="mast-desc">世界历史地球仪</span></div>
-  <nav aria-label="地图工具"><button id="searchOpen" aria-label="查找地名与政权"><svg><use href="#i-search"/></svg><span>查找地名与政权</span></button><button id="aboutOpen" aria-label="制图说明"><svg><use href="#i-info"/></svg><span>制图说明</span></button></nav>
-</header>
-<main>
-<aside class="rail" aria-label="年代与疆域">
+<main aria-label="舆时 · 世界历史地球仪">
+<aside class="rail" aria-label="年代与疆域" data-atlas-control>
   <section class="time">
     <div class="timeHeading"><h2>年代</h2><span class="dialHint" aria-hidden="true">上下拨动<span class="wheelHint"> · 点选后滚动</span></span><span id="eraName">3 世纪</span></div>
     <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份拨盘" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="2000" aria-valuenow="250" aria-valuetext="公元250年" title="上下拖动调年，或点选后用滚轮调年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
@@ -96,8 +93,7 @@
     <div id="regionDetails" hidden></div>
   </section>
   <div class="railTools">
-    <button id="regionsOpen" aria-controls="regionPanel" aria-expanded="false"><svg><use href="#i-region"/></svg>疆域</button>
-    <button id="mobileSettings" aria-haspopup="dialog" aria-label="地球图层"><svg><use href="#i-sliders"/></svg>地球图层<svg class="toolsArrow"><use href="#i-next"/></svg></button>
+    <button id="regionsOpen" aria-controls="regionPanel" aria-expanded="false"><svg><use href="#i-region"/></svg>本年疆域</button>
   </div>
 </aside>
 <div class="space" id="space">
@@ -105,12 +101,22 @@
   <div id="loadState" role="status"><span id="loadMessage">正在载入地图资料…</span><button id="retryLoad" hidden>重新载入</button></div>
   <article id="hit" hidden><button id="hitClose" aria-label="关闭详情"><svg><use href="#i-close"/></svg></button><small id="hitType"></small><strong id="hitName"></strong><span id="hitSecondary"></span></article>
 </div>
-<div class="sceneFooter">
-  <div class="views" aria-label="地图视角"><button data-view="world" aria-pressed="true"><svg><use href="#i-globe"/></svg>地球全景</button><label class="areaChoice"><svg aria-hidden="true"><use href="#i-focus"/></svg><select id="areaSelect" aria-label="前往地区"><option value="">前往地区</option></select></label></div>
-  <div class="zoomControl"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">+</button></div>
-</div>
-<section class="discover" aria-label="地形近看"><h2>地形近看</h2><div><button data-view="nile">尼罗河谷<svg><use href="#i-arrow"/></svg></button><button data-view="andes">安第斯山脉<svg><use href="#i-arrow"/></svg></button></div></section>
+<button id="mapToolsOpen" type="button" aria-haspopup="dialog" aria-controls="mapToolsDialog" aria-label="地图工具" title="地图工具" data-atlas-control><svg aria-hidden="true"><use href="#i-orbit"/></svg><span>地图工具</span></button>
 </main>
+<dialog id="mapToolsDialog" aria-label="地图工具" data-atlas-control>
+  <div class="dialog-head"><div class="identity"><strong>舆时</strong><span>世界历史地球仪</span></div><button data-close aria-label="关闭地图工具"><svg><use href="#i-close"/></svg></button></div>
+  <div class="toolActions">
+    <button id="searchOpen" aria-haspopup="dialog" aria-controls="searchDialog"><svg aria-hidden="true"><use href="#i-search"/></svg>查找地名与政权<svg class="toolNext" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button id="mobileSettings" aria-haspopup="dialog" aria-controls="layersDialog"><svg aria-hidden="true"><use href="#i-sliders"/></svg>地球图层<svg class="toolNext" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button id="aboutOpen" aria-haspopup="dialog" aria-controls="aboutDialog"><svg aria-hidden="true"><use href="#i-info"/></svg>制图说明<svg class="toolNext" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+  <section class="toolViews" aria-labelledby="toolsViewTitle">
+    <h2 id="toolsViewTitle">地图视角</h2>
+    <div class="toolCamera"><button data-view="world" aria-pressed="true"><svg aria-hidden="true"><use href="#i-globe"/></svg>地球全景</button><div class="toolZoom" role="group" aria-label="地图缩放"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">+</button></div></div>
+    <label class="toolArea"><svg aria-hidden="true"><use href="#i-focus"/></svg><select id="areaSelect" aria-label="前往地区"><option value="">前往地区</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+    <div class="toolPresets" role="group" aria-label="地形近看"><button data-view="nile">尼罗河谷<svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button data-view="andes">安第斯山脉<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </section>
+</dialog>
 <dialog id="channelDialog" aria-labelledby="channelTitle">
   <div class="dialog-head"><h2 id="channelTitle" tabindex="-1">频道目录</h2><button data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
   <div id="channelIndexTabs" role="group" aria-label="浏览频道">

@@ -47,7 +47,7 @@
     loadModernPlaces:()=>load(modernPlaces),
     start() {
       const $=id=>document.getElementById(id);
-      const controls=[document.querySelector('.rail'),document.querySelector('.mast nav'),document.querySelector('.sceneFooter'),document.querySelector('.discover')];
+      const controls=document.querySelectorAll('[data-atlas-control]');
       controls.forEach(el=>{el.inert=true;});
       $('year').textContent=String(Math.abs(year));
       $('prefix').textContent=year<0?'公元前':'公元';

@@ -1,0 +1,63 @@
+#mapToolsOpen {
+  position:absolute;z-index:3;top:var(--map-top);right:var(--map-right);
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;
+  border:1px solid #566157;border-bottom-color:#303d34;border-radius:24px;
+  background:var(--case-surface);box-shadow:var(--case-shadow);
+  color:var(--ink);font:500 12px/1.4 var(--ui);letter-spacing:.06em;
+}
+#mapToolsOpen svg {width:21px;height:21px;color:var(--brass);}
+#mapToolsOpen:hover {border-color:#827e68;}
+
+#mapToolsDialog {
+  position:fixed;inset:var(--map-top) var(--map-right) auto auto;margin:0;
+  width:min(320px,calc(100vw - var(--map-left) - var(--map-right)));
+  max-height:calc(100% - var(--map-top) - var(--map-bottom));
+  max-height:calc(100dvh - var(--map-top) - var(--map-bottom));
+  padding:14px 16px 12px;overscroll-behavior:contain;
+}
+#mapToolsDialog::backdrop {background:#08130f32;backdrop-filter:none;-webkit-backdrop-filter:none;}
+#mapToolsDialog .dialog-head {margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--rail-rule);}
+#mapToolsDialog .dialog-head button {width:44px;height:44px;}
+#mapToolsDialog .identity {display:flex;align-items:baseline;gap:8px;}
+#mapToolsDialog .identity strong {font-size:24px;}
+#mapToolsDialog .identity span {color:var(--muted);font-size:11px;letter-spacing:.04em;}
+.toolActions {display:grid;}
+.toolActions button,.toolCamera button,.toolPresets button {
+  display:flex;align-items:center;gap:10px;min-height:44px;
+  padding:0 9px;border-radius:6px;font-size:13px;
+}
+.toolActions button {text-align:left;}
+.toolActions svg,.toolCamera svg,.toolArea svg,.toolPresets svg {color:var(--brass);width:16px;height:16px;}
+.toolActions .toolNext {margin-left:auto;width:13px;height:13px;color:var(--muted);}
+.toolViews {border-top:1px solid var(--rail-rule);margin-top:8px;padding-top:12px;}
+.toolViews h2 {padding-inline:9px;font-size:11px;letter-spacing:.12em;color:var(--muted);}
+.toolCamera,.toolPresets {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.toolCamera {margin-top:4px;}
+.toolCamera button[aria-pressed=true],.toolPresets button[aria-pressed=true] {color:var(--brass);}
+.toolZoom {display:flex;gap:2px;}
+.toolZoom button {justify-content:center;width:44px;font:400 21px/1 var(--num);}
+.toolArea {
+  display:flex;position:relative;align-items:center;margin:3px 0;
+  border:1px solid var(--fine);border-radius:6px;background:var(--inset-surface);
+}
+.toolArea select {
+  width:100%;height:44px;margin:0;padding:0 33px;
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;
+  color:var(--ink);font:inherit;font-size:13px;cursor:pointer;
+}
+.toolArea svg {position:absolute;left:9px;}
+.toolArea svg:last-child {left:auto;right:12px;width:12px;}
+.toolArea option {background:#213129;color:var(--ink);}
+.toolPresets {justify-content:flex-start;}
+.toolPresets button {font-size:12px;gap:5px;}
+.toolPresets svg {width:12px;height:12px;}
+#mapToolsDialog :is(button,select):focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
+@media(hover:hover) {
+  .toolActions button:hover,.toolCamera button:hover,.toolPresets button:hover {background:var(--button-surface);}
+}
+@media(max-width:540px) and (orientation:portrait) {
+  #mapToolsOpen {top:auto;bottom:var(--map-bottom);width:46px;height:46px;padding:0;justify-content:center;}
+  #mapToolsOpen span {display:none;}
+  #mapToolsDialog {top:auto;bottom:var(--map-bottom);}
+  main:has(.regionPanel.openCompact) #mapToolsOpen {bottom:calc(var(--map-bottom) + var(--sheet-height,210px) + 6px);}
+}

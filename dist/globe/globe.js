@@ -21,16 +21,19 @@
   }
 
   const vs = 'attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}';
+  // Write premultiplied colors so the page background shows through the WebGL canvas.
   const fs = [
     'precision highp float;',
     'uniform sampler2D world,detail; uniform vec2 resolution; uniform vec3 E,N,F;',
     'uniform float radius,hasDetail,detailMercator,zoom; uniform vec4 detailExtent;',
     'const float PI = 3.14159265359;',
+    'vec4 premultiply(vec3 rgb,float alpha){return vec4(rgb*alpha,alpha);}',
     'float merc(float lat){return log(tan(0.7853981634+lat*0.00872664626));}',
     'void main(){',
     ' vec2 p=(gl_FragCoord.xy-resolution*.5)/radius;',
     ' float d=length(p); float dx=(d-1.)*radius;',
-    ' if(d>=1.){float a=0.24*exp(-max(dx,0.)/4.5); gl_FragColor=vec4(vec3(.34,.59,.68),a);return;}',
+    ' if(dx>=24.){gl_FragColor=vec4(0.);return;}', // The halo falls below half an 8-bit alpha step here.
+    ' if(d>=1.){float a=.24*exp(-dx/4.5);gl_FragColor=premultiply(vec3(.34,.59,.68),a);return;}',
     ' float z=sqrt(max(0.,1.-d*d));vec3 normal=vec3(p,z);',
     ' vec3 geo=normalize(E*p.x+N*p.y+F*z);vec2 uv=vec2(atan(geo.z,geo.x)/(2.*PI)+.5,.5-asin(clamp(geo.y,-1.,1.))/PI);',
     ' vec3 base=texture2D(world,uv).rgb;',
@@ -42,10 +45,10 @@
     ' float light=.76+.26*max(dot(normal,vec3(-.25,.32,.913)),0.);',
     ' vec3 color=base*light; float edge=pow(1.-z,3.4);color=mix(color,vec3(.47,.66,.70),edge*.40);',
     ' color+=vec3(.08,.14,.15)*pow(1.-z,10.);',
-    ' gl_FragColor=vec4(color,clamp(.5-dx,0.,1.));}'
+    ' gl_FragColor=premultiply(color,clamp(.5-dx,0.,1.));}'
   ].join('\n');
   function glRenderer(el) {
-    const gl=el.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false});
+    const gl=el.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false});
     if(!gl)return null;
     function compile(kind,source) {
       const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
@@ -98,12 +101,16 @@
       gl.deleteTexture(tex[index]);tex[index]=next;
       if(index){dh=true;detailSpec=spec;}
     }
+    let drawnWidth=0,drawnHeight=0;
     function draw(v,c) {
       gl.viewport(0,0,el.width,el.height);gl.uniform2f(u.resolution,el.width,el.height);gl.uniform1f(u.radius,v.radius*el.width/v.width);
       gl.uniform3fv(u.E,c.e);gl.uniform3fv(u.N,c.n);gl.uniform3fv(u.F,c.f);
       gl.uniform1f(u.zoom,v.zoom);gl.uniform1f(u.hasDetail,dh?1:0);
       if(dh){gl.uniform4fv(u.detailExtent,detailSpec.bounds);gl.uniform1f(u.detailMercator,detailSpec.projection==='mercator'?1:0);}
       gl.drawArrays(gl.TRIANGLES,0,6);
+      const resized=el.width!==drawnWidth||el.height!==drawnHeight;
+      drawnWidth=el.width;drawnHeight=el.height;
+      return resized;
     }
     return {draw,image};
   }
@@ -162,7 +169,16 @@
     const frames=options.frames||[];
     const features=data=>data?.features||data||[];
     let terrain=options.terrainLabels||[],riverData=features(options.rivers),lakeData=features(options.lakes);
-    let renderer=glRenderer(canvas) || cpuRenderer(canvas), ctx=overlay.getContext('2d'), cam=camera(view.lon,view.lat);
+    // On iPad WebKit a resized, directly composited WebGL canvas can disappear even
+    // while its drawing buffer still contains the globe. Present each changed base
+    // frame through a 2D canvas, which also survives orientation changes.
+    const iPad=/\biPad\b/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const surface=iPad?document.createElement('canvas'):canvas;
+    let renderer=glRenderer(surface);
+    const presentation=renderer&&iPad?canvas.getContext('2d'):null;
+    renderer ||= cpuRenderer(canvas);
+    const ctx=overlay.getContext('2d');
+    let cam=camera(view.lon,view.lat);
     let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],lakeAreas=[],dpr=1;
     function eventRegionsFor(year) {
       const names=new Set();
@@ -515,7 +531,17 @@
     function display(){
       pending=0;if(canceled)return;
       cam=camera(view.lon,view.lat);
-      if(redrawBase&&view.ready){renderer.draw(view,cam,busy);redrawBase=false;}
+      if(redrawBase&&view.ready){
+        redrawBase=false;
+        const resizedDrawingBuffer=renderer.draw(view,cam,busy);
+        if(presentation){
+          presentation.globalCompositeOperation='copy';
+          presentation.drawImage(surface,0,0);
+        }else if(resizedDrawingBuffer){
+          // WebKit can attach a directly displayed WebGL surface just after drawing.
+          queue(false,true);
+        }
+      }
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,view.width,view.height);
       ctx.lineCap=ctx.lineJoin='round';
       drawRegionFills();
@@ -545,6 +571,7 @@
       dpr=Math.min(2,Math.max(1,devicePixelRatio||1),4500/Math.max(w,h));
       const rw=Math.round(w*dpr),rh=Math.round(h*dpr);
       if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;}
+      if(presentation&&(surface.width!==rw||surface.height!==rh)){surface.width=rw;surface.height=rh;}
       if(overlay.width!==rw||overlay.height!==rh){overlay.width=rw;overlay.height=rh;}
       Object.assign(view,{width:w,height:h,cx:w*.5,cy:h*.5});apply(view.lon,view.lat,view.zoom);
     }
@@ -818,9 +845,9 @@
     startTexture(sources.preview?'preview':'world');
     // A stalled preview must not prevent the full map from recovering the first paint.
     const worldTimer=upgradesEnabled?setTimeout(()=>startTexture('world'),1600):0;
-    on(canvas,'webglcontextlost',e=>{e.preventDefault();});
-    on(canvas,'webglcontextrestored',()=>{
-      renderer=glRenderer(canvas);loaded.forEach(({img,spec},i)=>renderer.image(img,i,spec));queue(true,true);
+    on(surface,'webglcontextlost',e=>{e.preventDefault();});
+    on(surface,'webglcontextrestored',()=>{
+      renderer=glRenderer(surface);loaded.forEach(({img,spec},i)=>renderer.image(img,i,spec));queue(true,true);
     });
     return {
       setFrame,setLayers,setSelectedRegion,setChannelMarkers,setCallbacks,updatePhysical,startTextureUpgrades,

@@ -152,7 +152,7 @@
 @media (min-width: 761px) and (max-height: 720px) {
   #timeOpen.year-dial {--dial-height: 118px; --dial-radius: 47px; --dial-type: 60px;}
 }
-@media (max-width: 760px), (max-height: 510px) and (orientation: landscape) {
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait), (max-height: 510px) and (orientation: landscape) {
   #timeOpen.year-dial {
     --dial-height: 88px;
     --dial-radius: 33px;

@@ -149,7 +149,13 @@ function locateEvent(event){
   goView(event.area,[...event.location,3.2],false);
   regionPanel.showEvents(event);
 }
-$('areaSelect').onchange=e=>{channels.cancelRestore();goView(e.target.value||'world');};
+const mapTools=$('mapToolsDialog');
+$('mapToolsOpen').onclick=()=>mapTools.showModal();
+$('areaSelect').onchange=e=>{
+  const area=e.target.value||'world';
+  mapTools.close();
+  channels.cancelRestore();goView(area);
+};
 const yearControl=$('timeOpen');
 const yearDial=window.createYearDial(yearControl,{min:firstYear,max:lastYear,onChange:applyYear,eventsAt:civilization.atYear});
 let shareTimer;
@@ -240,7 +246,7 @@ for(const [key,icon,text] of [['regions','region','历史疆域'],['places','pla
   $('layers').append(b);
 }
 addEventListener('resize',()=>{if(picked)positionHit();});
-$('mobileSettings').onclick=()=>$('layersDialog').showModal();
+$('mobileSettings').onclick=()=>{mapTools.close();$('layersDialog').showModal();};
 const localMilestones=window.ATLAS_MILESTONES;
 const eventAreas={
   '亚洲':['china','eastasia','southasia','centralasia','westasia','yellow','sichuan'],
@@ -476,7 +482,7 @@ function updateSearch(){
     retry.onclick=updateSearch;searchStatus.append(retry);
   }).finally(()=>{searchDownload=null;});
 }
-$('searchOpen').onclick=openSearch;$('searchInput').oninput=updateSearch;
+$('searchOpen').onclick=()=>{mapTools.close();openSearch();};$('searchInput').oninput=updateSearch;
 function about(){
   const el=$('sources');el.replaceChildren();addLine(el,'h3','自然地理');
   addLine(el,'p','地球底色按海拔分层，地形阴影表现山脊与谷地。河道和地貌名采用现代资料，黄河下游等河段历代曾多次改道。');
@@ -528,11 +534,11 @@ function about(){
   if(frame.placeSourceUrl){const p=addLine(el,'p','地名依据 ');p.append(dataSource(frame.placeSourceUrl,frame.placeSource||'地名资料'));}
   $('aboutDialog').showModal();
 }
-$('aboutOpen').onclick=about;
+$('aboutOpen').onclick=()=>{mapTools.close();about();};
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
 $('hitClose').onclick=hideHit;
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{channels.cancelRestore();goView(b.dataset.view);};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{mapTools.close();channels.cancelRestore();goView(b.dataset.view);};
 for(const [button,factor] of [['zoomIn',1.45],['zoomOut',1/1.45]]){
   $(button).onclick=()=>{channels.cancelRestore();hideHit();markView(null);globe.zoomBy(factor);};
 }

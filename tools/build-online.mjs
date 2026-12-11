@@ -49,10 +49,6 @@ export function buildOnline(outputDir) {
     css+=read(file).replaceAll('url("../assets/','url("./assets/')+'\n';
     return '';
   });
-  // The masthead needs just these two glyphs. Reproduce from atlas-serif.woff2
-  // with fontTools.subset --text=舆时 --flavor=woff2 --output-file=atlas-wordmark.woff2.
-  const wordmark=readFileSync(path.join(dist,'assets/type/atlas-wordmark.woff2')).toString('base64');
-  css+='@font-face{font-family:AtlasWordmark;src:url(data:font/woff2;base64,'+wordmark+') format("woff2");font-weight:200 900;font-display:swap}.identity strong{font-family:AtlasWordmark,var(--display-face)}';
   const loader=read('globe/online-loader.js');
   html=html.replace('</head>',()=>'<style>\n'+css+'\n</style>\n<script>window.ATLAS_ASSETS='+JSON.stringify(manifest)+';\n'+inline(loader)+'</script>\n</head>');
   html=html.replace(/<script id="atlas-boot">[\s\S]*?<\/script>/,()=>'<script>'+inline(renderer.join('\n;\n'))+'\nwindow.ATLAS_ONLINE.start();</script>');
