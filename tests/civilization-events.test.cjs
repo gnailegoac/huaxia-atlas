@@ -55,6 +55,17 @@ test('an approximate event marks its representative year and explains its dating
   assert.deepEqual(atYear(0), []);
 });
 
+test('the 628 event locates the attested Gurjara polity at Bhillamala', () => {
+  const [event] = atYear(628);
+  assert.match(event.title, /零与负数/);
+  assert.equal(event.politySite.name, '瞿折罗国');
+  assert.equal(event.politySite.place, '毗罗摩罗');
+  assert.equal(new URL(event.politySite.sourceUrl).protocol, 'https:');
+  assert.deepEqual(event.location, [72.27, 25]);
+  assert.deepEqual(event.regions, []);
+  assert.ok(!atYear(627).includes(event) && !atYear(629).includes(event));
+});
+
 test('same-year events retain distinct places and only supported year-end territories', () => {
   const iberia = atYear(1492).find(event => event.area === 'europe');
   const caribbean = atYear(1492).find(event => event.area === 'northamerica');

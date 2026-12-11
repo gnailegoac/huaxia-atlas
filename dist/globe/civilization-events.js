@@ -1033,7 +1033,8 @@
     },
     {
       year: 628, title: '婆罗摩笈多写下零与负数的运算规则', regions: [], area: 'southasia', location: [72.27, 25],
-      detail: '印度数学家婆罗摩笈多把正数、负数和零放在一起讨论，用财富与债务说明运算。零在这里既表示空位，也成为可参与计算的数。',
+      politySite: {name: '瞿折罗国', place: '毗罗摩罗', source: '《皇家亚洲学会杂志》· 毗罗摩罗的查帕王朝', sourceUrl: 'https://doi.org/10.1017/S0035869X00036868'},
+      detail: '查帕王朝统治时期，婆罗摩笈多完成《婆罗摩修正体系》。成书地点通常系于瞿折罗国的毗罗摩罗（今印度宾马尔）。他以财产和债务比喻正负数，写出零参与加、减、乘法的规则。',
       source: '圣安德鲁斯大学数学史档案 · 婆罗摩笈多', sourceUrl: 'https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/',
     },
     {

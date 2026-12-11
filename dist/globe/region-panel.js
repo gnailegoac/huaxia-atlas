@@ -65,7 +65,7 @@
     return a;
   }
 
-  window.createRegionPanel = ({highlight, enableRegions, locate}) => {
+  window.createRegionPanel = ({highlight, enableRegions, locate, locateEvent}) => {
     const root = document.getElementById('regionPanel');
     const list = document.getElementById('regionList'), details = document.getElementById('regionDetails');
     const heading = document.getElementById('regionHeading'), count = document.getElementById('regionCount');
@@ -98,6 +98,15 @@
         article.append(title,make('p','eventDetail',event.detail));
         if (event.dateNote) article.append(make('p','eventDateNote',event.dateNote));
         const related = make('div','eventRegions');
+        if (event.politySite) {
+          const site = event.politySite;
+          const label = site.name+' · '+site.place;
+          const button = make('button','eventRegion',label);
+          button.type = 'button';
+          button.setAttribute('aria-label','在地图上定位'+label);
+          button.onclick = () => locateEvent(event);
+          related.append(button);
+        }
         for (const name of event.regions) {
           const region = frame.regions.find(r => r.name === name);
           if (!region || region === selected) continue;
@@ -109,6 +118,7 @@
           related.append(button);
         }
         if (related.childElementCount) article.append(related);
+        if (event.politySite) article.append(make('p','eventDateNote','金点标出城址，本图尚缺该政权在这一年的疆界。'));
         section.append(article);
       }
       parent.append(section);

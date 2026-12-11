@@ -22,6 +22,7 @@ let frame,globe,previousView,activeView='world',picked=null;
 const regionPanel=window.createRegionPanel({
   highlight:(region,seats)=>globe.setSelectedRegion(region,seats),
   enableRegions:()=>document.querySelector('[data-layer="regions"]').click(),
+  locateEvent,
   locate:region=>{
     if(!region.label)return;
     const p=globe.project(...region.label);
@@ -53,6 +54,7 @@ function showPick(p){
   if(!p){hideHit();return;}
   const item=p.item||{},kind=p.type||p.kind;
   if(kind==='region'){hideHit();regionPanel.select(item);return;}
+  if(kind==='event'){hideHit();regionPanel.showEvents(item);return;}
   const lon=Number.isFinite(item.lon)?item.lon:p.lon,lat=Number.isFinite(item.lat)?item.lat:p.lat;
   const anchored=Number.isFinite(lon)&&Number.isFinite(lat);
   const coord=anchored?Math.abs(lat).toFixed(2)+'°'+(lat>=0?'N':'S')+'  '+Math.abs(lon).toFixed(2)+'°'+(lon>=0?'E':'W'):'';
@@ -128,6 +130,11 @@ function goView(name, position, animate=true){
   hideHit();setArea(name);markView(name);viewUntil=performance.now()+1600;
   globe.focus(...(position||stations[name]),animate);
   updateLink();
+}
+function locateEvent(event){
+  if(!layers.regions && (event.regions.length || event.politySite))document.querySelector('[data-layer=regions]').click();
+  goView(event.area,[...event.location,3.2],false);
+  regionPanel.showEvents(event);
 }
 $('areaSelect').onchange=e=>goView(e.target.value||'world');
 const yearControl=$('timeOpen');
@@ -258,9 +265,7 @@ function renderYearList(group){
       $('timeDialog').close();
       if (!await applyYear(milestone.year)) return;
       if(eventsView){
-        if(!layers.regions && milestone.regions.length)document.querySelector('[data-layer=regions]').click();
-        goView(milestone.area,[...milestone.location,3.2],false);
-        regionPanel.showEvents(milestone);
+        locateEvent(milestone);
       }else if(milestone.area)goView(milestone.area,[milestone.lon,milestone.lat,3.2]);
       else if(!areas[area].regional)goView('china');
       yearControl.focus({preventScroll:true});
@@ -460,6 +465,7 @@ function about(){
     for(const event of events){
       const line=addLine(el,'p',(event.scope?'【'+event.scope+'】':'')+event.title+'。'+event.detail+(event.dateNote?' '+event.dateNote:'')+' ');
       line.append(dataSource(event.sourceUrl,event.source));
+      if(event.politySite)line.append(' · ',dataSource(event.politySite.sourceUrl,event.politySite.source));
     }
   }
   addLine(el,'h3','中华分图 · '+nameOf(frame));

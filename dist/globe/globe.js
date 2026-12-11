@@ -400,6 +400,19 @@
         if(active){ctx.beginPath();ctx.arc(p.x,p.y,8,0,2*Math.PI);ctx.strokeStyle='#fff1c7';ctx.lineWidth=1;ctx.stroke();}
         hits.push({type:'place',item,name:item.name,x:p.x,y:p.y,box:{x:p.x-7,y:p.y-7,w:14,h:14}});
       }
+      if(layers.regions)for(const event of window.ATLAS_CIVILIZATION_EVENTS?.atYear(frame.year)||[]){
+        if(!event.politySite)continue;
+        const p=project(...event.location);
+        if(!p.visible||p.z<.12)continue;
+        const name=event.politySite.name;
+        ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);
+        ctx.fillStyle='#ffd06a';ctx.fill();ctx.strokeStyle='#493e32';ctx.lineWidth=1.5;ctx.stroke();
+        const box={x:p.x-6,y:p.y-6,w:12,h:12};
+        used.push(box);
+        hits.push({type:'event',item:event,name,x:p.x,y:p.y,box});
+        candidates.push({item:event,name,type:'event',p,priority:85,size:clamp((compact?12:14)+z*1.65,13,24),weight:700,
+          ink:'#ffd06a',halo:'rgba(48,42,30,.91)'});
+      }
       candidates.sort((a,b)=>b.priority-a.priority||(b.importance||0)-(a.importance||0));
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
       for(const c of candidates){
@@ -411,7 +424,8 @@
         const tw=ctx.measureText(label).width, th=size+1;
         const national={'曹魏':[[4,-5],[8,-12],[0,-16]],'蜀汉':[[-5,5],[-10,6],[-12,12]],'孙吴':[[7,5],[11,7],[10,13]]};
         const localOffsets=c.type==='region'&&z<1.7?(national[name]||[]):[];
-        const shifts=c.type==='place'?[[tw/2+6,0],[-tw/2-6,0],[tw/2+5,-10],[0,-13],[0,13]]:
+        const shifts=c.type==='event'?[[tw/2+11,0],[-tw/2-11,0],[0,-th/2-10],[0,th/2+10]]:
+          c.type==='place'?[[tw/2+6,0],[-tw/2-6,0],[tw/2+5,-10],[0,-13],[0,13]]:
           c.type==='region'?[...localOffsets,[0,0],[0,-size*.64],[0,size*.70],[-size*.65,0],[size*.65,0]]:[[0,0],[0,-8],[0,8]];
         if(compact&&c.type==='place'&&(c.capital||c.item.major)){
           for(const dy of [size*.2,-size*.2,size*.8,-size*.8])shifts.push([-tw/2-6,dy],[tw/2+6,dy]);
@@ -562,9 +576,13 @@
     function pick(x,y){
       if(pending){cancelAnimationFrame(pending);display();}
       const ll=unproject(x,y);if(!ll)return null;
-      const active={place:layers.places,region:layers.regions,river:layers.rivers,lake:layers.rivers,terrain:layers.terrain};
+      const active={place:layers.places,region:layers.regions,event:layers.regions,river:layers.rivers,lake:layers.rivers,terrain:layers.terrain};
       const hit=[...hits].reverse().find(h=>active[h.type]&&x>=h.box.x&&x<=h.box.x+h.box.w&&y>=h.box.y&&y<=h.box.y+h.box.h);
       if(hit?.type==='region')return {type:'region',item:hit.item,name:hit.name,x,y,...ll};
+      if(hit?.type==='event'){
+        const [lon,lat]=hit.item.location;
+        return {type:hit.type,item:hit.item,name:hit.name,x,y,lon,lat};
+      }
       ctx.save();ctx.setTransform(1,0,0,1,0,0);
       // A place or a river can be picked ahead of the underlying territory.
       // Keep the location's own polity available when deciding whether to
