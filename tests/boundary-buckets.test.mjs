@@ -9,7 +9,7 @@ import {buildBoundaryBuckets} from '../tools/build-boundary-buckets.mjs';
 import stateTools from '../tools/atlas-year-states.cjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-const rawFiles = new Set(['annual-boundaries', 'qin-boundaries', 'later-boundaries', 'dated-corrections', 'world-boundaries']
+const rawFiles = new Set(['annual-boundaries', 'qin-boundaries', 'later-boundaries', 'dated-corrections', 'world-boundaries', 'modern-boundaries']
   .map(name => 'globe/' + name + '.js'));
 
 // Intern the *complete* coordinate arrays on both sides so inequality in one
@@ -67,7 +67,7 @@ test('year buckets reproduce all dated raw boundary APIs and every mapped year e
     ...original.ANNUAL_BOUNDARIES.map(r => r.from)));
   assert.equal(ranges.at(-1)[1], original.GLOBE_HISTORY.lastYear);
   for (let i = 1; i < ranges.length; i++) assert.equal(ranges[i][0], ranges[i-1][1] + 1);
-  for (const api of ['annualControlAt', 'periodAtlasAt', 'laterAtlasAt', 'worldRegionsAt']) {
+  for (const api of ['annualControlAt', 'periodAtlasAt', 'laterAtlasAt', 'worldRegionsAt','modernRegionsAt']) {
     assert.deepEqual(packed[api].changeYears, original[api].changeYears);
   }
   assert.deepEqual(packed.ANNUAL_BOUNDARY_NOTES, original.ANNUAL_BOUNDARY_NOTES);
@@ -101,6 +101,11 @@ test('year buckets reproduce all dated raw boundary APIs and every mapped year e
       const world = original.worldRegionsAt(year);
       for (const r of world) worldKeys.add(r.originalName);
       assert.deepEqual(cold.worldRegionsAt(year).map(recordId), world.map(recordId), 'world ' + year);
+      if (year>=1645) {
+        const modern = original.modernRegionsAt(year);
+        assert.ok(modern.length>0, 'modern polities '+year);
+        assert.deepEqual(cold.modernRegionsAt(year).map(recordId), modern.map(recordId), 'modern '+year);
+      }
 
       const {regions: a, places: ap, ...metaA} = packed.GLOBE_HISTORY.atYear(year);
       const {regions: b, places: bp, ...metaB} = original.GLOBE_HISTORY.atYear(year);

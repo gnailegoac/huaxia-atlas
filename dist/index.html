@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2925"><title>舆时 · 世界历史地球仪</title>
-<meta name="description" content="在可旋转的地球上逐年探索远古至公元1644年的世界历史疆域、政权与当时的地名。">
+<meta name="description" content="在可旋转的地球上逐年探索远古至公元2000年的世界历史疆域、政权与当时的地名。">
 <link rel="icon" type="image/svg+xml" href="./globe/orbit.svg">
 <link rel="stylesheet" href="./globe/interface.css?v=95fcc0ca">
 <link rel="stylesheet" href="./globe/sidebar.css?v=3a9f081c">
 <link rel="stylesheet" href="./globe/year-dial.css?v=b587af46">
 <link rel="stylesheet" href="./globe/theme.css?v=0e68127a">
 <link rel="stylesheet" href="./globe/channels.css?v=8487f53f">
-<script defer src="./globe/milestones.js?v=6aec8f45" type="application/x-atlas-script"></script>
-<script defer src="./globe/civilization-events.js?v=407faec0" type="application/x-atlas-script"></script>
-<script defer src="./globe/war-tracks.js?v=90bfa45f" type="application/x-atlas-script"></script>
-<script defer src="./globe/person-tracks.js?v=80b9871c" type="application/x-atlas-script"></script>
+<script defer src="./globe/milestones.js?v=106d2dc8" type="application/x-atlas-script"></script>
+<script defer src="./globe/civilization-events.js?v=b3a98c32" type="application/x-atlas-script"></script>
+<script defer src="./globe/war-tracks.js?v=a4fcb805" type="application/x-atlas-script"></script>
+<script defer src="./globe/person-tracks.js?v=533edab2" type="application/x-atlas-script"></script>
 <script defer src="./globe/channel-catalog.js?v=0d30bbba" type="application/x-atlas-script"></script>
 <script defer src="./globe/channels.js?v=da28efd4" type="application/x-atlas-script"></script>
 <script defer src="./atlas-data.js" type="application/x-atlas-script"></script>
@@ -24,12 +24,15 @@
 <script defer src="./globe/dated-places.js?v=5a78240f" type="application/x-atlas-script"></script>
 <script defer src="./globe/later-places.js?v=177bf8f9" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-boundaries.js?v=c59045e8" type="application/x-atlas-script"></script>
+<script defer src="./globe/modern-boundaries.js?v=d4284ae2" type="application/x-atlas-script"></script>
+<script defer src="./globe/modern-facts-data.js?v=cf0df9f1" type="application/x-atlas-script"></script>
+<script defer src="./globe/modern-places.js?v=63958154" type="application/x-atlas-script"></script>
 <script defer src="./globe/pleiades-places.js?v=1c9a9171" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-capitals-data.js?v=65089321" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-capitals-curated.js?v=65feb08e" type="application/x-atlas-script"></script>
-<script defer src="./globe/world-places.js?v=89f00d3b" type="application/x-atlas-script"></script>
-<script defer src="./globe/world-navigation.js?v=b24bc496" type="application/x-atlas-script"></script>
-<script defer src="./globe/history.js?v=c38b4e0e" type="application/x-atlas-script"></script>
+<script defer src="./globe/world-places.js?v=d93b2bd5" type="application/x-atlas-script"></script>
+<script defer src="./globe/world-navigation.js?v=777e8205" type="application/x-atlas-script"></script>
+<script defer src="./globe/history.js?v=72e7bf02" type="application/x-atlas-script"></script>
 <script defer src="./globe/ancient-rulers.js?v=f540bf43" type="application/x-atlas-script"></script>
 <script defer src="./globe/mesopotamian-rulers.js?v=3d8447f2" type="application/x-atlas-script"></script>
 <script defer src="./globe/korean-rulers.js?v=6d1da558" type="application/x-atlas-script"></script>
@@ -43,13 +46,13 @@
 <script defer src="./globe/authority-venice.js?v=c18a58e4" type="application/x-atlas-script"></script>
 <script defer src="./globe/roman-magistrates.js?v=ac9f6c05" type="application/x-atlas-script"></script>
 <script defer src="./globe/ruler-facts.js?v=18a28a46" type="application/x-atlas-script"></script>
-<script defer src="./globe/polity-info.js?v=6c412015" type="application/x-atlas-script"></script>
+<script defer src="./globe/polity-info.js?v=1dccb85d" type="application/x-atlas-script"></script>
 <script defer src="./globe/year-dial.js?v=e575c14d" type="application/x-atlas-script"></script>
 <script defer src="./globe/region-panel.js?v=81df8e15" type="application/x-atlas-script"></script>
 <script defer src="./assets/geo/globe/hydro.js" type="application/x-atlas-script"></script>
 <script defer src="./globe/world-physical.js?v=39fdc9d1" type="application/x-atlas-script"></script>
 <script defer src="./globe/globe.js?v=14287f6f" type="application/x-atlas-script"></script>
-<script defer src="./globe/interface.js?v=f4573dbb" type="application/x-atlas-script"></script>
+<script defer src="./globe/interface.js?v=cff85139" type="application/x-atlas-script"></script>
 </head><body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><ellipse cx="18" cy="18" rx="15.8" ry="6" transform="rotate(-37 18 18)"/><path d="M17 5.6c4.4 3.8 7.6 13.9 5.2 22.9"/></symbol>
@@ -76,7 +79,7 @@
 <aside class="rail" aria-label="年代与疆域">
   <section class="time">
     <div class="timeHeading"><h2>年代</h2><span class="dialHint" aria-hidden="true">上下拨动<span class="wheelHint"> · 点选后滚动</span></span><span id="eraName">3 世纪</span></div>
-    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份拨盘" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="1644" aria-valuenow="250" aria-valuetext="公元250年" title="上下拖动调年，或点选后用滚轮调年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
+    <div id="timeOpen" role="spinbutton" tabindex="0" aria-label="年份拨盘" aria-describedby="yearHelp" aria-valuemin="-1700000" aria-valuemax="2000" aria-valuenow="250" aria-valuetext="公元250年" title="上下拖动调年，或点选后用滚轮调年"><span id="prefix">公元</span><b id="year">250</b><span id="suffix">年</span></div>
     <div class="timeNav"><button id="previous" aria-label="上一年" title="上一年"><svg><use href="#i-prev"/></svg></button><button id="indexOpen" aria-haspopup="dialog" aria-controls="timeDialog">选择年份<svg aria-hidden="true"><use href="#i-down"/></svg></button><button id="next" aria-label="下一年" title="下一年"><svg><use href="#i-next"/></svg></button></div>
     <span id="yearHelp" class="sr">上下拖动拨盘可调年。点选后滚轮向下到下一年，向上到上一年。右方向键前进一年，左方向键后退一年。按回车可输入年份。</span>
     <p id="timeNote" hidden></p>

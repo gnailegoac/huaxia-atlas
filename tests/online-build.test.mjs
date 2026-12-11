@@ -38,6 +38,17 @@ test('cold links request channel data only for enabled channels or after first u
     const bytes=gzipSync(html).length+requests.reduce((n,file)=>n+gzipSync(readAsset(file)).length,0);
     assert.ok(bytes<800*1024,year+' requires '+bytes+' gzip bytes before a territory can be selected');
   }
+  for (const year of [1645,1949,1999,2000]) {
+    const {window,requests}=open('?year='+year);
+    const {app,ranges,modernPlaces}=window.ATLAS_ASSETS;
+    const files=ranges.find(([from,to])=>from<=year && year<=to)[2];
+    assert.equal(window.ATLAS_ONLINE.year,year);
+    assert.deepEqual(requests,[app,...files,modernPlaces]);
+    assert.equal(new Set(requests).size,requests.length);
+  }
+  const invalid=open('?year=2001'), normal=open('?year=250');
+  assert.equal(invalid.window.ATLAS_ONLINE.year,250);
+  assert.deepEqual(invalid.requests,normal.requests);
   for (const kinds of ['war','person','war,person','other']) {
     const {window,requests}=open('?year=250&channels='+kinds);
     assert.equal(requests.includes(window.ATLAS_ASSETS.channels),kinds!=='other');

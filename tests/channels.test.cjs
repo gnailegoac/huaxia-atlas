@@ -58,3 +58,14 @@ test('the Indus battle and the following audience each link the people present',
   const path=trackById.get('chinggis-khan').nodes;
   assert.equal(path[path.indexOf(battle)+1],audience);
 });
+
+test('newer channel routes continue across the former cutoff and reach the final year', () => {
+  const peace = trackById.get('thirty-years-war').nodes.at(-1);
+  assert.equal(peace.year,1648);
+  assert.equal(peace.chronicle.title,'威斯特伐利亚和约结束三十年战争');
+  assert.deepEqual(byId.get('yorktown').tracks.map(t=>t.id).sort(),['american-independence','george-washington']);
+  const genome = trackById.get('francis-collins').nodes.at(-1);
+  assert.equal(genome.year,2000);
+  assert.ok(byYear.get(2000).includes(genome));
+  assert.deepEqual(genome.location,[-77.036,38.898]);
+});

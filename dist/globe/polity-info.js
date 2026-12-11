@@ -176,7 +176,7 @@
       const facts=window.worldPolityFactsAt?.(frame,region) || {};
       return {name,year,coverageLabel:'按图源分期重建',boundaryFrom:region.from,boundaryTo:region.to,
         boundarySource:region.source,boundarySourceUrl:region.sourceUrl,
-        places:mappedPlaces(frame,region,facts.capitalPoints),...facts,...window.datedRulerFacts?.(region,year)};
+        places:mappedPlaces(frame,region,facts.capitalPoints),...facts,...(year>=1645 ? window.modernOfficeFactsAt?.(region,year) : window.datedRulerFacts?.(region,year))};
     }
     const alternate = frame.additionalBoundarySources?.find(entry => entry.source.startsWith(name + ' · '));
     const boundary = alternate && year <= 420 ? window.periodAtlasAt(year) : frame;
@@ -223,7 +223,7 @@
   }
   window.polityInfoAt = (frame, region) => {
     const info=polityProfile(frame,region);
-    if (info) window.addGoverningAuthorities?.(info,region);
+    if (info && frame.year<=1644) window.addGoverningAuthorities?.(info,region);
     return info;
   };
 })();

@@ -9,7 +9,7 @@ for (const asset of [
 ]) require('../dist/' + asset + '.js');
 
 const {atYear} = window.GLOBE_HISTORY;
-const milestones = window.ATLAS_MILESTONES.filter(item => item.year > 420);
+const milestones = window.ATLAS_MILESTONES.filter(item => item.year > 420 && item.year <= 1644);
 
 // Each point is independent of the atlas polygon and label anchor. For 高昌 and
 // 大理 the preceding regional outline cannot identify the individual local polity.
@@ -86,9 +86,24 @@ test('the Song court at Yashan disappears in 1279', () => {
   assert.deepEqual(ownersAt(1279, 113.05, 22.25), ['元']);
 });
 
-test('every later shortcut is covered by a territorial or capital check', () => {
+test('every shortcut from the Southern Dynasties through the Ming has a territorial or capital check', () => {
   const expected = [...new Set([...transfers.map(row => row[0]), 494, 1279, 1421, 1616])].sort((a, b) => a - b);
   assert.deepEqual(milestones.map(item => item.year), expected);
   assert.deepEqual([...new Set(milestones.map(item => item.group))],
     ['南北朝','隋唐','五代十国','宋辽金夏','蒙元','明']);
+});
+
+test('modern Chinese and world shortcuts reach their individual dated events', () => {
+  const {loadAtlas} = require('../tools/atlas-year-states.cjs');
+  const atlas = loadAtlas();
+  const modern = [...atlas.ATLAS_MILESTONES, ...atlas.WORLD_NAVIGATION.milestones].filter(item => item.year > 1644);
+  for (const item of modern) {
+    const events = atlas.ATLAS_CIVILIZATION_EVENTS.atYear(item.year);
+    if (item.year === 1707) {
+      assert.ok(atlas.GLOBE_HISTORY.atYear(1707).regions.some(region => region.name === '大不列颠王国'));
+    } else {
+      assert.ok(events.some(event => event.title === item.title), item.title);
+    }
+  }
+  assert.ok(modern.some(item => item.year === 1999));
 });

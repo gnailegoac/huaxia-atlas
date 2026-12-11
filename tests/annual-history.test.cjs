@@ -34,7 +34,7 @@ test('valid dates resolve to their own year, including original gaps and the BCE
     assert.equal(frame.year,y);
     assert.ok(frame.eraName && frame.coverageLabel);
   }
-  for (const y of [-1700001,0,1645,1.5,NaN]) assert.throws(() => atYear(y),RangeError);
+  for (const y of [-1700001,0,2001,1.5,NaN]) assert.throws(() => atYear(y),RangeError);
   assert.deepEqual(frames.map(f=>f.year),[...new Set(frames.map(f=>f.year))].sort((a,b)=>a-b));
 });
 

@@ -383,7 +383,6 @@ $('timeForm').onsubmit=e=>{
   if(!/^-?\d+$/.test(v)||!Number.isSafeInteger(y)||y===0||y<firstYear||y>lastYear){$('timeError').textContent='请输入公元前170万年至'+exactYear(lastYear)+'间的年份。纪年没有零年。';$('timeError').hidden=false;return;}
   $('timeDialog').close();applyYear(y);yearControl.focus();
 };
-const placeCatalog = new Set([...window.ATLAS_DATED_PLACES,...window.worldPlacesAt.all]);
 const observations = [];
 for(const f of frames){
   for(const p of f.places){
@@ -417,7 +416,7 @@ function placeList(){
   if(q){
     // Among earlier/later uses of the same name, prefer the nearest documented year.
     const past=[];
-    for(const p of placeCatalog){
+    for(const p of [...window.ATLAS_DATED_PLACES,...window.worldPlacesAt.all]){
       if(frame.year<p.from||frame.year>p.to)past.push({p,year:Math.max(p.from,Math.min(frame.year,p.to))});
     }
     past.push(...observations);
@@ -456,8 +455,28 @@ function placeList(){
   }
   batch(0);
 }
-function openSearch(){$('searchInput').value='';placeList();$('searchDialog').showModal();$('searchInput').focus();}
-$('searchOpen').onclick=openSearch;$('searchInput').oninput=placeList;
+function openSearch(){searchStatus.hidden=true;$('searchInput').value='';placeList();$('searchDialog').showModal();$('searchInput').focus();}
+let searchDownload;
+const searchStatus=document.createElement('p');
+searchStatus.setAttribute('role','status');
+searchStatus.hidden=true;
+$('results').before(searchStatus);
+function updateSearch(){
+  placeList();
+  const needsModern=$('searchInput').value.trim() && window.ATLAS_ONLINE && !window.modernPlacesAt;
+  searchStatus.hidden=!needsModern;
+  if(!needsModern || searchDownload)return;
+  searchStatus.textContent='正在载入近现代地名…';
+  searchDownload=window.ATLAS_ONLINE.loadModernPlaces().then(()=>{
+    searchStatus.hidden=true;
+    if($('searchDialog').open)placeList();
+  },()=>{
+    searchStatus.textContent='近现代地名下载中断。';
+    const retry=document.createElement('button');retry.type='button';retry.textContent='重试';
+    retry.onclick=updateSearch;searchStatus.append(retry);
+  }).finally(()=>{searchDownload=null;});
+}
+$('searchOpen').onclick=openSearch;$('searchInput').oninput=updateSearch;
 function about(){
   const el=$('sources');el.replaceChildren();addLine(el,'h3','自然地理');
   addLine(el,'p','地球底色按海拔分层，地形阴影表现山脊与谷地。河道和地貌名采用现代资料，黄河下游等河段历代曾多次改道。');
@@ -489,7 +508,7 @@ function about(){
       if(event.politySite)line.append(' · ',dataSource(event.politySite.sourceUrl,event.politySite.source));
     }
   }
-  addLine(el,'h3','中华分图 · '+nameOf(frame));
+  addLine(el,'h3',(frame.year>=1645?'近现代疆域 · ':'中华分图 · ')+nameOf(frame));
   if(frame.coverageLabel)addLine(el,'p',frame.coverageLabel);
   if(Number.isInteger(frame.boundaryFrom)&&Number.isInteger(frame.boundaryTo)){
     addLine(el,'p','本图所用分期资料的适用期为'+yearRange(frame.boundaryFrom,frame.boundaryTo)+'。');

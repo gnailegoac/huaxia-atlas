@@ -82,7 +82,8 @@ test('deep prehistory and the closing year are reachable, including sites withou
   assert.equal(stoneTools.area, 'africa');
   assert.deepEqual(stoneTools.regions, []);
   assert.equal(stoneTools.approximate, true);
-  assert.ok(atYear(lastYear).some(event => event.title.includes('北京')));
+  assert.ok(atYear(1644).some(event => event.title.includes('北京')));
+  assert.ok(atYear(lastYear).some(event => event.title.includes('人类基因组')));
 });
 
 test('independent works in 1543 keep their own sources and contemporary territories', () => {
@@ -117,4 +118,66 @@ test('same-year Chinese and overseas events retain separate territories', () => 
   assert.deepEqual(opera.regions, ['明']);
   assert.deepEqual(silver.regions, ['西班牙帝国']);
   assert.deepEqual(atYear(-209).find(event => event.title.includes('大泽乡')).regions, ['秦', '楚']);
+});
+
+test('modern multi-event years point to the contemporary governments and sites', () => {
+  const at = (year, text) => atYear(year).find(event => event.title.includes(text));
+  assert.deepEqual(at(1947, '印度与巴基斯坦').regions, ['印度自治领','巴基斯坦']);
+  assert.deepEqual(at(1989, '柏林墙').regions, ['柏林（分区占领）']);
+  assert.deepEqual(at(1989, '万维网').regions, ['瑞士联邦']);
+  assert.deepEqual(at(1989, '北京').regions, ['中华人民共和国']);
+  assert.deepEqual(at(1999, '澳门').regions, ['中华人民共和国']);
+});
+
+function coversPoint({geometry}, [lon, lat]) {
+  function inside(ring) {
+    let hit = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [ax, ay] = ring[j], [bx, by] = ring[i];
+      if ((ay > lat) !== (by > lat) && lon < ax + (bx - ax) * (lat - ay) / (by - ay)) hit = !hit;
+    }
+    return hit;
+  }
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  return polygons.some(([outer, ...holes]) => inside(outer) && !holes.some(inside));
+}
+
+test('every modern civilization event locates its gold polity, including sites and cross-border events', () => {
+  // Preserve the real event coordinates where coast simplification cuts off a
+  // town, launch site or barrier island. Each inland check is within 12 km.
+  const coasts = new Map([
+    ['苏伊士运河通航', [[32.3, 31.26], [32.26, 31.19], '埃及赫迪夫领']],
+    ['莱特兄弟完成受控的动力飞行', [[-75.674, 36.016], [-75.73, 35.96], '美国']],
+    ['甘地步行到海边抗议食盐专卖', [[72.8, 20.89], [72.90, 20.87], '英属印度']],
+    ['以色列在特拉维夫宣布建国', [[34.771, 32.062], [34.81, 32.065], '以色列']],
+    ['阿波罗11号启程完成人类首次登月', [[-80.604, 28.608], [-80.63, 28.608], '美国']],
+  ]);
+  const attestedSites = new Map([
+    ['清俄签订《尼布楚条约》', ['俄罗斯沙皇国', '尼布楚堡', [116.61, 51.93], ['清', '俄罗斯沙皇国']]],
+    ['武昌起义引发辛亥革命', ['湖北军政府', '武昌', [114.306, 30.545], []]],
+    ['布尔什维克在彼得格勒推翻临时政府', ['俄国苏维埃政府', '彼得格勒', [30.314, 59.941], []]],
+  ]);
+  for (const event of all.filter(e => e.year > 1644)) {
+    const {year, title, location, regions, politySite} = event;
+    const frame = historicalFrame(year);
+    const owners = point => frame.regions.filter(region => coversPoint(region, point)).map(r => r.name);
+    const matched = owners(location);
+    if (attestedSites.has(title)) {
+      const [name, place, expectedLocation, expectedRegions] = attestedSites.get(title);
+      assert.deepEqual([politySite?.name, politySite?.place, location, regions], [name, place, expectedLocation, expectedRegions], title);
+      assert.ok(politySite.source && new URL(politySite.sourceUrl).protocol === 'https:', title);
+    } else if (title === '联大通过第2758号决议') {
+      assert.deepEqual(location, [-73.968, 40.75]);
+      assert.deepEqual(regions, ['中华人民共和国']);
+      assert.deepEqual(matched, ['美国']);
+    } else if (coasts.has(title)) {
+      const [site, inland, name] = coasts.get(title);
+      assert.deepEqual(location, site, title);
+      assert.deepEqual(regions, [name], title);
+      assert.ok(!matched.length || matched.includes(name), title);
+      assert.ok(owners(inland).includes(name), title);
+    } else {
+      assert.ok(regions.some(name => matched.includes(name)), year + ' ' + title + ' / ' + matched.join('、'));
+    }
+  }
 });

@@ -3445,4 +3445,347 @@ window.ATLAS_PERSON_TRACKS = [
       },
     ],
   },
+  {
+    id: "isaac-newton", name: "艾萨克·牛顿", nodes: [
+      {
+        id: "newton-lucasian", year: 1669, place: "剑桥·三一学院", area: "europe", location: [0.115, 52.207],
+        title: "牛顿出任卢卡斯数学教授", detail: "牛顿在剑桥接替巴罗担任教授，随后就光学等课题讲学。",
+        source: "剑桥大学牛顿研究所 · 牛顿生平", sourceUrl: "https://www.newton.ac.uk/about/isaac-newton/isaac-newtons-life/",
+      },
+      {id: "newton-principia", place: "伦敦", chronicleTitle: "牛顿出版《自然哲学的数学原理》"},
+      {
+        id: "newton-mint", year: 1696, place: "伦敦·伦敦塔", area: "europe", location: [-0.076, 51.508],
+        title: "牛顿赴皇家铸币厂任职", detail: "牛顿离开剑桥，在铸币厂主持全国重铸银币所需的行政工作。",
+        source: "剑桥大学牛顿研究所 · 牛顿生平", sourceUrl: "https://www.newton.ac.uk/about/isaac-newton/isaac-newtons-life/",
+      },
+    ],
+  },
+  {
+    id: "james-watt", name: "詹姆斯·瓦特", nodes: [
+      {
+        id: "watt-glasgow", year: 1757, place: "格拉斯哥大学旧址", area: "europe", location: [-4.246, 55.86],
+        title: "瓦特在格拉斯哥大学设立仪器作坊", detail: "大学为瓦特提供工作场所。他为师生制作和维修科学仪器，在这里接触到蒸汽机模型。",
+        source: "英国科学博物馆集团 · 詹姆斯·瓦特", sourceUrl: "https://collection.sciencemuseumgroup.org.uk/people/ap24508/watt-james",
+      },
+      {id: "watt-condenser", place: "格拉斯哥", chronicleTitle: "瓦特制成分离式冷凝器模型"},
+      {
+        id: "watt-soho", year: 1775, place: "伯明翰·索霍", area: "europe", location: [-1.923, 52.498],
+        title: "瓦特与博尔顿合办蒸汽机企业", detail: "瓦特与制造商马修·博尔顿合作，把改良蒸汽机推广到矿山和工厂。",
+        source: "英国科学博物馆集团 · 詹姆斯·瓦特", sourceUrl: "https://collection.sciencemuseumgroup.org.uk/people/ap24508/watt-james",
+      },
+    ],
+  },
+  {
+    id: "george-washington", name: "乔治·华盛顿", nodes: [
+      {
+        id: "washington-cambridge", year: 1775, place: "马萨诸塞·剑桥", area: "northamerica", location: [-71.12, 42.376],
+        title: "华盛顿接掌大陆军", detail: "获大陆会议任命后，他抵达波士顿附近的营地，接掌围城的殖民地军队。",
+        source: "弗农山庄 · 华盛顿与独立战争", sourceUrl: "https://www.mountvernon.org/george-washington/the-revolutionary-war/timeline",
+      },
+      {ref: "yorktown"},
+      {
+        id: "washington-resigns", year: 1783, place: "安纳波利斯", area: "northamerica", location: [-76.491, 38.979],
+        title: "华盛顿向国会交还大陆军指挥权", detail: "战争结束后，华盛顿向在马里兰州开会的国会辞去大陆军总司令职务。",
+        source: "弗农山庄 · 华盛顿与独立战争", sourceUrl: "https://www.mountvernon.org/george-washington/the-revolutionary-war/timeline",
+      },
+    ],
+  },
+  {
+    id: "simon-bolivar", name: "西蒙·玻利瓦尔", nodes: [
+      {
+        id: "bolivar-angostura", year: 1819, place: "安戈斯图拉", area: "southamerica", location: [-63.55, 8.145],
+        title: "玻利瓦尔在安戈斯图拉发表演说", detail: "在奥里诺科河畔召开的代表会议上，玻利瓦尔就独立后的政府组织提出主张。",
+        source: "墨西哥国家历史研究所 · 伊比利亚美洲独立", sourceUrl: "https://www.inehrm.gob.mx/work/models/inehrm/Resource/439/1/images/independencia.pdf#page=96",
+      },
+      {
+        id: "bolivar-boyaca", year: 1819, place: "博亚卡桥", area: "southamerica", location: [-73.431, 5.456],
+        title: "独立军在博亚卡获胜", detail: "玻利瓦尔领导的军队击败西班牙王党军，进而进入新格拉纳达首府波哥大。",
+        source: "哥伦比亚共和国银行文化网 · 哥伦比亚历史地图", sourceUrl: "https://www.banrepcultural.org/biblioteca-virtual/credencial-historia/numero-38/atlas-basico-de-historia-de-colombia",
+      },
+      {
+        id: "bolivar-carabobo", year: 1821, place: "卡拉沃沃", area: "southamerica", location: [-68.166, 10.011],
+        title: "玻利瓦尔在卡拉沃沃取胜", detail: "这场胜利让爱国军进入加拉加斯，巩固了委内瑞拉大部分地区的独立。",
+        source: "墨西哥国家历史研究所 · 伊比利亚美洲独立", sourceUrl: "https://www.inehrm.gob.mx/work/models/inehrm/Resource/439/1/images/independencia.pdf#page=96",
+      },
+    ],
+  },
+  {
+    id: "charles-darwin", name: "查尔斯·达尔文", nodes: [
+      {
+        id: "darwin-beagle", year: 1831, place: "普利茅斯近海", area: "europe", location: [-4.184, 50.356],
+        title: "达尔文搭乘“小猎犬”号出航", detail: "他作为博物学观察者离开英国，开始历时近五年的考察航程。",
+        source: "剑桥大学达尔文通信项目 · 生平年表", sourceUrl: "https://www.darwinproject.ac.uk/learning-resources/timeline",
+      },
+      {
+        id: "darwin-galapagos", year: 1835, place: "加拉帕戈斯群岛·圣克里斯托瓦尔岛", area: "southamerica", location: [-89.61, -0.82],
+        title: "达尔文抵达加拉帕戈斯群岛", detail: "他在岛上记录动物、植物和地质，并收集标本，岛屿间物种差异后来成为他论证演化的重要材料。",
+        source: "剑桥大学达尔文通信项目 · 生平年表", sourceUrl: "https://www.darwinproject.ac.uk/learning-resources/timeline",
+      },
+      {id: "darwin-origin", place: "伦敦", chronicleTitle: "达尔文出版《物种起源》"},
+    ],
+  },
+  {
+    id: "lin-zexu", name: "林则徐", nodes: [
+      {
+        id: "lin-guangzhou", year: 1839, place: "广州", area: "china", location: [113.264, 23.129],
+        title: "林则徐抵达广州查禁鸦片", detail: "奉命赴粤的钦差大臣在广州督办禁烟，要求外商交出囤存的鸦片。",
+        source: "福州市人民政府 · 林则徐", sourceUrl: "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/mdrj/200508/t20050816_129456.htm",
+      },
+      {ref: "humen-destruction"},
+      {
+        id: "lin-yili", year: 1842, place: "伊犁·惠远城一带", area: "china", location: [80.88, 44.05],
+        title: "林则徐流放抵达伊犁", detail: "在鸦片战争期间被革职后，林则徐被发往伊犁，后来参与当地屯垦与水利事务。",
+        source: "福州市人民政府 · 林则徐", sourceUrl: "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/mdrj/200508/t20050816_129456.htm",
+      },
+    ],
+  },
+  {
+    id: "henry-dunant", name: "亨利·杜南", nodes: [
+      {
+        id: "dunant-solferino", year: 1859, place: "索尔费里诺", area: "europe", location: [10.566, 45.371],
+        title: "杜南目睹索尔费里诺战役的伤亡", detail: "他协助平民救护伤员，并开始思考建立常设志愿救护组织。",
+        source: "红十字国际委员会 · 创立初期历史", sourceUrl: "https://www.icrc.org/en/document/founding-and-early-years-icrc-1863-1914",
+      },
+      {
+        id: "dunant-memory", year: 1862, place: "日内瓦", area: "europe", location: [6.146, 46.201],
+        title: "杜南出版《索尔费里诺回忆录》", detail: "书中叙述伤员的处境，呼吁各国在平时组织救护力量。",
+        source: "红十字国际委员会 · 创立初期历史", sourceUrl: "https://www.icrc.org/en/document/founding-and-early-years-icrc-1863-1914",
+      },
+      {
+        id: "dunant-committee", year: 1863, place: "日内瓦", area: "europe", location: [6.146, 46.201],
+        title: "杜南与同伴创建救护委员会", detail: "日内瓦的五名发起人组成委员会，后来发展为红十字国际委员会。",
+        source: "红十字国际委员会 · 创立初期历史", sourceUrl: "https://www.icrc.org/en/document/founding-and-early-years-icrc-1863-1914",
+      },
+    ],
+  },
+  {
+    id: "abraham-lincoln", name: "亚伯拉罕·林肯", nodes: [
+      {
+        id: "lincoln-inauguration", year: 1861, place: "华盛顿·国会大厦", area: "northamerica", location: [-77.009, 38.889],
+        title: "林肯首次宣誓就任美国总统", detail: "在南方各州相继宣布退出联邦之际，林肯发表第一次就职演说。",
+        source: "美国国家公园管理局 · 林肯的演说", sourceUrl: "https://www.nps.gov/liho/learn/historyculture/speeches.htm",
+      },
+      {
+        id: "lincoln-gettysburg", year: 1863, place: "葛底斯堡·国家公墓", area: "northamerica", location: [-77.231, 39.818],
+        title: "林肯发表葛底斯堡演说", detail: "林肯在公墓落成仪式上，把内战中阵亡者的牺牲与平等及民有、民治、民享的政府联系起来。",
+        source: "美国国家公园管理局 · 林肯的演说", sourceUrl: "https://www.nps.gov/liho/learn/historyculture/speeches.htm",
+      },
+      {
+        id: "lincoln-second-inauguration", year: 1865, place: "华盛顿·国会大厦", area: "northamerica", location: [-77.009, 38.889],
+        title: "林肯发表第二次就职演说", detail: "南北战争接近尾声时，他在华盛顿谈及奴隶制、战争造成的苦难与战后重建。",
+        source: "美国国家公园管理局 · 林肯的演说", sourceUrl: "https://www.nps.gov/liho/learn/historyculture/speeches.htm",
+      },
+    ],
+  },
+  {
+    id: "louis-pasteur", name: "路易·巴斯德", nodes: [
+      {
+        id: "pasteur-lille", year: 1854, place: "里尔", area: "europe", location: [3.062, 50.632],
+        title: "巴斯德出任里尔理学院院长", detail: "法国北部的产业需求促使他研究发酵过程，并与当地生产者建立联系。",
+        source: "巴斯德研究所 · 巴斯德的早期研究", sourceUrl: "https://www.pasteur.fr/en/about-us/early-years-1847-1862",
+      },
+      {id: "pasteur-rabies", place: "巴黎·高等师范学校", chronicleTitle: "巴斯德团队为被犬咬伤者施行狂犬病预防接种"},
+      {
+        id: "pasteur-institute", year: 1888, place: "巴黎·巴斯德研究所", area: "europe", location: [2.31, 48.84],
+        title: "巴黎巴斯德研究所开幕", detail: "在国际募捐支持下，新研究所开始把研究、教学和公共医疗联系起来。",
+        source: "巴斯德研究所 · 创院史", sourceUrl: "https://www.pasteur.fr/en/whats-new/latest-news/news/130-years-ago-institut-pasteur-was-under-construction",
+      },
+    ],
+  },
+  {
+    id: "kate-sheppard", name: "凯特·谢泼德", nodes: [
+      {
+        id: "sheppard-petition", year: 1893, place: "基督城", area: "oceania", location: [172.591, -43.527],
+        title: "谢泼德组织全国妇女选举权请愿", detail: "她与各地活动者征集并汇总签名，将大规模请愿送交新西兰议会。",
+        source: "《新西兰传记辞典》 · 凯特·谢泼德", sourceUrl: "https://teara.govt.nz/en/biographies/2s20/sheppard-katherine-wilson",
+      },
+      {
+        id: "sheppard-ribbon", year: 1895, place: "基督城", area: "oceania", location: [172.636, -43.532],
+        title: "谢泼德主编《白丝带》", detail: "她通过妇女团体创办的刊物继续讨论选举权与社会改革。",
+        source: "《新西兰传记辞典》 · 凯特·谢泼德", sourceUrl: "https://teara.govt.nz/en/biographies/2s20/sheppard-katherine-wilson",
+      },
+      {
+        id: "sheppard-council", year: 1896, place: "基督城", area: "oceania", location: [172.636, -43.532],
+        title: "谢泼德出任全国妇女理事会主席", detail: "理事会在基督城召开首届会议，团结多个组织继续推动妇女参与公共事务。",
+        source: "《新西兰传记辞典》 · 凯特·谢泼德", sourceUrl: "https://teara.govt.nz/en/biographies/2s20/sheppard-katherine-wilson",
+      },
+    ],
+  },
+  {
+    id: "marie-curie", name: "玛丽·居里", nodes: [
+      {
+        id: "curie-paris", year: 1891, place: "巴黎·索邦", area: "europe", location: [2.343, 48.849],
+        title: "玛丽赴巴黎学习物理", detail: "她从华沙前往巴黎大学读书，开始在法国从事物理与化学研究。",
+        source: "英国科学博物馆集团 · 玛丽·居里", sourceUrl: "https://collection.sciencemuseumgroup.org.uk/people/cp37187/marie-curie",
+      },
+      {id: "curie-elements", place: "巴黎", chronicleTitle: "居里夫妇公布钋和镭的研究"},
+      {
+        id: "curie-sorbonne", year: 1906, place: "巴黎·索邦", area: "europe", location: [2.343, 48.849],
+        title: "居里夫人在索邦接续皮埃尔的课程", detail: "皮埃尔去世后，她在巴黎大学接续他的教职，向学生讲授物理学。",
+        source: "巴黎市政府 · 居里夫人的巴黎足迹", sourceUrl: "https://www.paris.fr/pages/balade-dans-le-paris-savant-de-marie-curie-19071",
+      },
+    ],
+  },
+  {
+    id: "albert-einstein", name: "阿尔伯特·爱因斯坦", nodes: [
+      {id: "einstein-relativity", place: "伯尔尼", chronicleTitle: "爱因斯坦在伯尔尼提出狭义相对论"},
+      {
+        id: "einstein-eth", year: 1912, place: "苏黎世联邦理工学院", area: "europe", location: [8.548, 47.376],
+        title: "爱因斯坦回到苏黎世担任教授", detail: "离开布拉格后，他在母校任教，并与数学家格罗斯曼讨论引力理论所需的数学。",
+        source: "多诺斯蒂亚国际物理中心 · 爱因斯坦年表", sourceUrl: "https://dipc.ehu.eus/en/science-society/albert-einstein/the-man/biography/timeline?set_language=en",
+      },
+      {
+        id: "einstein-gr", year: 1915, place: "柏林·普鲁士科学院", area: "europe", location: [13.395, 52.517],
+        title: "爱因斯坦报告广义相对论场方程", detail: "他在科学院提交引力场方程，将引力与时空的几何性质结合起来。",
+        source: "多诺斯蒂亚国际物理中心 · 爱因斯坦年表", sourceUrl: "https://dipc.ehu.eus/en/science-society/albert-einstein/the-man/biography/timeline?set_language=en",
+      },
+    ],
+  },
+  {
+    id: "sun-yat-sen", name: "孙中山", nodes: [
+      {
+        id: "sun-honolulu", year: 1894, place: "檀香山", area: "oceania", location: [-157.859, 21.31],
+        title: "孙中山在檀香山组织兴中会", detail: "孙中山联合当地华侨建立团体，筹划推翻清廷、建设共和政体。",
+        source: "中国政协网 · 孙中山", sourceUrl: "https://www.cppcc.gov.cn/2011/09/19/ARTI1316420681884963.shtml",
+      },
+      {
+        id: "sun-tokyo", year: 1905, place: "东京", area: "eastasia", location: [139.75, 35.69],
+        title: "孙中山参与创建中国同盟会", detail: "多个革命团体成员在东京联合，推选孙中山为总理。",
+        source: "中国政协网 · 孙中山", sourceUrl: "https://www.cppcc.gov.cn/2011/09/19/ARTI1316420681884963.shtml",
+      },
+      {id: "roc-inaugurated", place: "南京", chronicleTitle: "中华民国临时政府成立"},
+    ],
+  },
+  {
+    id: "mahatma-gandhi", name: "莫罕达斯·甘地", nodes: [
+      {
+        id: "gandhi-johannesburg", year: 1906, place: "约翰内斯堡", area: "africa", location: [28.043, -26.2],
+        title: "甘地组织反对歧视性登记制度的集会", detail: "当地印度裔居民商议以非暴力抵抗应对德兰士瓦当局的强制登记。",
+        source: "印度甘地纪念馆 · 甘地年谱", sourceUrl: "https://www.gandhismriti.gov.in/more/chronology-mahatma-gandhi",
+      },
+      {
+        id: "gandhi-ahmedabad", year: 1930, place: "艾哈迈达巴德·萨巴尔马蒂", area: "southasia", location: [72.581, 23.06],
+        title: "甘地与同行者出发进行食盐长征", detail: "他们从修行院出发，步行至古吉拉特海岸，以抗议英属印度的食盐法规。",
+        source: "印度甘地纪念馆 · 甘地年谱", sourceUrl: "https://www.gandhismriti.gov.in/more/chronology-mahatma-gandhi",
+      },
+      {id: "salt-march", place: "丹地", chronicleTitle: "甘地步行到海边抗议食盐专卖"},
+    ],
+  },
+  {
+    id: "nelson-mandela", name: "纳尔逊·曼德拉", nodes: [
+      {
+        id: "mandela-trial", year: 1964, place: "比勒陀利亚·司法宫", area: "africa", location: [28.187, -25.746],
+        title: "曼德拉在里沃尼亚审判中受判终身监禁", detail: "他此前在法庭陈述自己对平等社会的追求，被判刑后长期关押于罗本岛等地。",
+        source: "纳尔逊 · 曼德拉基金会·生平年表", sourceUrl: "https://www.nelsonmandela.org/timeline-2",
+      },
+      {
+        id: "mandela-released", year: 1990, place: "帕尔附近·维克托·韦斯特监狱", area: "africa", location: [19.018, -33.837],
+        title: "曼德拉获释", detail: "结束二十七年监禁后，曼德拉走出监狱，当天在开普敦向群众发表演说。",
+        source: "纳尔逊 · 曼德拉基金会·生平年表", sourceUrl: "https://www.nelsonmandela.org/timeline-2",
+      },
+      {id: "mandela-inauguration", place: "比勒陀利亚·联邦大厦", chronicleTitle: "曼德拉就任南非总统"},
+    ],
+  },
+  {
+    id: "tim-berners-lee", name: "蒂姆·伯纳斯－李", nodes: [
+      {id: "web-proposal", place: "日内瓦附近·欧洲核子研究中心", chronicleTitle: "伯纳斯－李提出万维网方案"},
+      {
+        id: "web-first", year: 1990, place: "日内瓦附近·欧洲核子研究中心", area: "europe", location: [6.055, 46.233],
+        title: "伯纳斯－李建成最早的万维网服务器和浏览器", detail: "在同事支持下，他让超文本页面可以通过网络互相链接，并在研究中心运行最初的系统。",
+        source: "欧洲核子研究中心 · 万维网简史", sourceUrl: "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+      },
+      {
+        id: "w3c-founded", year: 1994, place: "马萨诸塞·剑桥", area: "northamerica", location: [-71.092, 42.36],
+        title: "伯纳斯－李在麻省理工学院创建万维网联盟", detail: "联盟随后组织不同国家的研究者和厂商共同制定可互操作的网络标准。",
+        source: "万维网联盟 · 发展沿革", sourceUrl: "https://www.w3.org/about/history/",
+      },
+    ],
+  },
+  {
+    id: "francis-collins", name: "弗朗西斯·柯林斯", nodes: [
+      {
+        id: "collins-cf", year: 1989, place: "安娜堡·密歇根大学", area: "northamerica", location: [-83.739, 42.279],
+        title: "柯林斯团队参与找到囊性纤维化相关基因", detail: "密歇根大学与多伦多的研究人员合作确定了相关基因，为这种遗传病的诊断与研究打开了新的途径。",
+        source: "美国国家人类基因组研究所 · 弗朗西斯·柯林斯", sourceUrl: "https://www.genome.gov/staff/Francis-S-Collins-MD-PhD",
+      },
+      {
+        id: "collins-ncgr", year: 1993, place: "贝塞斯达·美国国立卫生研究院", area: "northamerica", location: [-77.102, 39],
+        title: "柯林斯开始领导美国的人类基因组研究机构", detail: "他出任国家人类基因组研究中心主任，参与协调国际人类基因组计划。",
+        source: "美国国家人类基因组研究所 · 弗朗西斯·柯林斯", sourceUrl: "https://www.genome.gov/staff/Francis-S-Collins-MD-PhD",
+      },
+      {id: "human-genome-draft", place: "华盛顿·白宫", chronicleTitle: "人类基因组工作草图公布"},
+    ],
+  },
+  {
+    id: "kangxi-emperor", name: "康熙帝", nodes: [
+      {
+        id: "kangxi-accession", year: 1661, place: "北京·紫禁城", area: "china", location: [116.397, 39.918],
+        title: "玄烨即位", detail: "顺治帝去世后，年幼的玄烨在北京登基。索尼、苏克萨哈、遏必隆与鳌拜辅政。",
+        source: "故宫博物院 · 康熙皇帝", sourceUrl: "https://www.dpm.org.cn/court/lineage/226256.html",
+      },
+      {
+        id: "kangxi-personal-rule", year: 1667, place: "北京·太和殿", area: "china", location: [116.397, 39.918],
+        title: "康熙帝宣布亲政", detail: "康熙帝在太和殿接受朝贺，开始亲自处理政务，辅臣鳌拜此时仍有很大影响。",
+        source: "故宫博物院 · 康熙皇帝", sourceUrl: "https://www.dpm.org.cn/court/lineage/226256.html",
+      },
+      {
+        id: "kangxi-changchun", year: 1722, place: "北京·畅春园", area: "china", location: [116.303, 39.998],
+        title: "康熙帝在畅春园去世", detail: "在位六十余年的康熙帝在京郊畅春园去世，其子胤禛继位。",
+        source: "故宫博物院 · 康熙皇帝", sourceUrl: "https://www.dpm.org.cn/court/lineage/226256.html",
+      },
+    ],
+  },
+  {
+    id: "mao-zedong", name: "毛泽东", nodes: [
+      {
+        id: "mao-wenjia", year: 1927, place: "浏阳·文家市", area: "china", location: [114.125, 28.194],
+        title: "毛泽东在文家市参加前委会议", detail: "秋收起义受挫后，会议决定放弃进攻长沙，转向农村地区。",
+        source: "中国共产党一百年大事记", sourceUrl: "https://www.mem.gov.cn/xw/ztzl/2021/dsxxjy/xxfd/202106/t20210628_390140.shtml",
+      },
+      {
+        id: "mao-zunyi", year: 1935, place: "遵义", area: "china", location: [106.925, 27.692],
+        title: "毛泽东出席遵义会议", detail: "中共中央政治局扩大会议讨论此前的军事指挥，改组领导机构，毛泽东进入政治局常委会。",
+        source: "中国共产党一百年大事记", sourceUrl: "https://www.mem.gov.cn/xw/ztzl/2021/dsxxjy/xxfd/202106/t20210628_390140.shtml",
+      },
+      {id: "prc-founded", place: "北京·天安门", chronicleTitle: "中华人民共和国成立"},
+    ],
+  },
+  {
+    id: "deng-xiaoping", name: "邓小平", nodes: [
+      {
+        id: "deng-speech", year: 1978, place: "北京", area: "china", location: [116.319, 39.907],
+        title: "邓小平在中央工作会议发表讲话", detail: "他在会议闭幕时提出解放思想、实事求是。几天后召开的十一届三中全会转变了党和国家的工作重点。",
+        source: "《中华人民共和国大事记》", sourceUrl: "https://www.mod.gov.cn/gfbw/qwfb/4851535.html",
+      },
+      {
+        id: "deng-shenzhen", year: 1984, place: "深圳", area: "china", location: [114.058, 22.542],
+        title: "邓小平考察深圳经济特区", detail: "邓小平首次到深圳考察，了解设立经济特区后的建设情况。",
+        source: "深圳市人民政府 · 东方风来满眼春", sourceUrl: "https://www.sz.gov.cn/szstory/202303/content/post_10473114.html",
+      },
+      {
+        id: "deng-south", year: 1992, place: "深圳", area: "china", location: [114.055, 22.543],
+        title: "邓小平在南方谈话期间考察深圳", detail: "他在武昌、深圳、珠海和上海等地发表谈话，重申发展经济与继续改革开放。",
+        source: "深圳市人民政府 · 东方风来满眼春", sourceUrl: "https://www.sz.gov.cn/szstory/202303/content/post_10473114.html",
+      },
+    ],
+  },
+  {
+    id: "wang-xuan", name: "王选", nodes: [
+      {
+        id: "wang-sample", year: 1979, place: "北京·北京大学", area: "china", location: [116.311, 39.993],
+        title: "王选团队用汉字激光照排系统输出报纸样张", detail: "7月，研究团队用原理样机输出《汉字信息处理》，展示了高精度汉字在报纸版面上的排印效果。",
+        source: "北京大学 · 王选与汉字激光照排", sourceUrl: "https://news.pku.edu.cn/info/7921/2808191.htm",
+      },
+      {
+        id: "wang-book", year: 1980, place: "北京·北京大学", area: "china", location: [116.311, 39.993],
+        title: "王选团队排出样书《伍豪之剑》", detail: "继报纸样张之后，研究人员用新系统排出整本样书，进一步验证数字字形和版面处理。",
+        source: "北京大学 · 王选与汉字激光照排", sourceUrl: "https://news.pku.edu.cn/info/7921/2808191.htm",
+      },
+      {
+        id: "wang-xinhua", year: 1985, place: "北京·新华社", area: "china", location: [116.374, 39.898],
+        title: "王选团队的华光系统投入排印", detail: "新华社开始使用华光系统排印内部报刊，汉字激光照排逐步由实验室走向出版现场。",
+        source: "北京大学 · 王选与汉字激光照排", sourceUrl: "https://news.pku.edu.cn/info/7921/2808191.htm",
+      },
+    ],
+  },
 ];

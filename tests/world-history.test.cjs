@@ -37,8 +37,8 @@ test('regional seats survive a crowded group of prefectures while sparse sites r
 
 test('one date resolves the world and the original regional histories together',()=>{
   const frame=atYear(1644);
-  assert.equal(lastYear,1644);
-  assert.throws(()=>atYear(1645),RangeError);
+  assert.equal(lastYear,2000);
+  assert.throws(()=>atYear(2001),RangeError);
   assert.throws(()=>atYear(0),RangeError);
   for(const name of ['清','南明','大顺','大西','奥斯曼帝国','莫卧儿帝国','法兰西王国','汤加酋邦']){
     assert.ok(frame.regions.some(r=>r.name===name),name);

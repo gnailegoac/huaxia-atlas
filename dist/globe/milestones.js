@@ -200,4 +200,49 @@ window.ATLAS_MILESTONES = [
     detail: '清廷迁都北京，朱由崧在南京即位。大顺据西安，大西据成都。',
     source: '故宫博物院 · 南明弘光政权及其覆灭', sourceUrl: 'https://www.dpm.org.cn/court/event/159031.html',
   },
+  {
+    year: 1684, group: "清", title: "清廷设置台湾府",
+    detail: "郑氏政权归降翌年，清廷设台湾府，隶属福建省，府治在今台南。",
+    source: "国家档案局 · 清康熙刻本《台湾府志》", sourceUrl: "https://www.saac.gov.cn/mowcn/cn/6sbs/202512/2061a15008c04034b457a0f5c597dc28.shtml",
+  },
+  {
+    year: 1689, group: "清", title: "清俄签订《尼布楚条约》",
+    detail: "清廷与俄罗斯使节在尼布楚议定边界，标定黑龙江流域部分地段的归属，并约定两国人员往来与贸易的条件。",
+    source: "故宫博物院 · 中俄尼布楚条约", sourceUrl: "https://www.dpm.org.cn/lemmas/241561.html",
+  },
+  {
+    year: 1842, group: "清", title: "中英签订《南京条约》",
+    detail: "条约结束第一次鸦片战争，规定开放广州、厦门、福州、宁波、上海五口通商，并将香港岛割让英国。",
+    source: "故宫博物院 · 《南京条约》", sourceUrl: "https://www.dpm.org.cn/court/event/157696.html",
+  },
+  {
+    year: 1895, group: "清", title: "清日签订《马关条约》",
+    detail: "甲午战争结束，清廷承认朝鲜独立，割让台湾、澎湖等地并支付赔款。辽东半岛随后在三国干涉下交还。",
+    source: "中华人民共和国外交部 · 《马关条约》", sourceUrl: "https://www.fmprc.gov.cn/diaoyudao/chn/flfg/gjty/201510/t20151009_8560614.htm",
+  },
+  {
+    year: 1911, group: "民国肇始", title: "武昌起义引发辛亥革命",
+    detail: "湖北新军起义并建立军政府。各地陆续响应，清朝在全国的统治迅速瓦解。",
+    source: "辛亥革命博物院 · 辛亥革命历史陈列", sourceUrl: "https://www.1911museum.cn/view_59.html",
+  },
+  {
+    year: 1912, group: "民国肇始", title: "中华民国临时政府成立",
+    detail: "孙中山在南京宣誓就任临时大总统。次月清帝退位，中国延续两千多年的皇帝制度终结。",
+    source: "中国政协网 · 孙中山", sourceUrl: "https://www.cppcc.gov.cn/2011/09/19/ARTI1316420681884963.shtml",
+  },
+  {
+    year: 1949, group: "当代", title: "中华人民共和国成立",
+    detail: "10月1日，毛泽东在北京天安门宣告中央人民政府成立。北京成为新中国的首都。",
+    source: "《中华人民共和国大事记》", sourceUrl: "https://www.mod.gov.cn/gfbw/qwfb/4851535.html",
+  },
+  {
+    year: 1997, group: "当代", title: "香港特别行政区成立",
+    detail: "7月1日，中英两国完成香港政权交接。香港特别行政区成立，依照基本法实行原有的社会和经济制度。",
+    source: "香港政府年报 · 政权交接", sourceUrl: "https://www.yearbook.gov.hk/1997/sc/ch2/c2a.htm",
+  },
+  {
+    year: 1999, group: "当代", title: "澳门特别行政区成立",
+    detail: "12月20日，中葡两国完成澳门政权交接，澳门特别行政区依照基本法成立。",
+    source: "中华人民共和国外交部 · 澳门回归", sourceUrl: "https://www.mfa.gov.cn/ziliao_674904/wjs_674919/200011/t20001107_10251051.shtml",
+  },
 ];

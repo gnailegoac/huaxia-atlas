@@ -2,11 +2,14 @@
 // application modules with all geometry already present.
 (() => {
   'use strict';
-  const {app,ranges,channels}=window.ATLAS_ASSETS;
+  const {app,ranges,channels,modernPlaces}=window.ATLAS_ASSETS;
   const params=new URLSearchParams(location.search);
   const raw=params.get('year')||'';
-  const year=/^-?\d+$/.test(raw) && +raw!==0 && +raw>=-1700000 && +raw<=1644 ? +raw : 250;
-  const filesFor=y=>ranges.find(([from,to])=>from<=y && y<=to)?.[2]||[];
+  const year=/^-?\d+$/.test(raw) && +raw!==0 && +raw>=-1700000 && +raw<=ranges.at(-1)[1] ? +raw : 250;
+  function filesFor(y){
+    const files=ranges.find(([from,to])=>from<=y && y<=to)?.[2]||[];
+    return y>=1645 ? [...files,modernPlaces] : files;
+  }
   const loads=new Map(), complete=new Set(), failed=new Set();
   const url=file=>'./boot/'+file;
   const wantsChannels=(params.get('channels')||'').split(',').some(kind=>kind==='war' || kind==='person');
@@ -41,6 +44,7 @@
     hasYear:y=>filesFor(y).every(file=>complete.has(file)),
     loadYear:y=>Promise.all(filesFor(y).map(load)),
     loadChannels:()=>load(channels),
+    loadModernPlaces:()=>load(modernPlaces),
     start() {
       const $=id=>document.getElementById(id);
       const controls=[document.querySelector('.rail'),document.querySelector('.mast nav'),document.querySelector('.sceneFooter'),document.querySelector('.discover')];

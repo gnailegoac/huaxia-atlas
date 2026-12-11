@@ -20,7 +20,11 @@
     {id:'songyuan', name:'宋元之际', start:1271, end:1278, group:'蒙元'},
     {id:'yuan', name:'元', start:1279, end:1367, group:'蒙元'},
     {id:'ming', name:'明', start:1368, end:1643, group:'明'},
-    {id:'mingqing', name:'明清之际', start:1644, end:1644, group:'明'}
+    {id:'mingqing', name:'明清之际', start:1644, end:1644, group:'明'},
+    {id:'earlyqing', name:'清初', start:1645, end:1683, group:'清'},
+    {id:'qing', name:'清', start:1684, end:1911, group:'清'},
+    {id:'republic', name:'民国时期', start:1912, end:1948, group:'近现代'},
+    {id:'contemporary', name:'当代', start:1949, end:2000, group:'近现代'}
   );
   const firstYear = eras[0].start, lastYear = eras.at(-1).end;
   const keyframes = new Map(atlas.frames.map(frame => [frame.year, frame]));
@@ -43,6 +47,11 @@
   }
 
   function boundariesAt(year, original) {
+    if (year >= 1645) return {
+      regions:[], coverageLabel:'疆域按各政权的图源年份显示',
+      boundarySource:'Seshat · Cliopatria', boundarySourceUrl:dataUrl,
+      boundaryLicense:'CC BY 4.0', boundaryLicenseUrl:'https://creativecommons.org/licenses/by/4.0/'
+    };
     if (year === -260) {
       return {
         regions:original.regions, coverageLabel:'前260年专图 · 七雄概略范围', note:original.note,
@@ -124,7 +133,7 @@
   const frames = [...changes].filter(y => y && y >= firstYear && y <= lastYear).sort((a,b)=>a-b).map(regionFrameAt);
   function atYear(year) {
     const frame = regionFrameAt(year);
-    const global = window.worldRegionsAt?.(year) || [];
+    const global = year >= 1645 ? window.modernRegionsAt(year) : window.worldRegionsAt?.(year) || [];
     const local = frame.regions.slice();
     const outside = [], detailed = [];
     for (const region of global) {

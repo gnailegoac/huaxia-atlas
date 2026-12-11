@@ -56,7 +56,17 @@
     [1468,'非洲','桑海占领廷巴克图','桑海的势力沿尼日尔河扩张，取得廷巴克图。','africa',-3.01,16.77,'OpenStax 世界史','https://openstax.org/books/world-history-volume-2/pages/3-2-the-songhai-empire'],
     [1521,'美洲','特诺奇蒂特兰陷落','西班牙与原住民盟军攻占墨西加人的都城。','northamerica',-99.13,19.43,'墨西哥国家人类学与历史研究所','https://inah.gob.mx/boletines/conmemoran-504-anos-de-la-resistencia-mexica-en-tlatelolco'],
     [1526,'亚洲','莫卧儿王朝建立','巴布尔击败德里苏丹，进入德里和阿格拉。','southasia',77.22,28.64,'OpenStax 世界史','https://openstax.org/books/world-history-volume-2/pages/2-1-india-and-international-connections'],
-    [1533,'美洲','西班牙人进入库斯科','印加都城陷落，安第斯山区仍有印加势力活动。','southamerica',-71.98,-13.52,'美国国会图书馆','https://www.loc.gov/exhibits/exploring-the-early-americas/pizarro-and-the-incas.html']
+    [1533,'美洲','西班牙人进入库斯科','印加都城陷落，安第斯山区仍有印加势力活动。','southamerica',-71.98,-13.52,'美国国会图书馆','https://www.loc.gov/exhibits/exploring-the-early-americas/pizarro-and-the-incas.html'],
+    [1648,"欧洲","威斯特伐利亚和约结束三十年战争","皇帝与法国、瑞典等交战方在明斯特、奥斯纳布吕克谈定和约。帝国内各等级的宗教和政治权利重新得到确认。","europe",7.628,51.962,"奥斯纳布吕克市 · 威斯特伐利亚和约","https://friedensstadt.osnabrueck.de/en/die-friedensstadt-wo-frieden-geschichte-und-zukunft-hat/peace-of-westphalia/"],
+    [1707,"欧洲","英格兰和苏格兰组成大不列颠王国","两国议会的联合法案生效，原有两套议会合并为在威斯敏斯特开会的大不列颠议会。","europe",-0.125,51.499,"英国议会 · 1707年联合法案","https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/index/"],
+    [1776,"美洲","北美十三殖民地宣布独立","大陆会议通过《独立宣言》，以天赋权利和人民同意申述独立的理由。战争仍在继续，英方在1783年承认美国独立。","northamerica",-75.15,39.949,"美国国家档案馆 · 《独立宣言》","https://www.archives.gov/founding-docs/declaration/how-did-it-happen"],
+    [1804,"美洲","海地宣布独立","德萨林与独立战争将领公布独立宣言。由奴隶起义发展而来的革命结束法国在圣多明各的殖民统治。","northamerica",-72.69,19.45,"加州大学伯克利分校法学院 · 海地《独立宣言》","https://lawcat.berkeley.edu/record/187590"],
+    [1822,"美洲","巴西宣布脱离葡萄牙","佩德罗在圣保罗宣布独立，随后成为巴西皇帝。葡萄牙在1825年承认巴西独立。","southamerica",-46.61,-23.585,"圣保罗市政府 · 独立日的圣保罗","https://prefeitura.sp.gov.br/web/comunicacao/w/noticias/138788"],
+    [1868,"亚洲","明治政府发布《五条誓文》","明治天皇在京都宣示新政纲，提出广兴会议、向世界求知。此后日本逐步重组中央政府、地方行政与教育体制。","eastasia",135.794,35.025,"哥伦比亚大学 · 明治政府《五条誓文》","https://afe.easia.columbia.edu/main_pop/ps/ps_japan-charter-oath-1868.htm"],
+    [1896,"非洲","埃塞俄比亚在阿杜瓦击败意大利军队","孟尼利克二世领导的军队取胜。意大利在同年和约中承认埃塞俄比亚独立，这场胜利成为非洲反殖民运动的象征。","africa",38.895,14.166,"华盛顿大学历史系 · 阿杜瓦之战","https://history.washington.edu/research/books/battle-adwa-african-victory-age-empire"],
+    [1947,"亚洲","英属印度分治，印度与巴基斯坦独立","英属印度分为两个自治领。新边界穿过旁遮普和孟加拉，数以百万计的人被迫离开家园。","southasia",77.207,28.618,"英国国家档案馆 · 英属印度分治","https://www.nationalarchives.gov.uk/education/teaching-resources/partition-of-british-india/"],
+    [1990,"欧洲","德国重新统一","10月3日，民主德国加入德意志联邦共和国，德国的东西分治结束，柏林的统一也改变了这座城市的政治地位。","europe",13.376,52.519,"德国联邦政府 · 统一编年史","https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/die-einheit-ist-wirklichkeit-432814"],
+    [1991,"欧洲","苏联解体","多个加盟共和国先后宣布独立。12月，戈尔巴乔夫在莫斯科辞去苏联总统职务，苏联随后正式停止存在。","europe",37.617,55.752,"美国国务院历史文献办公室 · 苏联解体","https://history.state.gov/milestones/1989-1992/collapse-soviet-union"],
   ];
   const milestones=rows.map(([year,group,title,detail,area,lon,lat,source,sourceUrl])=>({
     year,group,title,detail,area,lon,lat,source,sourceUrl

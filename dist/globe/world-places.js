@@ -309,7 +309,9 @@
     const names=[a.name,...a.aliases];
     return [b.name,...b.aliases].some(n=>names.includes(n));
   }
-  function worldPlacesAt(year,regions=window.worldRegionsAt?.(year)) {
+  function worldPlacesAt(year,regions) {
+    if(year>=1645)return window.modernPlacesAt?.(year,regions)||[];
+    regions ??= window.worldRegionsAt?.(year);
     if (!Number.isInteger(year)||!year||year< -1700000||year>1644) return [];
     const places=records.filter(p=>inYear(p,year));
     const active=new Map(regions?.filter(r=>!r.groupedPolities).map(r=>[polityKey(r),r.name]));
@@ -337,8 +339,10 @@
     }
     return places;
   }
-  worldPlacesAt.changeYears=years;
-  worldPlacesAt.all=catalog;
+  Object.defineProperties(worldPlacesAt,{
+    changeYears:{get:()=>window.modernPlacesAt ? [...years,...window.modernPlacesAt.changeYears] : years},
+    all:{get:()=>window.modernPlacesAt ? [...catalog,...window.modernPlacesAt.all] : catalog},
+  });
   window.worldPlacesAt=worldPlacesAt;
   window.worldPolityFactsAt=(frame,region)=>{
     if(region.groupedPolities)return {capitalStatus:'多个政权合绘，各有政治中心'};

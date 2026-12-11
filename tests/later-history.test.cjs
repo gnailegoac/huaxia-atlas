@@ -9,8 +9,8 @@ for (const file of [
 
 const history = window.GLOBE_HISTORY;
 
-test('every year after 420 has one dated map, independently dated places, and a navigable period', () => {
-  assert.equal(history.lastYear, 1644);
+test('every year of the 421–1644 regional atlas has a dated map, places, and a navigable period', () => {
+  assert.equal(history.lastYear, 2000);
   const catalog = window.laterAtlasAt.changeYears;
   assert.equal(catalog[0], 421);
   assert.deepEqual(catalog, [...new Set(catalog)].sort((a,b) => a-b));
@@ -21,7 +21,7 @@ test('every year after 420 has one dated map, independently dated places, and a 
     assert.equal(map.to, (catalog[i+1] || 1645)-1);
     assert.ok(searchable.has(year));
   }
-  for (let year = 421; year <= history.lastYear; year++) {
+  for (let year = 421; year <= 1644; year++) {
     const frame = history.atYear(year);
     assert.equal(frame.year, year);
     assert.ok(frame.boundaryFrom <= year && year <= frame.boundaryTo);

@@ -873,8 +873,234 @@ window.ATLAS_WAR_TRACKS = [
       {
         id: 'munster-french-envoys', year: 1644, phase: '和谈', place: '明斯特', area: 'europe', location: [7.628, 51.96],
         title: '法国使节抵达明斯特参加和谈',
-        detail: '法国代表抵达明斯特，与皇帝一方展开交涉。和谈分在明斯特和奥斯纳布吕克两城举行，到本图最后一年，谈判与战事仍在同时进行。',
+        detail: '法国代表抵达明斯特，与皇帝一方展开交涉。和谈分在明斯特和奥斯纳布吕克两城举行，谈判与战事仍在同时进行。',
         source: '《剑桥近代史》· 威斯特伐利亚和议', sourceUrl: 'https://www.cristoraul.org/ENGLISH/READINGHALL/THIRDMILLENNIUMLIBRARY/THE-THIRTY-YEARS-WAR/14-THE-PEACE-OF-WESTPHALIA.html',
+      },
+      {id: 'westphalia', phase: '结束', place: '明斯特市政厅', chronicleTitle: '威斯特伐利亚和约结束三十年战争'},
+    ],
+  },
+  {
+    id: "american-independence", name: "美国独立战争", nodes: [
+      {
+        id: "lexington", year: 1775, phase: "爆发", place: "列克星敦", area: "northamerica", location: [-71.231, 42.449],
+        title: "英军与当地民兵在列克星敦交火", detail: "马萨诸塞的列克星敦与康科德接连发生冲突，独立战争由此展开。",
+        source: "美国国家公园管理局 · 美国革命年表", sourceUrl: "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
+      },
+      {id: "us-declaration", phase: "宣告独立", place: "费城·独立厅", chronicleTitle: "北美十三殖民地宣布独立"},
+      {
+        id: "saratoga", year: 1777, phase: "转折", place: "萨拉托加", area: "northamerica", location: [-73.58, 43.102],
+        title: "伯戈因率部在萨拉托加投降", detail: "英军这次失利加强了法国公开支持美国独立的意愿。",
+        source: "美国国家公园管理局 · 美国革命年表", sourceUrl: "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
+      },
+      {
+        id: "yorktown", year: 1781, phase: "会战", place: "约克镇", area: "northamerica", location: [-76.507, 37.239],
+        title: "英军在约克镇投降", detail: "华盛顿率领的大陆军与法军在弗吉尼亚取得胜利，战争的外交解决渐成定局。",
+        source: "弗农山庄 · 华盛顿与独立战争", sourceUrl: "https://www.mountvernon.org/george-washington/the-revolutionary-war/timeline",
+      },
+      {
+        id: "paris-1783", year: 1783, phase: "结束", place: "巴黎", area: "europe", location: [2.335, 48.855],
+        title: "英美签订《巴黎条约》", detail: "英国承认美国独立，双方约定边界及战后安排。",
+        source: "美国国家公园管理局 · 美国革命年表", sourceUrl: "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
+      },
+    ],
+  },
+  {
+    id: "napoleonic-wars", name: "拿破仑战争", nodes: [
+      {
+        id: "austerlitz", year: 1805, phase: "会战", place: "奥斯特里茨附近", area: "europe", location: [16.76, 49.13],
+        title: "拿破仑在奥斯特里茨击败俄奥联军", detail: "法国击败第三次反法同盟的主要陆军，奥地利随后与法国签订和约。",
+        source: "麦吉尔大学 · 拿破仑年表", sourceUrl: "https://digital.library.mcgill.ca/napoleon/english/timeline.htm",
+      },
+      {
+        id: "moscow-1812", year: 1812, phase: "转折", place: "莫斯科", area: "europe", location: [37.62, 55.75],
+        title: "法军进入莫斯科", detail: "拿破仑进入莫斯科后仍未能迫使沙皇议和。法军随后撤离，在退却途中损失惨重。",
+        source: "麦吉尔大学 · 拿破仑年表", sourceUrl: "https://digital.library.mcgill.ca/napoleon/english/timeline.htm",
+      },
+      {
+        id: "waterloo", year: 1815, phase: "终局", place: "滑铁卢附近", area: "europe", location: [4.414, 50.679],
+        title: "拿破仑在滑铁卢战败", detail: "英荷等国军队与普军共同击败法军。拿破仑再次退位，百日王朝结束。",
+        source: "麦吉尔大学 · 拿破仑年表", sourceUrl: "https://digital.library.mcgill.ca/napoleon/english/timeline.htm",
+      },
+    ],
+  },
+  {
+    id: "first-opium-war", name: "第一次鸦片战争", nodes: [
+      {
+        id: "humen-destruction", year: 1839, phase: "前奏", place: "虎门", area: "china", location: [113.671, 22.821],
+        title: "林则徐主持虎门销烟", detail: "广东当局在虎门公开销毁收缴的鸦片。随后中英冲突升级。",
+        source: "中国国家博物馆 · 虎门销烟池文物", sourceUrl: "https://www.chnmuseum.cn/zp/zpml/gmww/202104/t20210402_249493.shtml",
+      },
+      {
+        id: "dinghai-1840", year: 1840, phase: "开战", place: "定海", area: "china", location: [122.108, 30.017],
+        title: "英军攻占定海", detail: "英国远征军来到浙江海面，攻占舟山岛上的定海县城，战事从华南延伸到东南沿海。",
+        source: "浙江政务资料 · 鸦片战争定海保卫战简介", sourceUrl: "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2785/site/attach/0/cb01e2b07d574bd7968d99024e031045.pdf#page=1",
+      },
+      {id: "treaty-nanjing", phase: "结束", place: "南京·长江江面", chronicleTitle: "中英签订《南京条约》"},
+    ],
+  },
+  {
+    id: "us-civil-war", name: "美国内战", nodes: [
+      {
+        id: "fort-sumter", year: 1861, phase: "爆发", place: "查尔斯顿港·萨姆特堡", area: "northamerica", location: [-79.875, 32.752],
+        title: "南方邦联炮击萨姆特堡", detail: "港内联邦守军投降，南北双方随即大规模动员。",
+        source: "美国国家公园管理局 · 南北战争年表", sourceUrl: "https://home.nps.gov/gett/learn/historyculture/civil-war-timeline.htm",
+      },
+      {
+        id: "gettysburg", year: 1863, phase: "转折", place: "葛底斯堡", area: "northamerica", location: [-77.231, 39.81],
+        title: "北军在葛底斯堡击退南军", detail: "三日战斗后，李率部撤回弗吉尼亚，南军这次向北方腹地的进军告终。",
+        source: "美国国家公园管理局 · 南北战争年表", sourceUrl: "https://home.nps.gov/gett/learn/historyculture/civil-war-timeline.htm",
+      },
+      {
+        id: "appomattox", year: 1865, phase: "受降", place: "阿波马托克斯法院村", area: "northamerica", location: [-78.797, 37.377],
+        title: "李向格兰特投降", detail: "北弗吉尼亚军团在弗吉尼亚州投降。其他战场上的邦联部队在随后数周陆续放下武器。",
+        source: "美国国家公园管理局 · 南北战争年表", sourceUrl: "https://home.nps.gov/gett/learn/historyculture/civil-war-timeline.htm",
+      },
+    ],
+  },
+  {
+    id: "sino-japanese-1894", name: "甲午战争", nodes: [
+      {
+        id: "pungdo-1894", year: 1894, phase: "爆发", place: "丰岛附近海域", area: "eastasia", location: [126.38, 37.09],
+        title: "中日海军在丰岛附近交战", detail: "交战发生在两国正式宣战之前，朝鲜半岛及其周边海域成为主要战场。",
+        source: "日本亚洲历史资料中心、大英图书馆 · 甲午战争", sourceUrl: "https://www.jacar.go.jp/english/exhibition/jacarbl-fsjwar-e/smart/about/index.html",
+      },
+      {
+        id: "weihai-1895", year: 1895, phase: "转折", place: "威海卫·刘公岛", area: "china", location: [122.19, 37.5],
+        title: "北洋舰队在威海卫覆没", detail: "威海卫守军停止抵抗，北洋舰队残余舰船落入日军手中。",
+        source: "日本亚洲历史资料中心、大英图书馆 · 甲午战争", sourceUrl: "https://www.jacar.go.jp/english/exhibition/jacarbl-fsjwar-e/smart/about/index.html",
+      },
+      {id: "shimonoseki", phase: "结束", place: "马关·春帆楼", chronicleTitle: "清日签订《马关条约》"},
+    ],
+  },
+  {
+    id: "world-war-one", name: "第一次世界大战", nodes: [
+      {id: "sarajevo", phase: "导火线", place: "萨拉热窝", chronicleTitle: "萨拉热窝刺杀事件引发七月危机"},
+      {
+        id: "marne-1914", year: 1914, phase: "转折", place: "马恩河·莫城一带", area: "europe", location: [2.88, 48.959],
+        title: "法英军在马恩河遏止德军推进", detail: "德军从巴黎以东一带后撤，西线逐渐演变为漫长的阵地战。",
+        source: "美国国家一战博物馆 · 一战大事年表", sourceUrl: "https://www.theworldwar.org/learn/about-wwi/key-dates",
+      },
+      {
+        id: "verdun", year: 1916, phase: "会战", place: "凡尔登", area: "europe", location: [5.43, 49.18],
+        title: "凡尔登战役开始", detail: "德法两军在凡尔登一带长期争夺，双方均付出严重伤亡。",
+        source: "美国国家一战博物馆 · 一战大事年表", sourceUrl: "https://www.theworldwar.org/learn/about-wwi/key-dates",
+      },
+      {id: "western-front-armistice", phase: "停战", place: "贡比涅附近·雷通德", chronicleTitle: "协约国与德国签订停战协定"},
+    ],
+  },
+  {
+    id: "chinese-resistance", name: "中国抗日战争", nodes: [
+      {
+        id: "mukden-1931", year: 1931, phase: "爆发", place: "沈阳·柳条湖", area: "china", location: [123.456, 41.835],
+        title: "九一八事变发生", detail: "日本关东军以铁路爆炸为借口进攻北大营与沈阳，随后扩大对中国东北的占领。",
+        source: "辽宁省政府 · 沈阳九一八历史博物馆", sourceUrl: "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516265941156/",
+      },
+      {
+        id: "lugou-1937", year: 1937, phase: "全面爆发", place: "北平·卢沟桥", area: "china", location: [116.213, 39.849],
+        title: "卢沟桥事变爆发", detail: "日军与中国守军在卢沟桥、宛平一带交火，抗日战争进入全国性战争阶段。",
+        source: "中国共产党一百年大事记", sourceUrl: "https://www.mem.gov.cn/xw/ztzl/2021/dsxxjy/xxfd/202106/t20210628_390140.shtml",
+      },
+      {
+        id: "taierzhuang-1938", year: 1938, phase: "会战", place: "台儿庄", area: "china", location: [117.731, 34.562],
+        title: "中国军队在台儿庄获胜", detail: "中国军队在山东南部击退进犯的日军，取得徐州会战期间的一场重要胜利。",
+        source: "中国共产党一百年大事记", sourceUrl: "https://www.mem.gov.cn/xw/ztzl/2021/dsxxjy/xxfd/202106/t20210628_390140.shtml",
+      },
+      {id: "china-surrender", phase: "受降", place: "南京·中央军校礼堂", chronicleTitle: "中国战区日军在南京签署投降书"},
+    ],
+  },
+  {
+    id: "second-world-war", name: "第二次世界大战", nodes: [
+      {
+        id: "poland-1939", year: 1939, phase: "欧洲战事爆发", place: "但泽·西盘半岛", area: "europe", location: [18.672, 54.407],
+        title: "德国入侵波兰", detail: "9月1日，德国从多个方向入侵波兰。但泽港外西盘半岛的波兰守军也受到攻击。",
+        source: "美国大屠杀纪念馆 · 第二次世界大战年表", sourceUrl: "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates",
+      },
+      {
+        id: "stalingrad", year: 1943, phase: "转折", place: "斯大林格勒", area: "europe", location: [44.51, 48.71],
+        title: "斯大林格勒战役结束", detail: "城内被围的德国第六集团军余部投降。苏军取得东线战争中的重大胜利。",
+        source: "美国大屠杀纪念馆 · 第二次世界大战年表", sourceUrl: "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates",
+      },
+      {
+        id: "normandy-1944", year: 1944, phase: "登陆", place: "法国·诺曼底海岸", area: "europe", location: [-0.88, 49.36],
+        title: "盟军在诺曼底登陆", detail: "美、英、加等国军队登陆法国北岸，欧洲西线的地面战事由此扩大。",
+        source: "美国大屠杀纪念馆 · 第二次世界大战年表", sourceUrl: "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates",
+      },
+      {id: "hiroshima-bombing", phase: "核轰炸", place: "广岛", chronicleTitle: "广岛遭受原子弹轰炸"},
+      {
+        id: "tokyo-surrender", year: 1945, phase: "结束", place: "东京湾", area: "eastasia", location: [139.75, 35.35],
+        title: "日本代表在东京湾签署投降书", detail: "9月2日，日本代表在盟军各国代表面前签字，第二次世界大战正式结束。",
+        source: "美国国家档案馆 · 日本投降书", sourceUrl: "https://www.archives.gov/milestone-documents/surrender-of-japan",
+      },
+    ],
+  },
+  {
+    id: "korean-war", name: "朝鲜战争", nodes: [
+      {
+        id: "seoul-june-1950", year: 1950, phase: "初期", place: "汉城", area: "eastasia", location: [126.98, 37.566],
+        title: "朝鲜人民军攻占汉城", detail: "半岛战争于6月25日爆发。数日后，韩国首都汉城落入朝鲜人民军手中。",
+        source: "英国国家陆军博物馆 · 朝鲜战争", sourceUrl: "https://www.nam.ac.uk/explore/korean-war",
+      },
+      {
+        id: "inchon-1950", year: 1950, phase: "转折", place: "仁川", area: "eastasia", location: [126.6, 37.47],
+        title: "联合国军在仁川登陆", detail: "9月的登陆改变了半岛战局。此后汉城再次易手，战线向北推移。",
+        source: "英国国家陆军博物馆 · 朝鲜战争", sourceUrl: "https://www.nam.ac.uk/explore/korean-war",
+      },
+      {
+        id: "panmunjom-1953", year: 1953, phase: "停战", place: "板门店", area: "eastasia", location: [126.666, 37.962],
+        title: "交战方签署朝鲜停战协定", detail: "停战协定规定军事分界线与非军事区，朝鲜半岛的大规模战斗停止。",
+        source: "英国国家陆军博物馆 · 朝鲜战争", sourceUrl: "https://www.nam.ac.uk/explore/korean-war",
+      },
+    ],
+  },
+  {
+    id: "vietnam-war", name: "越南战争", nodes: [
+      {
+        id: "tet-1968", year: 1968, phase: "转折", place: "西贡", area: "eastasia", location: [106.697, 10.779],
+        title: "春节攻势波及西贡等城市", detail: "春节期间，越南南方民族解放阵线和越南人民军在南方多地发动攻势，战争在美国国内引起更激烈的争论。",
+        source: "美国越战退伍军人纪念馆 · 越南战争年表", sourceUrl: "https://www.vietnamveteransmemorial.org/about-vietnam/vietnam-war-timeline/",
+      },
+      {
+        id: "paris-1973", year: 1973, phase: "和谈", place: "巴黎", area: "europe", location: [2.292, 48.872],
+        title: "《巴黎和平协定》签署", detail: "各方签署关于在越南结束战争、恢复和平的协定。美军撤出，越南南北之间的交战仍在继续。",
+        source: "美国越战退伍军人纪念馆 · 越南战争年表", sourceUrl: "https://www.vietnamveteransmemorial.org/about-vietnam/vietnam-war-timeline/",
+      },
+      {
+        id: "saigon-1975", year: 1975, phase: "结束", place: "西贡·独立宫", area: "eastasia", location: [106.696, 10.777],
+        title: "西贡易手，越南战争结束", detail: "4月30日，越南共和国政府宣布投降。越南在次年完成国家统一。",
+        source: "美国越战退伍军人纪念馆 · 越南战争年表", sourceUrl: "https://www.vietnamveteransmemorial.org/about-vietnam/vietnam-war-timeline/",
+      },
+    ],
+  },
+  {
+    id: "gulf-war", name: "海湾战争", nodes: [
+      {
+        id: "kuwait-invasion", year: 1990, phase: "爆发", place: "科威特城", area: "westasia", location: [47.978, 29.375],
+        title: "伊拉克入侵科威特", detail: "伊拉克军队进入科威特并占领首都。联合国安理会通过决议，要求伊军撤出。",
+        source: "澳大利亚战争纪念馆 · 海湾战争", sourceUrl: "https://www.awm.gov.au/articles/atwar/gulf",
+      },
+      {
+        id: "kuwait-liberation", year: 1991, phase: "转折", place: "科威特城", area: "westasia", location: [47.978, 29.375],
+        title: "科威特城结束被占领状态", detail: "多国部队与科威特部队进入科威特城，伊拉克部队撤出。大规模作战随后停止。",
+        source: "澳大利亚战争纪念馆 · 海湾战争", sourceUrl: "https://www.awm.gov.au/articles/atwar/gulf",
+      },
+    ],
+  },
+  {
+    id: "taiping-rebellion", name: "太平天国战争", nodes: [
+      {
+        id: "jintian-1851", year: 1851, phase: "爆发", place: "桂平·金田", area: "china", location: [110.086, 23.6],
+        title: "太平军在金田起义", detail: "洪秀全等人在广西起兵，太平天国战争从南方扩展到长江流域。",
+        source: "哥伦比亚大学 · 太平天国运动", sourceUrl: "https://afe.easia.columbia.edu/special/china_1750_taiping.htm",
+      },
+      {
+        id: "tianjing-1853", year: 1853, phase: "建都", place: "江宁", area: "china", location: [118.79, 32.05],
+        title: "太平军占领江宁，改称天京", detail: "太平军把长江下游的江宁设为都城，与清廷长期对峙。",
+        source: "哥伦比亚大学 · 太平天国运动", sourceUrl: "https://afe.easia.columbia.edu/special/china_1750_taiping.htm",
+      },
+      {
+        id: "tianjing-1864", year: 1864, phase: "都城陷落", place: "天京", area: "china", location: [118.79, 32.05],
+        title: "湘军攻陷天京", detail: "清军攻入太平天国都城，城内政权瓦解，余部仍在其他地区活动。",
+        source: "哥伦比亚大学 · 太平天国运动", sourceUrl: "https://afe.easia.columbia.edu/special/china_1750_taiping.htm",
       },
     ],
   },
