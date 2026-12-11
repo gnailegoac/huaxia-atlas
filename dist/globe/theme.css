@@ -90,7 +90,7 @@ main::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:non
 .regionFacts dt,.key-labels,.water-note {color:var(--muted);}
 .regionFacts dd {color:#ece9d9;}
 .regionSummary,.sourceNotes,.sources {color:#c8cec0;}
-.regionEvidence summary,.sourceNotes a,.sources a,#hitSecondary a {color:var(--accent);}
+.regionEvidence summary,.sourceNotes a,.sources a {color:var(--accent);}
 .regionHero .regionFigure {
   border:1px solid #767a6233;border-radius:5px;
   background:var(--inset-surface);box-shadow:inset 0 2px 4px #050a093d,0 1px 0 #d1d3ad0b;

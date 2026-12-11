@@ -109,15 +109,14 @@ function showPick(p){
     if(frame?.placeReferenceYear!=null&&frame.placeReferenceYear!==frame.year)description+=' · 地名据'+exactYear(frame.placeReferenceYear);
   }
   $('hitSecondary').textContent=description;
-  if(kind==='place'){
-    const url=item.sourceUrl||frame.placeSourceUrl;
-    if(url){
-      $('hitSecondary').append(document.createElement('br'),dataSource(url,item.source||frame.placeSource||'地名依据'));
-    }
-  }
   const anchor=anchored?[lon,lat]:null;
   picked={x:p.x,y:p.y,anchor};
-  showElevation(picked);
+  if(kind==='place'){
+    const readout=$('heightReadout');
+    readout.replaceChildren();
+    readout.hidden=true;
+    positionHit();
+  }else showElevation(picked);
 }
 const textureMessages={
   base:'地球底图未能载入。', slow:'地形下载较慢，可继续等待或重试。',

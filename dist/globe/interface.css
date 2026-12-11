@@ -16,7 +16,6 @@ dialog{width:min(520px,calc(100vw - 30px));max-height:78dvh;overflow:auto;margin
 #timeOpen:focus{outline:1px solid var(--accent);outline-offset:4px}
 .timeNav button{min-width:32px;min-height:32px}
 .jumpTitle{font-size:12px;font-weight:500;color:var(--muted);margin:18px 0 0}
-#hitSecondary a{font-size:11px;color:#c8e3bd;text-underline-offset:2px}
 #timeNote{line-height:1.45}
 @media(max-width:760px){.time .timeNav{display:flex;margin-top:3px;gap:3px}.time .timeNav button{min-height:34px}.time{max-width:calc(100% - 61px)}.time #timeNote{max-width:100%;margin-top:1px}.space{top:125px}}
 @media(max-height:510px) and (orientation:landscape){.space{left:22%;right:8%;top:0;bottom:32px}.sceneFooter{left:35%;right:3%;bottom:5px}.discover,#railSettings,.timeNav,.water-note{display:none}.rail{top:10px;width:22%}.mobileSettings{display:flex;gap:4px;align-items:center}.rail{display:block}.mobileSettings{margin-top:10px}.mast{height:42px}body{grid-template-rows:42px minmax(0,1fr)}#timeOpen b{font-size:42px}}
