@@ -1,4 +1,5 @@
-(()=>{
+(() => {
+function startAtlasInterface(){
 'use strict';
 const $=id=>document.getElementById(id);
 const {frames,eras,atYear,firstYear,lastYear}=window.GLOBE_HISTORY;
@@ -44,6 +45,44 @@ function positionHit(){
   el.style.left=Math.max(margin,Math.min(s.clientWidth-el.offsetWidth-margin,x))+'px';
   el.style.top=Math.max(margin,Math.min(s.clientHeight-el.offsetHeight-margin,y))+'px';
 }
+let elevationRequest, elevationIncomplete=false;
+async function showElevation(selection){
+  if(picked!==selection)return;
+  const out=$('heightReadout');
+  out.replaceChildren();out.hidden=true;
+  if(!selection.anchor){positionHit();return;}
+  out.setAttribute('aria-live','polite');
+  try{
+    if(window.ATLAS_ONLINE?.loadElevation && (!window.globeElevation||elevationIncomplete)){
+      out.hidden=false;out.textContent='正在读取海拔…';positionHit();
+      if(!elevationRequest){
+        // A failed second file can leave just the regional sampler installed.
+        elevationIncomplete=true;
+        elevationRequest=window.ATLAS_ONLINE.loadElevation().then(()=>{
+          if(typeof window.globeElevation!=='function')throw Error('Elevation sampler unavailable');
+          elevationIncomplete=false;
+        }).finally(()=>{elevationRequest=null;});
+      }
+      await elevationRequest;
+      if(picked!==selection)return;
+    }
+    const sample=window.globeElevation?.(...selection.anchor);
+    out.replaceChildren();out.hidden=!sample;
+    if(sample){
+      addLine(out,'span','地形高程约 '+(Math.round(sample.elevation/10)*10).toLocaleString('zh-CN')+' 米');
+      if(Number.isFinite(sample.relief))addLine(out,'span','周边约 11 公里高差 '+(Math.round(sample.relief/10)*10).toLocaleString('zh-CN')+' 米');
+      else if(sample.resolutionMinutes)addLine(out,'span','取自最近的 '+sample.resolutionMinutes+' 角分高程格点');
+    }
+  }catch{
+    if(picked!==selection)return;
+    out.hidden=false;out.textContent='海拔数据未能载入。';
+    const retry=addLine(out,'button','重试海拔');
+    retry.type='button';
+    retry.style.cssText='position:static;display:inline-block;width:auto;height:auto;min-height:26px;color:var(--accent);text-decoration:underline;text-underline-offset:3px';
+    retry.onclick=()=>showElevation(selection);
+  }
+  positionHit();
+}
 function showPick(p){
   if(regionPanel.selected && p?.type!=='region' && p?.region!==regionPanel.selected)regionPanel.clearSelection();
   if(!p){hideHit();return;}
@@ -52,12 +91,11 @@ function showPick(p){
   const lon=Number.isFinite(item.lon)?item.lon:p.lon,lat=Number.isFinite(item.lat)?item.lat:p.lat;
   const anchored=Number.isFinite(lon)&&Number.isFinite(lat);
   const coord=anchored?Math.abs(lat).toFixed(2)+'°'+(lat>=0?'N':'S')+'  '+Math.abs(lon).toFixed(2)+'°'+(lon>=0?'E':'W'):'';
-  const sample=anchored&&window.globeElevation?window.globeElevation(lon,lat):null;
   const name=kind==='surface'?'地表位置':p.name||item.name||item.properties?.name;
   if(!name){hideHit();return;}
   const type=kind==='place'?item.kind:kind==='region'?'政权疆域':kind==='river'?'河流':kind==='lake'?'湖泊':kind==='surface'?'自然地理':(item.kind||'地貌');
   const owners=kind==='place' && item.capitalOf ? item.capitalOf.split('／') : [];
-  const activeOwners=frame.regions.filter(r=>owners.includes(r.name));
+  const activeOwners=(frame?.regions||[]).filter(r=>owners.includes(r.name));
   const roleLabels=activeOwners.map(r=>{
     const polity=r.originalName?.replace(/^\((.*)\)$/,'$1');
     return r.name+' · '+(item.seatRecords?.[polity]?.kind||type);
@@ -68,7 +106,7 @@ function showPick(p){
   let description=coord;
   if(kind==='place'){
     description=item.modern?'今 · '+item.modern:'';
-    if(frame.placeReferenceYear!=null&&frame.placeReferenceYear!==frame.year)description+=' · 地名据'+exactYear(frame.placeReferenceYear);
+    if(frame?.placeReferenceYear!=null&&frame.placeReferenceYear!==frame.year)description+=' · 地名据'+exactYear(frame.placeReferenceYear);
   }
   $('hitSecondary').textContent=description;
   if(kind==='place'){
@@ -77,22 +115,17 @@ function showPick(p){
       $('hitSecondary').append(document.createElement('br'),dataSource(url,item.source||frame.placeSource||'地名依据'));
     }
   }
-  const out=$('heightReadout');out.replaceChildren();out.hidden=!sample;
-  if(sample){
-    addLine(out,'span','地形高程约 '+(Math.round(sample.elevation/10)*10).toLocaleString('zh-CN')+' 米');
-    if(Number.isFinite(sample.relief))addLine(out,'span','周边约 11 公里高差 '+(Math.round(sample.relief/10)*10).toLocaleString('zh-CN')+' 米');
-    else if(sample.resolutionMinutes)addLine(out,'span','取自最近的 '+sample.resolutionMinutes+' 角分高程格点');
-  }
   const anchor=anchored?[lon,lat]:null;
-  picked={x:p.x,y:p.y,anchor};positionHit();
+  picked={x:p.x,y:p.y,anchor};
+  showElevation(picked);
 }
 const textureMessages={
   base:'地球底图未能载入。', slow:'地形下载较慢，可继续等待或重试。',
   upgrade:'已显示基础地形，高清地形下载失败。', detail:'已显示全球地形，区域细节下载失败。'
 };
-let terrainStatus;
+let terrainStatus, pendingYear=null;
 function updateTerrainStatus(v){
-  const status=v.textureError||(v.ready?'ready':'loading');
+  const status=pendingYear ? (pendingYear.failed?'failed:':'year:')+pendingYear.year : v.textureError||(v.ready?'ready':'loading');
   if(status===terrainStatus)return;
   terrainStatus=status;
   const box=$('loadState'), retry=$('retryLoad');
@@ -100,7 +133,15 @@ function updateTerrainStatus(v){
   box.style.top=v.ready?'auto':'';
   box.style.bottom=v.ready?'8px':'';
   box.style.transform=v.ready?'translateX(-50%)':'';
-  retry.hidden=!v.textureError;
+  retry.hidden=pendingYear?!pendingYear.failed:!v.textureError;
+  if (pendingYear) {
+    $('loadMessage').textContent=(pendingYear.failed?'未能载入':'正在载入')+exactYear(pendingYear.year)+'的疆域'+(pendingYear.failed?'。':'…');
+    retry.textContent='重试下载';
+    retry.onclick=()=>applyYear(pendingYear.year);
+    return;
+  }
+  retry.textContent='重试地形';
+  retry.onclick=()=>globe.retryTextures();
   if(status==='ready')return;
   $('loadMessage').textContent=textureMessages[status]||'正在载入地形…';
 }
@@ -150,7 +191,40 @@ function updateDateCaption(){
     frame.regions.length?'疆域按各政权的图源年份显示':frame.places.length?'遗址与地名 · 疆界缺考':'本年尚无收录资料';
   $('timeNote').hidden=false;
 }
+// Keep the current date, outlines and open polity card together until the
+// requested date's geometry is ready. A newer choice supersedes an older one.
 function applyYear(y){
+  const online=window.ATLAS_ONLINE;
+  if (pendingYear?.year===y) {
+    if (pendingYear.failed) pendingYear.retry();
+    return pendingYear.promise;
+  }
+  if (pendingYear) {pendingYear.finish(false);pendingYear=null;}
+  if (online && !online.hasYear(y)) {
+    const request={year:y};
+    request.promise=new Promise(resolve=>{request.finish=resolve;});
+    pendingYear=request;
+    request.retry=()=>{
+      request.failed=false;
+      updateTerrainStatus(globe.getView());
+      online.loadYear(y).then(()=>{
+        if(pendingYear!==request)return;
+        pendingYear=null;
+        commitYear(y);
+        updateTerrainStatus(globe.getView());
+        request.finish(true);
+      },()=>{
+        if(pendingYear===request){request.failed=true;updateTerrainStatus(globe.getView());}
+      });
+    };
+    request.retry();
+    return request.promise;
+  }
+  commitYear(y);
+  updateTerrainStatus(globe.getView());
+  return true;
+}
+function commitYear(y){
   if(frame?.year===y)return;
   const showYearInLink=!!frame || yearLink.searchParams.has('year');
   frame=atYear(y);
@@ -166,7 +240,7 @@ function applyYear(y){
   regionPanel.setFrame(frame);
 }
 function stepYear(direction){
-  let target=frame.year+direction;
+  let target=(pendingYear?.year??frame.year)+direction;
   if(target===0)target=direction;
   if(target>=firstYear&&target<=lastYear)applyYear(target);
 }
@@ -202,8 +276,9 @@ function renderYearList(group){
     addLine(copy,'span',milestone.detail);
     const arrow=addLine(row,'span','›');
     arrow.className='milestoneArrow';arrow.setAttribute('aria-hidden','true');
-    row.onclick=()=>{
-      $('timeDialog').close();applyYear(milestone.year);
+    row.onclick=async()=>{
+      $('timeDialog').close();
+      if (!await applyYear(milestone.year)) return;
       if(milestone.area)goView(milestone.area,[milestone.lon,milestone.lat,3.2]);
       else if(!areas[area].regional)goView('china');
       yearControl.focus({preventScroll:true});
@@ -343,8 +418,9 @@ function placeList(){
     for(const {p,y,region} of choices.slice(start,start+40)){
       const b=btn();b.type='button';b.className='list-row';
       addLine(b,'strong',p.name);addLine(b,'span',region?'本年疆域':p.modern||p.kind);addLine(b,'small',exactYear(y));
-      b.onclick=()=>{
-        $('searchDialog').close();applyYear(y);
+      b.onclick=async()=>{
+        $('searchDialog').close();
+        if (!await applyYear(y)) return;
         const loc=region?p.label:[p.lon,p.lat];
         if(!nearArea(area,...loc))setArea('world');
         markView(null);globe.focus(...loc,region?2.9:Math.max(4,Math.min(8,globe.getView().zoom)),false);
@@ -425,7 +501,8 @@ document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'
 $('retryLoad').textContent='重试地形';
 $('retryLoad').style.pointerEvents='auto';
 $('retryLoad').onclick=()=>globe.retryTextures();
-globe=window.createAtlasGlobe({
+const early=window.ATLAS_ONLINE?.globe;
+globe=early||window.createAtlasGlobe({
   home:stations.world,
   canvas:$('earth'),overlay:$('overlay'),
   previewTexture:document.getElementById('terrainPreview'),
@@ -433,10 +510,18 @@ globe=window.createAtlasGlobe({
   detailBounds:[75,15,135,55],frames,rivers:window.GLOBE_RIVERS,
   lakes:window.GLOBE_LAKES,terrainLabels:window.GLOBE_TERRAIN,onPick:showPick,onMove:move
 });
+if(early){
+  globe.setCallbacks({onPick:showPick,onMove:move});
+  globe.updatePhysical({rivers:window.GLOBE_RIVERS,lakes:window.GLOBE_LAKES,terrainLabels:window.GLOBE_TERRAIN});
+}
 const requestedYear=yearLink.searchParams.get('year');
 const initialYear=Number(requestedYear);
 setArea(area);
 applyYear(/^-?\d+$/.test(requestedYear||'')&&initialYear!==0&&initialYear>=firstYear&&initialYear<=lastYear ? initialYear : 250);
-if(area!=='world')goView(area,null,false);
+if(area!=='world' && !early)goView(area,null,false);
+else if(early)move(globe.getView());
 updateTerrainStatus(globe.getView());
+}
+if(window.ATLAS_ONLINE)window.ATLAS_ONLINE.startInterface=startAtlasInterface;
+else startAtlasInterface();
 })();

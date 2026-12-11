@@ -6,7 +6,7 @@
 
 [公元 250 年的地中海](https://gnailegoac.github.io/yushi-atlas/?year=250&view=europe) · [1500 年的美洲](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=northamerica) · [1500 年的太平洋](https://gnailegoac.github.io/yushi-atlas/?year=1500&view=oceania) · [1644 年的中华地区](https://gnailegoac.github.io/yushi-atlas/?year=1644&view=china)
 
-网络较慢时，基础地形随首页加载，高清地形在后台下载。「制图说明」中的「下载离线地图」可保存一个 HTML 文件，断网也能旋转地球、切换年份和点选疆域。源码可用 `node tools/build-offline.mjs atlas.html` 生成同一份离线地图。
+基础地形随首页加载，可先旋转地球。地图按所选年份下载对应的疆域，同一时段的数据可重复使用。高清地形随后在后台加载，首次点选地表时才下载高程网格。「制图说明」中的「下载离线地图」可保存完整的 HTML 文件，断网也能切换年份、点选疆域及查询海拔。
 
 ## 怎样读图
 
@@ -25,6 +25,8 @@
 ## 本地预览
 
 安装 Node.js 后，在仓库目录运行 `npm start`，打开终端显示的本地地址（默认 `http://127.0.0.1:8776`）。
+
+`npm run build` 在 `_site` 生成可直接发布的静态网站，含在线首页、按年代分组的疆域和完整离线版。单独构建离线文件可运行 `node tools/build-offline.mjs atlas.html`。
 
 ## 资料与授权
 

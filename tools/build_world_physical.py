@@ -1,7 +1,7 @@
 """Generate the global physical layer. Requires Python 3, shapely>=2 and zhconv==1.4.3.
 
 Run python tools/build_world_physical.py [--cache DIRECTORY] to download missing
-Natural Earth and NOAA sources and reproduce dist/globe/world-physical.js.
+Natural Earth and NOAA sources and reproduce world-physical.js and world-elevation.js in dist/globe.
 """
 import argparse
 import base64
@@ -200,20 +200,26 @@ def build(cache):
     packed = base64.b64encode(struct.pack("<"+"h"*len(heights), *heights)).decode("ascii")
     def compact(record):
         return json.dumps(record, ensure_ascii=False, separators=(",", ":"))
-    js = """// Modern physical geography. Natural Earth public-domain vectors and NOAA ETOPO1 ice surface.
-// Reproduce with tools/build_world_physical.py. East Asia retains its higher-resolution regional series.
+    vectors = """// Modern physical geography. Natural Earth public-domain vectors.
+// Reproduce with tools/build_world_physical.py. Supplements the East Asia vectors in hydro.js.
 (() => {
   'use strict';
   window.GLOBE_RIVERS.features.push(...@RIVERS@);
   window.GLOBE_LAKES.features.push(...@LAKES@);
   window.GLOBE_TERRAIN.push(...@LABELS@);
+})();
+"""
+    elevation = """// Global elevations from NOAA ETOPO1 ice surface, sampled on a 30-minute grid.
+// Reproduce with tools/build_world_physical.py. Prefer the finer East Asia series when present.
+(() => {
+  'use strict';
   const regional=window.globeElevation;
   const packed='@HEIGHTS@';
   let heights;
   window.globeElevation=(lon,lat)=>{
     if(!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lat)>90)return null;
     const east=((lon%360)+360)%360;
-    const local=regional(east>180?east-360:east,lat);
+    const local=regional?.(east>180?east-360:east,lat);
     if(local)return local;
     if(!heights)heights=new DataView(Uint8Array.from(atob(packed),c=>c.charCodeAt(0)).buffer);
     const row=Math.round((lat+90)*2),column=Math.round(east*2)%720;
@@ -221,9 +227,10 @@ def build(cache):
   };
 })();
 """
-    js = js.replace("@RIVERS@",compact(water)).replace("@LAKES@",compact(basins))
-    js = js.replace("@LABELS@",compact(river_names+lake_names+land_names)).replace("@HEIGHTS@",packed)
-    (ROOT/"dist/globe/world-physical.js").write_bytes(js.encode("utf-8"))
+    vectors = vectors.replace("@RIVERS@",compact(water)).replace("@LAKES@",compact(basins))
+    vectors = vectors.replace("@LABELS@",compact(river_names+lake_names+land_names))
+    (ROOT/"dist/globe/world-physical.js").write_bytes(vectors.encode("utf-8"))
+    (ROOT/"dist/globe/world-elevation.js").write_bytes(elevation.replace("@HEIGHTS@",packed).encode("utf-8"))
     print(len(water), "river features,", len(river_names), "river names,", len(basins), "lakes,", len(land_names), "landforms")
 
 

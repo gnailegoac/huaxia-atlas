@@ -3,11 +3,14 @@ const assert = require('node:assert/strict');
 
 global.window = {};
 require('../dist/assets/geo/globe/hydro.js');
+require('../dist/globe/world-physical.js');
+const vectorElevation = window.globeElevation;
 require('../dist/assets/geo/globe/tex-elevation.js');
 const regionalElevation = window.globeElevation;
-require('../dist/globe/world-physical.js');
+require('../dist/globe/world-elevation.js');
 
 test('physical layers cover major river systems, ranges and natural lakes on multiple continents', () => {
+  assert.equal(vectorElevation, undefined, 'vector overlays load without the elevation grids');
   const rivers = new Set(window.GLOBE_RIVERS.features.map(f => f.properties.name));
   const labels = new Map(window.GLOBE_TERRAIN.map(f => [f.name, f]));
   for (const name of ['尼罗河','亚马孙河','密西西比河','多瑙河','墨累河','恒河','长江']) {

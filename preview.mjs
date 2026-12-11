@@ -1,13 +1,21 @@
 import { createServer } from 'node:http';
-import { createReadStream } from 'node:fs';
+import { createReadStream, mkdtempSync, rmSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
-import { dirname, extname, resolve, sep } from 'node:path';
+import { tmpdir } from 'node:os';
+import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildOnline } from './tools/build-online.mjs';
 import { buildOffline } from './tools/build-offline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
+const built = mkdtempSync(join(tmpdir(), 'yushi-preview-'));
+process.once('exit', () => rmSync(built, {recursive: true, force: true}));
+process.once('SIGINT', () => process.exit(130));
+process.once('SIGTERM', () => process.exit(143));
+await buildOnline(built);
+
 const port = Number(process.env.PORT || 8776);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.geojson': 'application/geo+json', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.geojson': 'application/geo+json', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
 
 const server = createServer(async (request, response) => {
   try {
@@ -17,8 +25,10 @@ const server = createServer(async (request, response) => {
       response.end(buildOffline());
       return;
     }
-    const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
-    if (!file.startsWith(root + sep) || !(await stat(file)).isFile()) throw new Error('Missing file');
+    const name = path === '/' ? '/index.html' : path;
+    const directory = name === '/index.html' || name.startsWith('/boot/') ? built : root;
+    const file = resolve(directory, '.' + name);
+    if (!file.startsWith(directory + sep) || !(await stat(file)).isFile()) throw new Error('Missing file');
     response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
     createReadStream(file).on('error', () => response.destroy()).pipe(response);
   } catch {

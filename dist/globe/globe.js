@@ -154,22 +154,21 @@
   }
 
   function createAtlasGlobe(options) {
-    const {canvas,overlay,onMove=noop,onPick=noop}=options;
+    const {canvas,overlay}=options;
+    let {onMove=noop,onPick=noop}=options;
     const home=options.home||[50,29,1];
     const view={lon:home[0],lat:home[1],zoom:home[2],width:1,height:1,cx:.5,cy:.5,radius:.46,ready:false,detailReady:false};
     const layers={regions:true,places:true,rivers:true,terrain:true};
-    const frames=options.frames||[],terrain=options.terrainLabels||[];
-    const riverData=options.rivers?.features || options.rivers || [];
-    const lakeData=options.lakes?.features || options.lakes || [];
+    const frames=options.frames||[];
+    const features=data=>data?.features||data||[];
+    let terrain=options.terrainLabels||[],riverData=features(options.rivers),lakeData=features(options.lakes);
     let renderer=glRenderer(canvas) || cpuRenderer(canvas), ctx=overlay.getContext('2d'), cam=camera(view.lon,view.lat);
     let frame=frames.find(f=>f.year===250)||frames[0]||{regions:[],places:[]}, hits=[],areas=[],channels=[],lakeAreas=[],dpr=1;
-    const {isSeat,placeLabelLevels,showsPlace}=window.WORLD_NAVIGATION;
-    let placeLevels=placeLabelLevels(frame.places||[]);
+    let placeLevels;
     let pending=0,anim=0,queuedMove=false,canceled=false,busy=false,redrawBase=true,projectionVersion=0;
     let loaded=[], selected=null, selectedRegion=null;
     const selectedSeats=new Set();
     const geometryCache=new Map(),traces=new WeakMap();
-    const lakeGeometries=lakeData.map(lake=>lake.geometry||lake);
     const majorRiver=/长江|黄河|扬子|Yangtze|Chang Jiang|Huang He|Yellow River/i;
     const secondaryRiver=/渭河|汉江|淮河|珠江|海河|松花江|雅鲁藏布|澜沧江|金沙江|嘉陵江|岷江|辽河|Weihe|Hanshui|Xi Jiang|Hai He|Songhua|Yarlung|Lancang|Min Jiang|Huai|Jialing/i;
     const getView=()=>({...view,layers:{...layers}});
@@ -346,6 +345,7 @@
     function drawLabels(){
       const used=[],symbols=[],candidates=[];
       hits=[];const z=view.zoom,compact=view.width<550;
+      const navigation=window.WORLD_NAVIGATION;
       const regions=frame.regions||[],mixed=regions.length>8;
       const overview=mixed && z<1.7;
       const space=overview?clamp((1.7-z)*40,0,28):0;
@@ -365,11 +365,14 @@
         candidates.push({item,name:item.name,type:item.kind==='湖泊'?'lake':isWater?'river':'terrain',p,priority:isWater?50:40,size:clamp((compact?10.5:11.5)+z*.30,11,15),weight:550,
           importance:Number(item.priority||0),ink:isWater?'#365868':'#465442',halo:isWater?'rgba(242,238,220,.78)':'rgba(237,241,225,.91)'});
       }
-      if(layers.places)for(const item of frame.places||[]){
+      if(layers.places&&navigation&&frame.places?.length){
+        placeLevels??=navigation.placeLabelLevels(frame.places);
+      }
+      if(layers.places&&navigation)for(const item of frame.places||[]){
         const picked=selected?.item===item, active=picked || selectedSeats.has(item);
-        if(!showsPlace(item,placeLevels,z,view.radius,overview,active))continue;
+        if(!navigation.showsPlace(item,placeLevels,z,view.radius,overview,active))continue;
         const p=project(item.lon,item.lat);if(!p.visible||p.z<.075)continue;
-        const isSite=item.kind?.includes('遗址'),capital=isSeat(item);
+        const isSite=item.kind?.includes('遗址'),capital=navigation.isSeat(item);
         const radius=active?4.1:overview?1.8:capital?3.2:2.5;
         symbols.push({p,item,radius,isSite,active});
         const major=capital||item.major||item.rank===1;
@@ -449,7 +452,7 @@
     function display(){
       pending=0;if(canceled)return;
       cam=camera(view.lon,view.lat);
-      if(redrawBase){renderer.draw(view,cam,busy);redrawBase=false;}
+      if(redrawBase&&view.ready){renderer.draw(view,cam,busy);redrawBase=false;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,view.width,view.height);
       ctx.lineCap=ctx.lineJoin='round';
       drawRegionFills();
@@ -460,7 +463,7 @@
       canvas.dataset.textureQuality=view.textureQuality;
       updateTextureStatus();
       if(queuedMove){queuedMove=false;onMove(getView());}
-      if(view.ready){
+      if(view.ready&&upgradesEnabled&&!busy){
         startTexture('world');
         scheduleDetail();
       }
@@ -508,14 +511,30 @@
       if(next && seats)for(const point of seats)selectedSeats.add(point);
       selectedRegion=next;queue(false,false);
     }
+    function trimGeometryCache(){
+      const keep=new Set(lakeData.map(lake=>lake.geometry||lake));
+      for(const r of frame.regions||[])keep.add(r.geometry||r);
+      for(const key of geometryCache.keys())if(!keep.has(key))geometryCache.delete(key);
+    }
     function setFrame(next){
       if(!next)return;
-      const keep=new Set(lakeGeometries);
-      for(const r of next.regions||[])keep.add(r.geometry||r);
-      for(const key of geometryCache.keys())if(!keep.has(key))geometryCache.delete(key);
       frame=next;
-      placeLevels=placeLabelLevels(frame.places||[]);
+      trimGeometryCache();
+      placeLevels=undefined;
       selected=null;selectedRegion=null;selectedSeats.clear();queue(false,false);
+    }
+    function updatePhysical({rivers,lakes,terrainLabels}){
+      if(rivers!==undefined)riverData=features(rivers);
+      if(lakes!==undefined){
+        lakeData=features(lakes);
+        trimGeometryCache();
+      }
+      if(terrainLabels!==undefined)terrain=terrainLabels||[];
+      queue(false,false);
+    }
+    function setCallbacks(callbacks){
+      if(callbacks.onPick)onPick=callbacks.onPick;
+      if(callbacks.onMove){onMove=callbacks.onMove;queue(true,false);}
     }
     function setLayers(next){
       for(const key of Object.keys(layers))if(key in next)layers[key]=!!next[key];
@@ -629,7 +648,7 @@
     }
     let detailTimer=0;
     function scheduleDetail(){
-      if(requests.detail!=='idle')return;
+      if(requests.detail!=='idle'||requests.world==='loading')return;
       clearTimeout(detailTimer);
       if(!busy&&detailInView())detailTimer=setTimeout(()=>{
         if(!busy&&detailInView())startTexture('detail');
@@ -637,6 +656,12 @@
     }
     const sources={preview:options.previewTexture,world:options.texture,detail:detail?.src||detail};
     const requests={preview:'idle',world:'idle',detail:'idle'};
+    let upgradesEnabled=!options.deferTextureUpgrades;
+    function startTextureUpgrades(){
+      if(canceled||upgradesEnabled)return;
+      upgradesEnabled=true;
+      queue(false,false);
+    }
     const cleanups=new Map();
     view.textureQuality='none';view.textureError='';
     function updateTextureStatus(){
@@ -655,9 +680,13 @@
       if(!src||requests[key]!=='idle'||canceled)return;
       requests[key]='loading';
       const ownImage=typeof src==='string', img=ownImage?new Image():src;
+      const avif=ownImage && options.avifTextures?.[key];
+      let preferred;
       let active=true;
       const timer=setTimeout(()=>{
-        requests[key]='slow';queue(true,false);
+        requests[key]='slow';
+        if(key==='preview'&&!view.ready)startTexture('world');
+        queue(true,false);
       },15000);
       function cleanup(){
         active=false;clearTimeout(timer);cleanups.delete(key);
@@ -665,6 +694,10 @@
       }
       function failed(){
         if(!active||canceled)return;
+        if(preferred && img.currentSrc===new URL(avif,document.baseURI).href){
+          preferred.remove();preferred=null;
+          return; // The picture element now chooses its original WebP source.
+        }
         cleanup();requests[key]='failed';
         if(key==='preview')startTexture('world');
         queue(true,false);
@@ -673,6 +706,7 @@
         if(!active||canceled)return;
         if(key!=='preview'||view.textureQuality!=='full'){
           const index=key==='detail'?1:0, spec=index?detailSpec:{};
+          if(!(img.naturalWidth||img.width)||!(img.naturalHeight||img.height)){failed();return;}
           try{renderer.image(img,index,spec);}catch{failed();return;}
           loaded[index]={img,spec};
           if(index)view.detailReady=true;
@@ -682,11 +716,20 @@
       }
       cleanups.set(key,()=>{
         cleanup();
-        if(ownImage)img.removeAttribute('src');
+        if(ownImage){img.removeAttribute('src');preferred?.remove();}
       });
       if(ownImage||img.complete===false){
         img.addEventListener('load',accept);img.addEventListener('error',failed);
-        if(ownImage){img.fetchPriority=key==='preview'?'high':'low';img.src=src;}
+        if(ownImage){
+          img.fetchPriority=key==='preview'?'high':'low';
+          if(avif){
+            const picture=document.createElement('picture');
+            preferred=document.createElement('source');
+            preferred.type='image/avif';preferred.srcset=avif;
+            picture.append(preferred,img);
+          }
+          img.src=src;
+        }
       }else accept();
     }
     function retryTextures(){
@@ -700,13 +743,14 @@
     resize();
     startTexture(sources.preview?'preview':'world');
     // A stalled preview must not prevent the full map from recovering the first paint.
-    const worldTimer=setTimeout(()=>startTexture('world'),1600);
+    const worldTimer=upgradesEnabled?setTimeout(()=>startTexture('world'),1600):0;
     on(canvas,'webglcontextlost',e=>{e.preventDefault();});
     on(canvas,'webglcontextrestored',()=>{
       renderer=glRenderer(canvas);loaded.forEach(({img,spec},i)=>renderer.image(img,i,spec));queue(true,true);
     });
     return {
-      setFrame,setLayers,setSelectedRegion,focus,zoomBy,reset,resize,project,unproject,getView,pick,retryTextures,
+      setFrame,setLayers,setSelectedRegion,setCallbacks,updatePhysical,startTextureUpgrades,
+      focus,zoomBy,reset,resize,project,unproject,getView,pick,retryTextures,
       select(item,type='place'){
         selected=item?{item,type}:null;
         if(type==='region')setSelectedRegion(item);

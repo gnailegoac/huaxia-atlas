@@ -1,0 +1,60 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildBoundaryBuckets } from './build-boundary-buckets.mjs';
+
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const read = file => readFileSync(path.join(dist, file), 'utf8').replace(/\r\n/g, '\n');
+const boundaries = new Set(['annual-boundaries', 'qin-boundaries', 'later-boundaries', 'dated-corrections', 'world-boundaries'].map(n=>'globe/'+n+'.js'));
+const shell = new Set(['globe/world-navigation.js', 'globe/globe.js']);
+const elevations = new Set(['assets/geo/globe/tex-elevation.js','globe/world-elevation.js']);
+const inline = source => source.replace(/<\/script/gi,'<\\/script');
+
+export function buildOnline(outputDir) {
+  if (path.resolve(outputDir)===path.resolve(dist)) throw Error('Choose an output directory separate from the source dist.');
+  const dir=path.join(outputDir,'boot');
+  mkdirSync(dir,{recursive:true});
+  const manifest=buildBoundaryBuckets(dir);
+  let html=read('index.html');
+  const app=[], renderer=[], heights=[];
+  let indexed=false;
+  html=html.replace(/<script defer src="\.\/([^"?]+)(?:\?[^"]*)?" type="application\/x-atlas-script"><\/script>\n?/g,(_,file)=>{
+    if (boundaries.has(file)) {
+      if (!indexed) app.push(readFileSync(path.join(dir,'boundary-index.js'),'utf8'));
+      indexed=true;
+    } else if (shell.has(file)) renderer.push(read(file));
+    else if (elevations.has(file)) heights.push(read(file));
+    else app.push(read(file));
+    return '';
+  });
+  if (!indexed || renderer.length!==shell.size || heights.length!==elevations.size)
+    throw Error('Online and offline script lists disagree');
+  function bundle(name,parts) {
+    const source=parts.join('\n;\n');
+    const hash=createHash('sha256').update(source).digest('hex').slice(0,16);
+    const file=name+'-'+hash+'.js';
+    writeFileSync(path.join(dir,file),source);
+    return file;
+  }
+  manifest.app=bundle('atlas',app);
+  manifest.elevation=bundle('elevation',heights);
+  let css='';
+  html=html.replace(/<link rel="stylesheet" href="\.\/(globe\/[^"?]+)(?:\?[^"]*)?">\n?/g,(_,file)=>{
+    css+=read(file).replaceAll('url("../assets/','url("./assets/')+'\n';
+    return '';
+  });
+  // The masthead needs just these two glyphs. Reproduce from atlas-serif.woff2
+  // with fontTools.subset --text=舆时 --flavor=woff2 --output-file=atlas-wordmark.woff2.
+  const wordmark=readFileSync(path.join(dist,'assets/type/atlas-wordmark.woff2')).toString('base64');
+  css+='@font-face{font-family:AtlasWordmark;src:url(data:font/woff2;base64,'+wordmark+') format("woff2");font-weight:200 900;font-display:swap}.identity strong{font-family:AtlasWordmark,var(--display-face)}';
+  const loader=read('globe/online-loader.js');
+  html=html.replace('</head>',()=>'<style>\n'+css+'\n</style>\n<script>window.ATLAS_ASSETS='+JSON.stringify(manifest)+';\n'+inline(loader)+'</script>\n</head>');
+  html=html.replace(/<script id="atlas-boot">[\s\S]*?<\/script>/,()=>'<script>'+inline(renderer.join('\n;\n'))+'\nwindow.ATLAS_ONLINE.start();</script>');
+  writeFileSync(path.join(outputDir,'index.html'),html);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+  if (!process.argv[2]) throw Error('Usage: node tools/build-online.mjs <output-dir>');
+  buildOnline(process.argv[2]);
+}

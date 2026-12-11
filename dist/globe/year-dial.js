@@ -24,7 +24,7 @@
     const rows = new Map();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const first = toPosition(min), last = toPosition(max);
-    let position, target, dragPosition = null, velocity = 0, lastTime, timer = 0;
+    let position, target, dragPosition = null, dragYear, velocity = 0, lastTime, timer = 0;
 
     function addRow(index) {
       const year = toYear(index);
@@ -111,15 +111,18 @@
         velocity = 0;
         dragPosition = Math.min(last, Math.max(first, (dragPosition ?? target) + years));
         const nearest = Math.round(dragPosition);
-        if (nearest !== target) {
+        if (nearest !== (dragYear ?? target)) {
+          dragYear=nearest;
           onChange(toYear(nearest));
-        } else {
+        }
+        if (nearest === target) {
           position = reduced.matches ? target : dragPosition;
           paint();
         }
       },
       release() {
         dragPosition = null;
+        dragYear = undefined;
         settle();
       },
       setYear(year) {
